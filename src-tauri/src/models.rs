@@ -22,6 +22,9 @@ pub struct Task {
     /// 0 = none (default), 1 = low, 2 = medium, 3 = high.
     #[serde(default)]
     pub priority: i64,
+    /// Optional time of day (`HH:MM`). A notification is sent at that time.
+    #[serde(default)]
+    pub due_time: Option<String>,
 }
 
 pub const PRIORITY_MAX: i64 = 3;

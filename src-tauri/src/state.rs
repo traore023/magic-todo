@@ -24,6 +24,8 @@ pub struct SchedState {
     pub break_started: Option<NaiveDateTime>,
     /// History row of the break currently on screen.
     pub break_id: Option<i64>,
+    /// Up to when timed tasks were checked, so each one notifies once.
+    pub timed_checked: Option<NaiveDateTime>,
 }
 
 /// Small bits of window bookkeeping.

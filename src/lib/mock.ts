@@ -53,13 +53,14 @@ const task = (id: number, title: string, dueDate: string, extra: Partial<Task> =
   createdAt: now(),
   carried: 0,
   priority: 0,
+  dueTime: null,
   ...extra,
 });
 
 let tasks: Task[] = [
   task(1, "Relire la PR du module de paiement", today, { priority: 3 }),
   task(2, "Appeler le comptable", today, { carried: 1, priority: 2 }),
-  task(3, "Préparer la démo de jeudi", today, { priority: 1 }),
+  task(3, "Préparer la démo de jeudi", today, { priority: 1, dueTime: "15:30" }),
   task(4, "Envoyer la facture de novembre", addDays(today, 1)),
   task(5, "Rendez-vous dentiste", addDays(today, 3)),
   task(6, "Mettre à jour les dépendances", today, { doneAt: now() }),
@@ -94,10 +95,15 @@ mockIPC(
       case "task_add": {
         const t = task(nextId++, args.title, args.dueDate ?? today);
         t.priority = args.priority ?? 0;
+        t.dueTime = args.dueTime ?? null;
         tasks.push(t);
         changed();
         return t;
       }
+      case "task_set_time":
+        find().dueTime = args.dueTime;
+        changed();
+        return find();
       case "task_set_priority":
         find().priority = args.priority;
         changed();

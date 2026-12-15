@@ -65,6 +65,37 @@ fn tick(app: &AppHandle) {
         state::tasks_changed(app);
     }
 
+    // Tasks with a time: one notification when their time comes, whatever
+    // the active hours (the user picked that time on purpose).
+    let since = state.sched().timed_checked.replace(now);
+    if let Some(since) = since.filter(|s| *s < now) {
+        let fmt = |t: chrono::NaiveDateTime| t.format("%H:%M").to_string();
+        // Just past midnight, the window starts at the beginning of the day.
+        let after = if since.date() == now.date() {
+            fmt(since)
+        } else {
+            String::new()
+        };
+        let due = db::tasks::timed_between(&state.db.lock(), now.date(), &after, &fmt(now))
+            .unwrap_or_default();
+        let lang = i18n::lang(&settings);
+        for task in due {
+            let mut note = app
+                .notification()
+                .builder()
+                .title(format!(
+                    "{} · {}",
+                    i18n::t(lang, "task_time_title"),
+                    task.due_time.as_deref().unwrap_or("")
+                ))
+                .body(&task.title);
+            if settings.reminder_sound_on() {
+                note = note.sound(NOTIFICATION_SOUND);
+            }
+            let _ = note.show();
+        }
+    }
+
     // Reminders.
     if settings.reminders_enabled {
         let interval = minutes(settings.reminder_interval_min);

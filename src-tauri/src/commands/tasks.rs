@@ -44,15 +44,17 @@ pub fn task_add(
     title: String,
     due_date: Option<String>,
     priority: Option<i64>,
+    due_time: Option<String>,
 ) -> Result<Task> {
     let due = match due_date {
         Some(d) => parse_day(&d)?,
         None => today(),
     };
-    let task = tasks::add_with_priority(
+    let task = tasks::add_full(
         &state.db.lock(),
         &title,
         due,
+        due_time.as_deref(),
         priority.unwrap_or(0),
         &now_rfc3339(),
     )?;
@@ -63,6 +65,18 @@ pub fn task_add(
 #[tauri::command]
 pub fn task_rename(app: AppHandle, state: State<AppState>, id: i64, title: String) -> Result<Task> {
     let task = tasks::rename(&state.db.lock(), id, &title)?;
+    tasks_changed(&app);
+    Ok(task)
+}
+
+#[tauri::command]
+pub fn task_set_time(
+    app: AppHandle,
+    state: State<AppState>,
+    id: i64,
+    due_time: Option<String>,
+) -> Result<Task> {
+    let task = tasks::set_time(&state.db.lock(), id, due_time.as_deref())?;
     tasks_changed(&app);
     Ok(task)
 }

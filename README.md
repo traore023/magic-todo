@@ -49,12 +49,14 @@ the way until their day comes.
 
 - The bubble steps aside while the panel is open.
 - Only **today's** tasks. Check one and it slides away, with *Undo* for a few seconds.
-- Quick add with <kbd>Enter</kbd>, with a date chip: today, tomorrow or any date.
+- Add a task in a click: the field opens a small composer with a larger text box, the priority, the day
+  (today, tomorrow or any date) and an optional time. <kbd>Enter</kbd> adds it, <kbd>Esc</kbd> closes.
+- A task with a time sends a notification when that time comes.
 - *Done today*: one click shows what you already finished today, struck through in green, and lets you reopen it.
 - The panel grows with your list (up to about 80 % of the screen, then it scrolls) and you can widen it by dragging its edge.
 - Double-click to rename, drag to reorder, one click to move a task to tomorrow.
 - Three priorities (high, medium, low), shown as the colour of the task's circle. Set one from the flag
-  button, or type `!1`, `!2` or `!3` in a new task. No priority by default.
+  button or the composer, or type `!1`, `!2` or `!3` in a new task. No priority by default.
 - **Upcoming**: tasks planned for later days, grouped by day.
 - **History**: everything you've completed, by day, searchable, with *Do again today*.
 - Keyboard: <kbd>Esc</kbd> closes, <kbd>⌘/Ctrl</kbd>+<kbd>1/2/3</kbd> switch views, <kbd>⌘/Ctrl</kbd>+<kbd>,</kbd> opens settings.

@@ -11,7 +11,9 @@ export const tasks = {
   upcoming: () => invoke<Task[]>("tasks_upcoming"),
   overdue: () => invoke<Task[]>("tasks_overdue"),
   history: (search = "") => invoke<Task[]>("tasks_history", { search }),
-  add: (title: string, dueDate?: string, priority = 0) => invoke<Task>("task_add", { title, dueDate, priority }),
+  add: (title: string, dueDate?: string, priority = 0, dueTime: string | null = null) =>
+    invoke<Task>("task_add", { title, dueDate, priority, dueTime }),
+  setTime: (id: number, dueTime: string | null) => invoke<Task>("task_set_time", { id, dueTime }),
   setPriority: (id: number, priority: number) => invoke<Task>("task_set_priority", { id, priority }),
   rename: (id: number, title: string) => invoke<Task>("task_rename", { id, title }),
   reschedule: (id: number, dueDate: string) => invoke<Task>("task_reschedule", { id, dueDate }),

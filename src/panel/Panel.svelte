@@ -113,7 +113,8 @@
 
   // Actions -----------------------------------------------------------------
 
-  const add = (title: string, due: string, priority: number) => tasks.add(title, due, priority).then(() => {});
+  const add = (title: string, due: string, priority: number, time: string | null) =>
+    tasks.add(title, due, priority, time).then(() => {});
   const setPriority = (task: Task, priority: number) => tasks.setPriority(task.id, priority).then(() => {});
 
   async function complete(task: Task) {
@@ -134,7 +135,7 @@
 
   async function remove(task: Task) {
     await tasks.remove(task.id);
-    if (view !== "history") showToast(t("toast.deleted"), () => tasks.add(task.title, task.dueDate, task.priority).then(() => {}));
+    if (view !== "history") showToast(t("toast.deleted"), () => tasks.add(task.title, task.dueDate, task.priority, task.dueTime).then(() => {}));
   }
 
   async function move(task: Task, due: string) {

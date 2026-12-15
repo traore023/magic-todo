@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- New-task composer: a click on the add field opens a larger text box with priority, day and time
+  as one-click buttons. Enter adds the task and keeps the composer open for the next one.
+- Tasks can have a time of day; a notification is sent when it comes (past times show in orange).
 - Sound settings: a master *Sounds* switch in General, plus a sound for reminder notifications
   (on by default) next to the break chime. Reminders and breaks can now be completely silent.
 - Welcome on first launch: first name and language, then a guided tour of the bubble, reminders,

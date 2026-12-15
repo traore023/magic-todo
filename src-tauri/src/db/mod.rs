@@ -62,6 +62,8 @@ const MIGRATIONS: &[&str] = &[
     CREATE INDEX idx_breaks_started ON breaks(started_at);",
     // 3 — task priority (0 = none)
     "ALTER TABLE tasks ADD COLUMN priority INTEGER NOT NULL DEFAULT 0",
+    // 4 — optional time of day
+    "ALTER TABLE tasks ADD COLUMN due_time TEXT",
 ];
 
 fn migrate(conn: &Connection) -> rusqlite::Result<()> {

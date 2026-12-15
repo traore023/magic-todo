@@ -41,6 +41,13 @@
 
   const done = $derived(mode === "history" || mode === "doneToday");
   const reopenable = $derived(mode === "doneToday");
+  // A time already past today shows in orange, like an overdue task.
+  const timeLate = $derived.by(() => {
+    if (!task.dueTime || mode !== "today") return false;
+    const now = new Date();
+    const hm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    return task.dueTime < hm;
+  });
   let prioOpen = $state(false);
   let prioBtn: HTMLButtonElement | undefined = $state();
   const prio = $derived((done ? 0 : task.priority) as Priority);
@@ -110,12 +117,19 @@
     {:else}
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <span class="title" ondblclick={startEdit}>{task.title}</span>
-      {#if (mode === "history" || mode === "doneToday") && task.doneAt}
-        <span class="meta">{t("history.doneAt", { time: timeOf(task.doneAt, prefs.lang) })}</span>
-      {:else if mode === "overdue"}
-        <span class="meta warn">{dayLabel(task.dueDate, prefs.lang)}</span>
-      {:else if task.carried > 0 && mode === "today"}
-        <span class="meta">{t("task.carried", { n: task.carried })}</span>
+      {#if (task.dueTime && !done) || task.doneAt || mode === "overdue" || (task.carried > 0 && mode === "today")}
+        <span class="metas">
+          {#if task.dueTime && !done}
+            <span class="meta time" class:late={timeLate}><Icon name="clock" size={11} />{task.dueTime}</span>
+          {/if}
+          {#if (mode === "history" || mode === "doneToday") && task.doneAt}
+            <span class="meta">{t("history.doneAt", { time: timeOf(task.doneAt, prefs.lang) })}</span>
+          {:else if mode === "overdue"}
+            <span class="meta warn">{dayLabel(task.dueDate, prefs.lang)}</span>
+          {:else if task.carried > 0 && mode === "today"}
+            <span class="meta">{t("task.carried", { n: task.carried })}</span>
+          {/if}
+        </span>
       {/if}
     {/if}
   </div>
@@ -334,6 +348,20 @@
   .meta {
     font-size: 11.5px;
     color: var(--muted);
+  }
+  .metas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+  .meta.time {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta.late {
+    color: var(--warning);
   }
   .meta.warn {
     color: var(--warning);

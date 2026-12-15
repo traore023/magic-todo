@@ -15,6 +15,14 @@ export const PRIORITY_KEY: Record<Priority, StringKey> = {
   0: "priority.none",
 };
 
+/** Short labels, for buttons side by side. */
+export const PRIORITY_SHORT_KEY: Record<Priority, StringKey> = {
+  3: "priority.short.high",
+  2: "priority.short.medium",
+  1: "priority.short.low",
+  0: "priority.short.none",
+};
+
 /**
  * Reads "!1", "!2" or "!3" typed as a word in a new task's title
  * (1 = high, like most to-do apps) and returns the title without it.

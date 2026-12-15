@@ -83,6 +83,11 @@ pub fn t(lang: Lang, key: &str) -> &'static str {
         ("reminder_title", Tr) => "Bugünün görevleri",
         ("reminder_title", De) => "Heutige Aufgaben",
         ("reminder_title", Es) => "Tareas de hoy",
+        ("task_time_title", En) => "It's time",
+        ("task_time_title", Fr) => "C'est l'heure",
+        ("task_time_title", Tr) => "Zamanı geldi",
+        ("task_time_title", De) => "Es ist so weit",
+        ("task_time_title", Es) => "Es la hora",
         _ => "",
     }
 }
@@ -186,6 +191,7 @@ mod tests {
                 "quit",
                 "settings_title",
                 "reminder_title",
+                "task_time_title",
             ] {
                 assert!(!t(lang, key).is_empty(), "{lang:?} {key}");
             }

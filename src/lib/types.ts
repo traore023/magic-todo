@@ -13,6 +13,8 @@ export interface Task {
   carried: number;
   /** 0 = none, 1 = low, 2 = medium, 3 = high. */
   priority: number;
+  /** Optional time of day, HH:MM. */
+  dueTime: string | null;
 }
 
 export type LanguagePref = "system" | "en" | "fr" | "tr" | "de" | "es";
