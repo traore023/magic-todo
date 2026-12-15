@@ -29,6 +29,14 @@
     onPanelShown(() => tasks.count().then(setCount));
   });
 
+  // The bubble's window is never the active one (it must not steal focus), and
+  // macOS ignores CSS cursors in inactive windows: ask the window itself.
+  function showHand(on: boolean) {
+    getCurrentWindow()
+      .setCursorIcon(on ? "hand" : "default")
+      .catch(() => {});
+  }
+
   // A press becomes a drag once the pointer moves a few pixels; otherwise it
   // is a click that toggles the panel.
   let press: { x: number; y: number } | null = null;
@@ -86,8 +94,14 @@
     onpointerdown={onPointerDown}
     onpointermove={onPointerMove}
     onpointerup={onPointerUp}
-    onpointerenter={() => (hovered = true)}
-    onpointerleave={() => (hovered = false)}
+    onpointerenter={() => {
+      hovered = true;
+      showHand(true);
+    }}
+    onpointerleave={() => {
+      hovered = false;
+      showHand(false);
+    }}
     oncontextmenu={onContextMenu}
   >
     <img class="logo" src="/bubble.png" alt="" draggable="false" />
@@ -122,6 +136,7 @@
     height: var(--size);
     /* The app logo, cut into a circle. No shadow: it stays crisp on any background. */
     border-radius: 50%;
+    cursor: pointer;
     display: grid;
     place-items: center;
     color: #fff;
