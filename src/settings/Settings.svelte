@@ -176,7 +176,7 @@
 <div class="layout">
   <aside>
     <div class="brand">
-      <img src="/icon.svg" alt="" width="30" height="30" />
+      <img src="/icon.png" alt="" width="30" height="30" />
       <span>{t("appName")}</span>
     </div>
     <nav>
@@ -416,7 +416,7 @@
             </div>
           {:else if section === "about"}
             <div class="about">
-              <img src="/icon.svg" alt="" width="88" height="88" />
+              <img src="/icon.png" alt="" width="88" height="88" />
               <h2>{t("appName")}</h2>
               <p class="tagline">{t("s.about.tagline")}</p>
               {#if info}<p class="muted">{t("s.about.version", { v: info.version })}</p>{/if}

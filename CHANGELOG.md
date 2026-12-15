@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- New app icon: a glowing planet with a check mark, on a violet rounded square.
 - "Done today" section under today's list, shown or hidden with one click, to see and reopen what you finished.
 - Resizable panel width (drag the edge, or pick it in Settings), remembered between sessions.
 
