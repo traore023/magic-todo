@@ -64,14 +64,20 @@ fn tick(app: &AppHandle) {
             Tick::Wait => {}
             decision => {
                 state.sched().next_reminder = Some(now + interval);
-                let count = db::tasks::count_today(&state.db.lock(), today()).unwrap_or(0);
+                let (count, total) = {
+                    let conn = state.db.lock();
+                    (
+                        db::tasks::count_today(&conn, today()).unwrap_or(0),
+                        db::tasks::total_today(&conn, today()).unwrap_or(0),
+                    )
+                };
                 if decision == Tick::Fire && count > 0 {
                     let lang = i18n::lang(&settings);
                     let _ = app
                         .notification()
                         .builder()
                         .title(i18n::t(lang, "reminder_title"))
-                        .body(i18n::reminder_body(lang, count))
+                        .body(i18n::reminder_body(lang, &settings.user_name, count, total))
                         .show();
                 }
             }

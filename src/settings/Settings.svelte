@@ -8,7 +8,7 @@
   import Field from "$lib/components/Field.svelte";
   import Toggle from "$lib/components/Toggle.svelte";
   import Segmented from "$lib/components/Segmented.svelte";
-  import type { StringKey } from "$lib/i18n";
+  import { LANGS, LANG_NAMES, type StringKey } from "$lib/i18n";
 
   type Section = "general" | "bubble" | "tasks" | "reminders" | "breaks" | "schedule" | "data" | "about";
   const sections: { id: Section; icon: IconName; key: StringKey }[] = [
@@ -187,16 +187,23 @@
           {#if section === "general"}
             <h2>{t("s.general")}</h2>
             <div class="card">
-              <Field label={t("s.language")}>
-                <Segmented
-                  bind:value={s.language}
+              <Field label={t("s.name")} hint={t("s.name.hint")}>
+                <input
+                  class="input name"
+                  type="text"
+                  maxlength="40"
+                  placeholder={t("s.name.placeholder")}
+                  bind:value={s.userName}
                   onchange={save}
-                  options={[
-                    { value: "system", label: t("s.language.system") },
-                    { value: "fr", label: "Français" },
-                    { value: "en", label: "English" },
-                  ]}
                 />
+              </Field>
+              <Field label={t("s.language")}>
+                <select class="input select" bind:value={s.language} onchange={save}>
+                  <option value="system">{t("s.language.system")}</option>
+                  {#each LANGS as code (code)}
+                    <option value={code}>{LANG_NAMES[code]}</option>
+                  {/each}
+                </select>
               </Field>
               <Field label={t("s.theme")}>
                 <Segmented
@@ -269,7 +276,7 @@
                     max="1"
                     step="0.05"
                     bind:value={s.bubbleIdleOpacity}
-                    oninput={save}
+                    onchange={save}
                   />
                   <span class="value">{Math.round(s.bubbleIdleOpacity * 100)} %</span>
                 </div>
@@ -338,8 +345,8 @@
                 <input class="input num" type="number" min="1" max="60" bind:value={s.breakSnoozeMin} onchange={save} />
                 <span class="unit">{t("s.min")}</span>
               </Field>
-              <Field label={t("s.breaks.skip")} hint={t("s.breaks.skip.hint")} disabled={!s.breaksEnabled}>
-                <Toggle bind:checked={s.breakAllowSkip} label={t("s.breaks.skip")} onchange={save} />
+              <Field label={t("s.breaks.sound")} hint={t("s.breaks.sound.hint")} disabled={!s.breaksEnabled}>
+                <Toggle bind:checked={s.breakSound} label={t("s.breaks.sound")} onchange={save} />
               </Field>
             </div>
             <div class="row-actions">
@@ -734,5 +741,12 @@
   }
   .status span {
     overflow-wrap: anywhere;
+  }
+  .input.name {
+    width: 200px;
+  }
+  .input.select {
+    width: 200px;
+    cursor: pointer;
   }
 </style>

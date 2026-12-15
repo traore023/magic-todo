@@ -1,15 +1,22 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { breaks } from "$lib/api";
-  import { initPrefs, t } from "$lib/prefs.svelte";
+  import { initPrefs, prefs, t } from "$lib/prefs.svelte";
   import { formatCountdown } from "$lib/dates";
+  import { pickQuote, templateOf } from "$lib/quotes";
+  import { playChime } from "$lib/chime";
+  import Mascot from "$lib/components/Mascot.svelte";
   import type { BreakInfo } from "$lib/types";
+
+  const LAST_KEY = "bulle.lastBreakQuote";
 
   let info = $state<BreakInfo | null>(null);
   let remaining = $state(0);
   let finished = $state(false);
+  let quote = $state("");
   let endsAt = 0;
 
+  const name = $derived(prefs.settings?.userName ?? "");
   const progress = $derived(info ? 1 - remaining / info.durationSecs : 0);
 
   function end(snooze: boolean) {
@@ -17,10 +24,15 @@
   }
 
   onMount(() => {
-    initPrefs();
     let timer: ReturnType<typeof setInterval> | undefined;
-    breaks.info().then((i) => {
+    let stopChime = () => {};
+
+    Promise.all([initPrefs(), breaks.info()]).then(([settings, i]) => {
       info = i;
+      quote = pickQuote(prefs.lang, settings.userName, new Date(), Math.random, localStorage.getItem(LAST_KEY));
+      localStorage.setItem(LAST_KEY, templateOf(prefs.lang, quote, settings.userName) ?? "");
+      if (i.sound && i.primary) stopChime = playChime();
+
       endsAt = Date.now() + i.durationSecs * 1000;
       remaining = i.durationSecs;
       timer = setInterval(() => {
@@ -29,42 +41,45 @@
           finished = true;
           clearInterval(timer);
           // Only the main screen closes the break, to avoid racing calls.
-          if (i.primary) setTimeout(() => end(false), 4000);
+          if (i.primary) setTimeout(() => end(false), 5000);
         }
       }, 250);
     });
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      stopChime();
+    };
   });
 </script>
 
 <main class:finished>
-  <div class="orb" aria-hidden="true">
-    <svg viewBox="0 0 200 200">
-      <circle class="track" cx="100" cy="100" r="92" />
-      <circle class="ring" cx="100" cy="100" r="92" style:stroke-dashoffset={578 * (1 - progress)} />
+  <div class="stage" aria-hidden="true">
+    <svg class="ring" viewBox="0 0 200 200">
+      <circle class="track" cx="100" cy="100" r="94" />
+      <circle class="bar" cx="100" cy="100" r="94" style:stroke-dashoffset={590.6 * (1 - progress)} />
     </svg>
-    <div class="breath"></div>
-    <div class="time">{finished ? "✓" : formatCountdown(remaining)}</div>
+    <div class="glow"></div>
+    <div class="mascot"><Mascot mood={finished ? "happy" : "rest"} size={150} /></div>
   </div>
+
+  <div class="time">{finished ? "" : formatCountdown(remaining)}</div>
 
   {#if finished}
     <h1>{t("break.doneTitle")}</h1>
-    <p>{t("break.doneBody")}</p>
+    <p>{t("break.doneBody", { name })}</p>
     {#if info?.primary}
       <div class="actions">
         <button class="primary" onclick={() => end(false)}>{t("break.resume")}</button>
       </div>
     {/if}
   {:else}
-    <h1>{t("break.title")}</h1>
+    <h1>{quote}</h1>
     <p>{t("break.body")}</p>
     <p class="breathe">{t("break.breathe")}</p>
     {#if info?.primary}
       <div class="actions">
         <button onclick={() => end(true)}>{t("break.snooze", { n: info.snoozeMin })}</button>
-        {#if info.allowSkip}
-          <button class="ghost" onclick={() => end(false)}>{t("break.skip")}</button>
-        {/if}
+        <button class="ghost" onclick={() => end(false)}>{t("break.continue")}</button>
       </div>
     {/if}
   {/if}
@@ -86,8 +101,10 @@
     justify-content: center;
     text-align: center;
     padding: 24px;
-    background: radial-gradient(ellipse at 50% 40%, rgba(109, 93, 252, 0.16), transparent 60%), #07060b;
-    animation: fade-in 1.2s ease;
+    background:
+      radial-gradient(ellipse at 50% 38%, rgba(109, 93, 252, 0.18), transparent 60%),
+      #07060b;
+    animation: fade-in 1.6s ease;
   }
   @keyframes fade-in {
     from {
@@ -95,15 +112,14 @@
     }
   }
 
-  .orb {
+  .stage {
     position: relative;
-    width: 240px;
-    height: 240px;
+    width: 250px;
+    height: 250px;
     display: grid;
     place-items: center;
-    margin-bottom: 40px;
   }
-  .orb svg {
+  .ring {
     position: absolute;
     inset: 0;
     transform: rotate(-90deg);
@@ -115,65 +131,65 @@
   .track {
     stroke: rgba(255, 255, 255, 0.08);
   }
-  .ring {
+  .bar {
     stroke: #8b7dff;
     stroke-linecap: round;
-    stroke-dasharray: 578;
+    stroke-dasharray: 590.6;
     transition: stroke-dashoffset 0.3s linear;
   }
-  .finished .ring {
+  .finished .bar {
     stroke: #22c55e;
   }
-  .breath {
+  .glow {
     position: absolute;
-    width: 150px;
-    height: 150px;
+    width: 190px;
+    height: 190px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.25), transparent 60%),
-      linear-gradient(135deg, #6d5dfc, #a855f7);
-    box-shadow: 0 0 80px rgba(109, 93, 252, 0.5);
-    animation: breathe 8s ease-in-out infinite;
-    opacity: 0.85;
+    background: radial-gradient(circle, rgba(109, 93, 252, 0.28), transparent 70%);
+    animation: glow 8s ease-in-out infinite;
   }
-  .finished .breath {
-    animation: none;
-    background: linear-gradient(135deg, #16a34a, #22c55e);
-    box-shadow: 0 0 80px rgba(34, 197, 94, 0.45);
+  .finished .glow {
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.28), transparent 70%);
   }
-  @keyframes breathe {
-    0%,
-    100% {
-      transform: scale(0.82);
-    }
+  @keyframes glow {
     50% {
-      transform: scale(1.05);
+      transform: scale(1.15);
+      opacity: 0.7;
     }
   }
-  .time {
+  .mascot {
     position: relative;
-    font-size: 40px;
+    margin-top: 18px;
+  }
+
+  .time {
+    min-height: 44px;
+    margin: 14px 0 22px;
+    font-size: 36px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-    color: #fff;
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.92);
   }
 
   h1 {
     margin: 0 0 12px;
-    font-size: 34px;
+    max-width: 760px;
+    font-size: 32px;
     font-weight: 700;
+    line-height: 1.25;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
   p {
     margin: 0;
-    max-width: 520px;
+    max-width: 560px;
     font-size: 17px;
     line-height: 1.55;
-    color: rgba(243, 242, 248, 0.72);
+    color: rgba(243, 242, 248, 0.7);
   }
   .breathe {
-    margin-top: 18px;
+    margin-top: 16px;
     font-size: 14px;
     color: rgba(243, 242, 248, 0.45);
     animation: breathe-text 8s ease-in-out infinite;
@@ -184,14 +200,14 @@
       opacity: 0.35;
     }
     50% {
-      opacity: 0.8;
+      opacity: 0.85;
     }
   }
 
   .actions {
     display: flex;
     gap: 12px;
-    margin-top: 44px;
+    margin-top: 40px;
   }
   .actions button {
     height: 42px;
@@ -209,7 +225,7 @@
   .actions .ghost {
     background: transparent;
     border-color: transparent;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.78);
   }
   .actions .ghost:hover {
     color: #fff;

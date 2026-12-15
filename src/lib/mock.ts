@@ -12,10 +12,11 @@ const now = () => new Date().toISOString();
 let nextId = 100;
 
 const settings: Settings = {
-  language: "fr",
+  language: (new URLSearchParams(location.search).get("lang") as Settings["language"]) ?? "fr",
   theme: (new URLSearchParams(location.search).get("theme") as Settings["theme"]) ?? "system",
   autostart: false,
   shortcut: "CommandOrControl+Alt+B",
+  userName: "Fabian",
   bubbleVisible: true,
   bubbleSize: 60,
   bubbleIdleOpacity: 0.9,
@@ -31,7 +32,7 @@ const settings: Settings = {
   breakIntervalMin: 120,
   breakDurationMin: 5,
   breakSnoozeMin: 5,
-  breakAllowSkip: true,
+  breakSound: true,
   activeStart: "09:00",
   activeEnd: "19:00",
   activeDays: [1, 2, 3, 4, 5],
@@ -125,9 +126,9 @@ mockIPC(
         emit("settings-changed", settings);
         return { settings, warning: null };
       case "app_info":
-        return { version: "0.1.0 (preview)", dataDir: "~/Library/Application Support/io.github.bulle.app", today };
+        return { version: "0.2.0 (preview)", dataDir: "~/Library/Application Support/io.github.bulle.app", today };
       case "break_info":
-        return { durationSecs: 300, allowSkip: true, snoozeMin: 5, primary: true };
+        return { durationSecs: 300, snoozeMin: 5, sound: true, primary: true };
       case "data_export":
         return "~/Downloads/bulle-backup.json";
       default:

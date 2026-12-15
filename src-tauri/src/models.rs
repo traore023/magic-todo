@@ -24,10 +24,12 @@ pub struct Task {
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
     // General
-    pub language: String, // "system" | "fr" | "en"
+    pub language: String, // "system" | "en" | "fr" | "tr" | "de" | "es"
     pub theme: String,    // "system" | "light" | "dark"
     pub autostart: bool,
     pub shortcut: String,
+    /// First name used in break messages, reminders and congratulations.
+    pub user_name: String,
 
     // Bubble
     pub bubble_visible: bool,
@@ -51,7 +53,8 @@ pub struct Settings {
     pub break_interval_min: u32,
     pub break_duration_min: u32,
     pub break_snooze_min: u32,
-    pub break_allow_skip: bool,
+    /// Soft rising chime when the break screen appears.
+    pub break_sound: bool,
 
     // Active hours, shared by reminders and breaks
     pub active_start: String, // "HH:MM"
@@ -67,6 +70,7 @@ impl Default for Settings {
             theme: "system".into(),
             autostart: false,
             shortcut: "CommandOrControl+Alt+B".into(),
+            user_name: String::new(),
             bubble_visible: true,
             bubble_size: 60,
             bubble_idle_opacity: 0.9,
@@ -82,7 +86,7 @@ impl Default for Settings {
             break_interval_min: 120,
             break_duration_min: 5,
             break_snooze_min: 5,
-            break_allow_skip: true,
+            break_sound: true,
             active_start: "09:00".into(),
             active_end: "19:00".into(),
             active_days: vec![1, 2, 3, 4, 5],
@@ -99,7 +103,11 @@ impl Settings {
         self.break_interval_min = self.break_interval_min.clamp(5, 24 * 60);
         self.break_duration_min = self.break_duration_min.clamp(1, 60);
         self.break_snooze_min = self.break_snooze_min.clamp(1, 60);
-        if !matches!(self.language.as_str(), "system" | "fr" | "en") {
+        self.user_name = self.user_name.trim().chars().take(40).collect();
+        if !matches!(
+            self.language.as_str(),
+            "system" | "en" | "fr" | "tr" | "de" | "es"
+        ) {
             self.language = "system".into();
         }
         if !matches!(self.theme.as_str(), "system" | "light" | "dark") {
@@ -131,7 +139,7 @@ pub struct Backup {
 #[serde(rename_all = "camelCase")]
 pub struct BreakInfo {
     pub duration_secs: u64,
-    pub allow_skip: bool,
     pub snooze_min: u32,
+    pub sound: bool,
     pub primary: bool,
 }

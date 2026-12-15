@@ -88,6 +88,16 @@ pub fn count_today(conn: &Connection, today: NaiveDate) -> Result<i64> {
     .map_err(err)
 }
 
+/// Every task planned for today, done or not (for "4 of 9 left").
+pub fn total_today(conn: &Connection, today: NaiveDate) -> Result<i64> {
+    conn.query_row(
+        "SELECT COUNT(*) FROM tasks WHERE due_date = ?1",
+        [day(today)],
+        |r| r.get(0),
+    )
+    .map_err(err)
+}
+
 /// Open tasks planned for a later day.
 pub fn upcoming(conn: &Connection, today: NaiveDate) -> Result<Vec<Task>> {
     query(
@@ -292,11 +302,13 @@ mod tests {
         let db = Db::memory();
         let conn = db.lock();
         let t = add(&conn, "write tests", d("2026-12-15"), NOW).unwrap();
+        add(&conn, "second", d("2026-12-15"), NOW).unwrap();
         complete(&conn, t.id, NOW).unwrap();
-        assert_eq!(count_today(&conn, d("2026-12-15")).unwrap(), 0);
+        assert_eq!(count_today(&conn, d("2026-12-15")).unwrap(), 1);
+        assert_eq!(total_today(&conn, d("2026-12-15")).unwrap(), 2);
         assert_eq!(history(&conn, "", 50).unwrap().len(), 1);
         reopen(&conn, t.id).unwrap();
-        assert_eq!(count_today(&conn, d("2026-12-15")).unwrap(), 1);
+        assert_eq!(count_today(&conn, d("2026-12-15")).unwrap(), 2);
         assert!(history(&conn, "", 50).unwrap().is_empty());
     }
 

@@ -49,8 +49,8 @@ pub fn break_info(window: WebviewWindow, state: State<AppState>) -> BreakInfo {
     let s = state.settings();
     BreakInfo {
         duration_secs: s.break_duration_min as u64 * 60,
-        allow_skip: s.break_allow_skip,
         snooze_min: s.break_snooze_min,
+        sound: s.break_sound,
         primary: window.label() == format!("{BREAK_PREFIX}0"),
     }
 }

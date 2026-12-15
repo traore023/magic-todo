@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] — 2026-12-15
+
+### Added
+
+- Turkish, German and Spanish, on top of English and French (UI, tray, notifications).
+- First name setting, used in break messages, reminders and congratulations.
+- Break screen: 38 friendly messages per language (8 for the evening), a sleepy frog mascot,
+  and a soft chime that starts quietly and swells (can be turned off).
+- Progress-aware reminders ("4 of 9 left, nice progress").
+- A celebration with confetti when the last task of the day is checked.
+
+### Changed
+
+- The bubble hides while the panel is open and comes back when it closes.
+- "I'll keep going" is always available on the break screen (the skip setting is gone).
+
 ## [0.1.0] — 2026-12-15
 
 First release.

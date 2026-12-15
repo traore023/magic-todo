@@ -18,7 +18,7 @@ describe("dates", () => {
 
   it("uses relative words near today", () => {
     const today = "2026-12-15";
-    expect(dayLabel("2026-12-15", "fr", today)).toBe("Aujourd'hui");
+    expect(dayLabel("2026-12-15", "fr", today)).toBe("Aujourd’hui");
     expect(dayLabel("2026-12-16", "fr", today)).toBe("Demain");
     expect(dayLabel("2026-12-14", "en", today)).toBe("Yesterday");
     expect(dayLabel("2026-12-18", "en", today)).toMatch(/Friday/);

@@ -47,6 +47,7 @@ the way until their day comes.
 
 **Today's panel** (click the bubble)
 
+- The bubble steps aside while the panel is open.
 - Only **today's** tasks. Check one and it slides away, with *Undo* for a few seconds.
 - Quick add with <kbd>Enter</kbd>, with a date chip: today, tomorrow or any date.
 - Double-click to rename, drag to reorder, one click to move a task to tomorrow.
@@ -56,16 +57,16 @@ the way until their day comes.
 
 **Carry-over** — unfinished tasks move to the next day automatically (can be turned off; they then show up as *Overdue*).
 
-**Reminders** — a notification every hour, every 2 hours or at your own frequency, telling you how many tasks are left. Nothing is sent when you're done.
+**Reminders** — a notification every hour, every 2 hours or at your own frequency, telling you how far along you are ("4 of 9 left, nice progress"). Nothing is sent when you're done, and checking the last task of the day sets off a little confetti celebration.
 
-**Screen breaks** — developers forget to stand up. Every *N* minutes a calm dark screen covers all your monitors with a countdown and a breathing animation. *Snooze* and *Skip* buttons (Skip can be disabled for the disciplined).
+**Screen breaks** — developers forget to stand up. Every *N* minutes a calm dark screen covers all your monitors, with a soft chime that swells gently, a sleepy frog, a countdown and a friendly message that calls you by your first name (38 per language, with special ones in the evening). *Snooze* is there, and so is *I'll keep going*: you always stay in control.
 
 <img src="docs/screenshots/break.jpg" width="620" alt="Screen break" />
 
 **Everything else**
 
 - Active hours and days for reminders and breaks (e.g. 9:00–19:00, Monday to Friday).
-- Light, dark or system theme. French and English.
+- Light, dark or system theme. English, French, Turkish, German and Spanish.
 - Launch at login, global keyboard shortcut (default <kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd>).
 - JSON export and import. Your data stays on your computer in a local SQLite file. No account, no cloud, no telemetry.
 
@@ -146,7 +147,7 @@ src/                     Svelte 5 + TypeScript UI, one entry per window
 
 ## Roadmap
 
-Idle detection for breaks, recurring tasks, notes on tasks, more languages, signed and notarized builds,
+See [ROADMAP.md](ROADMAP.md). Next up: Idle detection for breaks, recurring tasks, notes on tasks, signed and notarized builds,
 auto-update. Ideas and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

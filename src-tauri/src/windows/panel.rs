@@ -31,17 +31,27 @@ pub fn toggle(app: &AppHandle) {
     }
 }
 
+/// Opens the panel where the bubble is. The bubble steps aside while the
+/// panel is open, and comes back when it closes.
 pub fn show(app: &AppHandle) {
     let Some(win) = window(app) else { return };
     place(app, &win);
     let _ = win.show();
     let _ = win.set_focus();
+    if let Some(b) = app.get_webview_window(BUBBLE) {
+        let _ = b.hide();
+    }
     let _ = app.emit_to(PANEL, "panel-shown", ());
 }
 
 pub fn hide(app: &AppHandle) {
     if let Some(win) = window(app) {
         let _ = win.hide();
+    }
+    if app.state::<AppState>().settings().bubble_visible {
+        if let Some(b) = app.get_webview_window(BUBBLE) {
+            let _ = b.show();
+        }
     }
 }
 
@@ -86,13 +96,15 @@ fn place(app: &AppHandle, panel: &WebviewWindow) {
     let scale = m.scale_factor();
     let pad =
         (bubble::padding(app.state::<AppState>().settings().bubble_size) as f64 * scale) as i32;
+    // The panel takes the bubble's place: its outer edge lines up with the
+    // bubble's and it opens towards the middle of the screen.
     let bubble_on_right = bpos.x + bw / 2 > ax + aw / 2;
     let x = if bubble_on_right {
-        bpos.x - pw + pad
+        bpos.x + bw - pad / 2 - pw
     } else {
-        bpos.x + bw - pad
+        bpos.x + pad / 2
     };
-    let y = bpos.y + bh / 2 - (60.0 * scale) as i32;
+    let y = bpos.y - (24.0 * scale) as i32;
     let x = x.clamp(ax, (ax + aw - pw).max(ax));
     let y = y.clamp(ay, (ay + ah - ph).max(ay));
     let _ = panel.set_position(PhysicalPosition::new(x, y));

@@ -40,6 +40,7 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 
 **Le panneau du jour** (clic sur la bulle)
 
+- La bulle s'efface tant que le panneau est ouvert.
 - Uniquement les tâches **du jour**. Une tâche cochée disparaît, avec « Annuler » pendant quelques secondes.
 - Ajout rapide avec <kbd>Entrée</kbd> et choix de la date : aujourd'hui, demain ou une date précise.
 - Double-clic pour renommer, glisser pour réordonner, un clic pour reporter à demain.
@@ -48,12 +49,12 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 
 **Report automatique** des tâches non terminées au lendemain (désactivable ; elles apparaissent alors « En retard »).
 
-**Rappels** : une notification toutes les heures, toutes les 2 h ou à la fréquence choisie, avec le nombre de tâches restantes.
+**Rappels** : une notification toutes les heures, toutes les 2 h ou à la fréquence choisie, qui dit où vous en êtes (« Il te reste 4 tâches sur 9, belle progression »). Cocher la dernière tâche du jour déclenche une petite fête avec confettis.
 
-**Pauses écran** : toutes les *N* minutes, un écran sombre et apaisant couvre tous les moniteurs, avec un compte à rebours et une animation de respiration. Boutons « Reporter » et « Passer » (« Passer » peut être désactivé).
+**Pauses écran** : toutes les *N* minutes, un écran sombre et apaisant couvre tous les moniteurs, avec un carillon doux qui monte peu à peu, une grenouille endormie, un compte à rebours et un message sympa qui vous appelle par votre prénom (38 par langue, dont des messages du soir). « Reporter » et « Je continue » restent toujours disponibles.
 
 **Et aussi** : plage active (heures et jours) pour les rappels et les pauses, thème clair / sombre / système,
-français et anglais, lancement au démarrage, raccourci clavier global (<kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd> par défaut),
+français, anglais, turc, allemand et espagnol, lancement au démarrage, raccourci clavier global (<kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd> par défaut),
 export / import JSON. Les données restent sur votre ordinateur (SQLite local) : pas de compte, pas de cloud, pas de télémétrie.
 
 ## Installation

@@ -1,0 +1,25 @@
+# Roadmap
+
+Requests are listed here as soon as they come in, so nothing gets lost. Tick them off as they ship.
+
+## v0.2 — requested and shipped 2026-12-15
+
+- [x] **5 languages**: English, French, Turkish, German, Spanish.
+- [x] **Bubble hides while the panel is open** and comes back when the panel closes.
+- [x] **Break screen sound**: a soft chime that starts quietly and swells, when the break screen arrives (can be turned off).
+- [x] **"I'll keep going" button** always available on the break screen: the user can always force their way back.
+- [x] **Personal break messages**: ~30 friendly, funny lines per language, using the user's first name
+      ("Hey Fabian, you're not a robot, you need rest." / "Hey Fabian, no table football here?").
+      Evening lines to close the day ("Sufficient unto the day…"). Kept in one easy-to-edit file.
+- [x] **First name** setting, used in break messages, reminders and congratulations.
+- [x] **Break mascot**: a cute sleepy frog on the break screen (it wakes up happy when the break ends).
+- [x] **Progress-aware reminders**: "4 of 9 tasks left, good pace", "8 of 9 left, time to get going",
+      "1 of 9 left, almost there!".
+- [x] **Celebration** when the very last task of the day is checked.
+
+## Later
+
+- Idle detection for breaks (skip when the user is away) and full-screen video detection.
+- Recurring tasks, notes on tasks.
+- Signed and notarized macOS builds, Windows code signing, auto-update.
+- Stay above other apps' native full-screen windows on macOS (`tauri-nspanel`).

@@ -8,6 +8,7 @@
   import TaskRow from "$lib/components/TaskRow.svelte";
   import AddTask from "$lib/components/AddTask.svelte";
   import EmptyState from "$lib/components/EmptyState.svelte";
+  import Celebration from "$lib/components/Celebration.svelte";
 
   type View = "today" | "upcoming" | "history";
 
@@ -21,6 +22,7 @@
   let completedToday = $state(0);
   let addInput: HTMLInputElement | undefined = $state();
 
+  let celebrating = $state(false);
   let toast = $state<{ text: string; undo?: () => void } | null>(null);
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -54,8 +56,11 @@
   const add = (title: string, due: string) => tasks.add(title, due).then(() => {});
 
   async function complete(task: Task) {
+    // The last open task of the day: time to celebrate.
+    const last = todayTasks.length === 1 && todayTasks[0].id === task.id && overdue.length === 0;
     await tasks.complete(task.id);
     showToast(t("toast.completed"), () => tasks.reopen(task.id));
+    if (last) celebrating = true;
   }
 
   async function remove(task: Task) {
@@ -269,6 +274,10 @@
       {/if}
     {/if}
   </section>
+
+  {#if celebrating}
+    <Celebration name={prefs.settings?.userName ?? ""} onclose={() => (celebrating = false)} />
+  {/if}
 
   {#if toast}
     <div class="toast" role="status">

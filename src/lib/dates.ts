@@ -1,6 +1,7 @@
 // Calendar helpers. Tasks use local days as YYYY-MM-DD strings.
 
-export type Lang = "fr" | "en";
+import { LOCALES, type Lang } from "./i18n";
+export type { Lang };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -28,17 +29,17 @@ export function daysBetween(fromISO: string, toISO: string): number {
   return Math.round(ms / 86_400_000);
 }
 
-const locale = (lang: Lang) => (lang === "fr" ? "fr-FR" : "en-US");
+const locale = (lang: Lang) => LOCALES[lang];
 
 /** "Today", "Tomorrow", "Yesterday", or "Thursday, Dec 18". */
 export function dayLabel(iso: string, lang: Lang, today = todayISO()): string {
   const diff = daysBetween(today, iso);
-  const words = {
-    fr: { 0: "Aujourd'hui", 1: "Demain", [-1]: "Hier" },
-    en: { 0: "Today", 1: "Tomorrow", [-1]: "Yesterday" },
-  }[lang] as Record<number, string>;
-  if (diff in words) return words[diff];
   const d = parseISODay(iso);
+  if (Math.abs(diff) <= 1) {
+    // "Today", "Tomorrow", "Yesterday" in every language, from the platform.
+    const rel = new Intl.RelativeTimeFormat(locale(lang), { numeric: "auto" }).format(diff, "day");
+    return rel.charAt(0).toLocaleUpperCase(locale(lang)) + rel.slice(1);
+  }
   const sameYear = d.getFullYear() === parseISODay(today).getFullYear();
   const label = d.toLocaleDateString(locale(lang), {
     weekday: "long",

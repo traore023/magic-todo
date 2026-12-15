@@ -13,7 +13,7 @@ export interface Task {
   carried: number;
 }
 
-export type LanguagePref = "system" | "fr" | "en";
+export type LanguagePref = "system" | "en" | "fr" | "tr" | "de" | "es";
 export type ThemePref = "system" | "light" | "dark";
 
 export interface Settings {
@@ -21,6 +21,8 @@ export interface Settings {
   theme: ThemePref;
   autostart: boolean;
   shortcut: string;
+  /** First name used in break messages, reminders and congratulations. */
+  userName: string;
 
   bubbleVisible: boolean;
   bubbleSize: number;
@@ -40,7 +42,7 @@ export interface Settings {
   breakIntervalMin: number;
   breakDurationMin: number;
   breakSnoozeMin: number;
-  breakAllowSkip: boolean;
+  breakSound: boolean;
 
   activeStart: string;
   activeEnd: string;
@@ -55,8 +57,8 @@ export interface SaveResult {
 
 export interface BreakInfo {
   durationSecs: number;
-  allowSkip: boolean;
   snoozeMin: number;
+  sound: boolean;
   primary: boolean;
 }
 
