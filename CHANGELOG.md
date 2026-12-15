@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows
 
 - The app is now called **Magic To-Do** (it was "Bulle"). Existing tasks and settings are carried over
   automatically on first launch, and old backups still import.
+- The floating bubble is now the app logo (and so is the size preview in Settings).
 - A chosen date reads "22 December" in the add bar; the weekday is added when the panel is wide enough.
 
 ## [0.4.0] — 2026-12-15

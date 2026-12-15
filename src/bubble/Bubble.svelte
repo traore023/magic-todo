@@ -90,13 +90,7 @@
     onpointerleave={() => (hovered = false)}
     oncontextmenu={onContextMenu}
   >
-    <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true">
-      {#if count === 0}
-        <path d="M6.5 12.5l3.5 3.5 7.5-8" />
-      {:else}
-        <path d="M5 7.5l1.5 1.5L9 6.5M5 13.5l1.5 1.5L9 12.5M12.5 8h6.5M12.5 14h6.5" />
-      {/if}
-    </svg>
+    <img class="logo" src="/logo.png" alt="" draggable="false" />
 
     {#if count > 0}
       <span class="badge" class:wide={badgeText.length > 1}>{badgeText}</span>
@@ -126,14 +120,11 @@
     position: relative;
     width: var(--size);
     height: var(--size);
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 55%),
-      var(--gradient);
+    /* The app logo is the bubble: same rounded square, same glow. */
+    border-radius: 26%;
     box-shadow:
-      0 6px 16px rgba(76, 52, 200, 0.35),
-      0 1px 3px rgba(0, 0, 0, 0.2),
-      inset 0 -3px 8px rgba(0, 0, 0, 0.12);
+      0 6px 16px rgba(124, 58, 237, 0.4),
+      0 1px 3px rgba(0, 0, 0, 0.2);
     display: grid;
     place-items: center;
     color: #fff;
@@ -146,9 +137,8 @@
   .bubble:hover {
     transform: scale(1.06);
     box-shadow:
-      0 10px 24px rgba(76, 52, 200, 0.45),
-      0 1px 3px rgba(0, 0, 0, 0.2),
-      inset 0 -3px 8px rgba(0, 0, 0, 0.12);
+      0 10px 24px rgba(124, 58, 237, 0.55),
+      0 1px 3px rgba(0, 0, 0, 0.2);
   }
   .bubble:active {
     transform: scale(0.96);
@@ -157,20 +147,18 @@
     outline: none;
   }
 
-  .glyph {
-    width: 48%;
-    height: 48%;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .logo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+    pointer-events: none;
+    user-select: none;
   }
-
   .badge {
     position: absolute;
-    top: -4%;
-    right: -4%;
+    top: -9%;
+    right: -9%;
     min-width: calc(var(--size) * 0.38);
     height: calc(var(--size) * 0.38);
     padding: 0 calc(var(--size) * 0.08);
@@ -187,7 +175,7 @@
       0 2px 6px rgba(229, 72, 77, 0.5);
   }
   .badge.wide {
-    right: -10%;
+    right: -14%;
   }
   .badge.ok {
     width: calc(var(--size) * 0.38);

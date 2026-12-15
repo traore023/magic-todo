@@ -255,7 +255,10 @@
               <Field label={t("s.bubble.size")} stacked>
                 <div class="size-row">
                   <div class="preview" style:--size="{s.bubbleSize}px">
-                    <span class="mini" style:opacity={s.bubbleIdleOpacity}><span class="mini-badge">3</span></span>
+                    <span class="mini" style:opacity={s.bubbleIdleOpacity}>
+                      <img src="/logo.png" alt="" draggable="false" />
+                      <span class="mini-badge">3</span>
+                    </span>
                   </div>
                   <div class="size-controls">
                     <div class="chips">
@@ -582,20 +585,23 @@
     position: relative;
     width: var(--size);
     height: var(--size);
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.35), transparent 55%),
-      var(--gradient);
-    box-shadow: 0 6px 16px rgba(76, 52, 200, 0.35);
+    border-radius: 26%;
+    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
     transition:
       width 0.2s var(--ease),
       height 0.2s var(--ease),
       opacity 0.2s;
   }
+  .mini img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+  }
   .mini-badge {
     position: absolute;
-    top: -4%;
-    right: -4%;
+    top: -9%;
+    right: -9%;
     width: calc(var(--size) * 0.38);
     height: calc(var(--size) * 0.38);
     border-radius: 50%;
