@@ -1,6 +1,8 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
   import DatePicker from "./DatePicker.svelte";
+  import PriorityMenu from "./PriorityMenu.svelte";
+  import { PRIORITY_KEY, parsePriority, type Priority } from "$lib/priority";
   import { t, prefs } from "$lib/prefs.svelte";
   import { addDays, shortDayLabel, todayISO } from "$lib/dates";
 
@@ -13,7 +15,7 @@
     /** 0 = today, 1 = tomorrow. */
     defaultOffset?: number;
     placeholder: string;
-    onadd: (title: string, dueDate: string) => void | Promise<void>;
+    onadd: (title: string, dueDate: string, priority: Priority) => void | Promise<void>;
     input?: HTMLInputElement;
   } = $props();
 
@@ -22,17 +24,26 @@
   let due = $state(addDays(todayISO(), defaultOffset));
   let pickerOpen = $state(false);
   let chip: HTMLButtonElement | undefined = $state();
+  let priority = $state<Priority>(0);
+  let prioOpen = $state(false);
+  let prioChip: HTMLButtonElement | undefined = $state();
+  // "!1", "!2" or "!3" typed in the title wins over the menu.
+  const typed = $derived(parsePriority(title).priority);
+  const shown = $derived<Priority>(typed ?? priority);
 
   const label = $derived(shortDayLabel(due, prefs.lang));
   const isDefault = $derived(due === addDays(todayISO(), defaultOffset));
 
   async function submit(e: Event) {
     e.preventDefault();
-    const value = title.trim();
+    const parsed = parsePriority(title.trim());
+    const value = parsed.title;
     if (!value) return;
+    const p = parsed.priority ?? priority;
     title = "";
-    await onadd(value, due);
+    await onadd(value, due, p);
     due = addDays(todayISO(), defaultOffset);
+    priority = 0;
   }
 </script>
 
@@ -40,6 +51,32 @@
   <span class="plus"><Icon name="plus" size={16} stroke={2.4} /></span>
   <input bind:this={input} bind:value={title} {placeholder} maxlength="500" />
   <div class="when">
+    <button
+      bind:this={prioChip}
+      type="button"
+      class="chip flag p{shown}"
+      class:custom={shown > 0}
+      class:open={prioOpen}
+      onclick={() => (prioOpen = !prioOpen)}
+      title={shown ? t(PRIORITY_KEY[shown]) : `${t("priority.set")} · ${t("priority.hint")}`}
+      aria-label={shown ? t(PRIORITY_KEY[shown]) : t("priority.set")}
+      aria-haspopup="menu"
+      aria-expanded={prioOpen}
+    >
+      <Icon name="flag" size={13} />
+    </button>
+    {#if prioOpen && prioChip}
+      <PriorityMenu
+        anchor={prioChip}
+        value={shown}
+        onpick={(p) => {
+          priority = p;
+          if (typed !== null) title = parsePriority(title).title;
+          input?.focus();
+        }}
+        onclose={() => (prioOpen = false)}
+      />
+    {/if}
     <button
       bind:this={chip}
       type="button"
@@ -71,6 +108,15 @@
 </form>
 
 <style>
+  .chip.flag.p3 {
+    color: var(--prio-high);
+  }
+  .chip.flag.p2 {
+    color: var(--prio-medium);
+  }
+  .chip.flag.p1 {
+    color: var(--prio-low);
+  }
   .add {
     position: relative;
     display: flex;

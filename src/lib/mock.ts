@@ -50,13 +50,14 @@ const task = (id: number, title: string, dueDate: string, extra: Partial<Task> =
   doneAt: null,
   createdAt: now(),
   carried: 0,
+  priority: 0,
   ...extra,
 });
 
 let tasks: Task[] = [
-  task(1, "Relire la PR du module de paiement", today),
-  task(2, "Appeler le comptable", today, { carried: 1 }),
-  task(3, "Préparer la démo de jeudi", today),
+  task(1, "Relire la PR du module de paiement", today, { priority: 3 }),
+  task(2, "Appeler le comptable", today, { carried: 1, priority: 2 }),
+  task(3, "Préparer la démo de jeudi", today, { priority: 1 }),
   task(4, "Envoyer la facture de novembre", addDays(today, 1)),
   task(5, "Rendez-vous dentiste", addDays(today, 3)),
   task(6, "Mettre à jour les dépendances", today, { doneAt: now() }),
@@ -90,10 +91,15 @@ mockIPC(
           .sort((a, b) => b.doneAt!.localeCompare(a.doneAt!));
       case "task_add": {
         const t = task(nextId++, args.title, args.dueDate ?? today);
+        t.priority = args.priority ?? 0;
         tasks.push(t);
         changed();
         return t;
       }
+      case "task_set_priority":
+        find().priority = args.priority;
+        changed();
+        return find();
       case "task_rename":
         find().title = args.title;
         changed();

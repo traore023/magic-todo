@@ -19,7 +19,12 @@ pub struct Task {
     pub created_at: String,
     /// How many times the task was carried over to the next day.
     pub carried: i64,
+    /// 0 = none (default), 1 = low, 2 = medium, 3 = high.
+    #[serde(default)]
+    pub priority: i64,
 }
+
+pub const PRIORITY_MAX: i64 = 3;
 
 /// Every user preference. Unknown or missing fields fall back to their
 /// defaults, so older settings keep loading after an upgrade.

@@ -40,6 +40,8 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 
 **Le panneau du jour** (clic sur la bulle)
 
+- Trois priorités (haute, moyenne, basse), visibles à la couleur du rond devant chaque tâche. On les choisit
+  avec le petit drapeau, ou en tapant `!1`, `!2` ou `!3` dans une nouvelle tâche. Aucune priorité par défaut.
 - La bulle s'efface tant que le panneau est ouvert.
 - Uniquement les tâches **du jour**. Une tâche cochée disparaît, avec « Annuler » pendant quelques secondes.
 - Ajout rapide avec <kbd>Entrée</kbd> et choix de la date : aujourd'hui, demain ou une date précise.

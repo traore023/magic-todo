@@ -11,6 +11,8 @@ export interface Task {
   createdAt: string;
   /** How many times it was carried over to the next day. */
   carried: number;
+  /** 0 = none, 1 = low, 2 = medium, 3 = high. */
+  priority: number;
 }
 
 export type LanguagePref = "system" | "en" | "fr" | "tr" | "de" | "es";

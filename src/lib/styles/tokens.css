@@ -16,6 +16,13 @@
   --danger: #e5484d;
   --warning: #d97706;
   --warning-soft: rgba(217, 119, 6, 0.12);
+  /* Task priorities: high, medium, low. */
+  --prio-high: #e5484d;
+  --prio-high-soft: rgba(229, 72, 77, 0.14);
+  --prio-medium: #f08c00;
+  --prio-medium-soft: rgba(240, 140, 0, 0.14);
+  --prio-low: #3b82f6;
+  --prio-low-soft: rgba(59, 130, 246, 0.14);
 
   --radius-xs: 6px;
   --radius-sm: 8px;

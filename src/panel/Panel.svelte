@@ -113,7 +113,8 @@
 
   // Actions -----------------------------------------------------------------
 
-  const add = (title: string, due: string) => tasks.add(title, due).then(() => {});
+  const add = (title: string, due: string, priority: number) => tasks.add(title, due, priority).then(() => {});
+  const setPriority = (task: Task, priority: number) => tasks.setPriority(task.id, priority).then(() => {});
 
   async function complete(task: Task) {
     // The last open task of the day: time to celebrate.
@@ -133,7 +134,7 @@
 
   async function remove(task: Task) {
     await tasks.remove(task.id);
-    if (view !== "history") showToast(t("toast.deleted"), () => tasks.add(task.title, task.dueDate).then(() => {}));
+    if (view !== "history") showToast(t("toast.deleted"), () => tasks.add(task.title, task.dueDate, task.priority).then(() => {}));
   }
 
   async function move(task: Task, due: string) {
@@ -301,7 +302,7 @@
             <button class="link" onclick={bringAllOverdue}>{t("overdue.bringAll")}</button>
           </div>
           {#each overdue as task (task.id)}
-            <TaskRow {task} mode="overdue" oncomplete={complete} ondelete={remove} onmove={move} />
+            <TaskRow {task} mode="overdue" oncomplete={complete} ondelete={remove} onmove={move} onpriority={setPriority} />
           {/each}
         </div>
       {/if}
@@ -329,6 +330,7 @@
                 dragging={dragId === task.id}
                 oncomplete={complete}
                 onrename={rename}
+                onpriority={setPriority}
                 ondelete={remove}
                 onmove={move}
               />
@@ -366,7 +368,7 @@
           <div class="group">
             <div class="group-head"><span>{dayLabel(group.day, prefs.lang, today)}</span></div>
             {#each group.items as task (task.id)}
-              <TaskRow {task} mode="upcoming" oncomplete={complete} onrename={rename} ondelete={remove} onmove={move} />
+              <TaskRow {task} mode="upcoming" oncomplete={complete} onrename={rename} ondelete={remove} onmove={move} onpriority={setPriority} />
             {/each}
           </div>
         {/each}

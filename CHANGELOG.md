@@ -11,6 +11,11 @@ All notable changes to this project are documented here. The format follows
 - Welcome on first launch: first name and language, then a guided tour of the bubble, reminders,
   breaks and active hours settings. Replay it from Settings → About.
 
+### Added
+
+- Task priorities: high, medium or low (none by default), shown as the colour of the task's circle.
+  Set from the flag button or by typing `!1`, `!2` or `!3` in a new task.
+
 ### Changed
 
 - The bubble is a perfect circle cut from the logo, with no shadow or glow; its size ranges from 30 to 80 px.

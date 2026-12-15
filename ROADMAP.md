@@ -47,6 +47,7 @@ Requests are listed here as soon as they come in, so nothing gets lost. Tick the
 - [x] **No more flash when Settings opens**: the window is painted in the theme's colour and shown once ready.
 - [x] **Welcome on first launch**: asks for a first name (and language), then a short guided tour of the
       main settings. It can be replayed from Settings → About.
+- [x] **Priorities**: three levels, coloured circle in front of each task, flag menu or `!1`–`!3`.
 - [x] **Round bubble, no shadow**: the logo cut into a circle, nothing around it; size from 30 to 80 px.
 
 ## Later

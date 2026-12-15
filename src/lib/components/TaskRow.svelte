@@ -1,6 +1,8 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
   import DatePicker from "./DatePicker.svelte";
+  import PriorityMenu from "./PriorityMenu.svelte";
+  import { PRIORITY_KEY, type Priority } from "$lib/priority";
   import { t, prefs } from "$lib/prefs.svelte";
   import { addDays, dayLabel, timeOf, todayISO } from "$lib/dates";
   import type { Task } from "$lib/types";
@@ -16,6 +18,7 @@
     onmove,
     onredo,
     onreopen,
+    onpriority,
     dragging = false,
   }: {
     task: Task;
@@ -26,6 +29,7 @@
     onmove?: (t: Task, dueDate: string) => void;
     onredo?: (t: Task) => void;
     onreopen?: (t: Task) => void;
+    onpriority?: (t: Task, p: Priority) => void;
     dragging?: boolean;
   } = $props();
 
@@ -37,6 +41,10 @@
 
   const done = $derived(mode === "history" || mode === "doneToday");
   const reopenable = $derived(mode === "doneToday");
+  let prioOpen = $state(false);
+  let prioBtn: HTMLButtonElement | undefined = $state();
+  const prio = $derived((done ? 0 : task.priority) as Priority);
+  const prioLabel = $derived(prio ? t(PRIORITY_KEY[prio]) : "");
 
   function check() {
     if (checking || done) return;
@@ -72,7 +80,7 @@
 
 </script>
 
-<div class="row" class:checking class:done class:dragging class:picking={pickerOpen} class:done-today={mode === "doneToday"}>
+<div class="row p{prio}" class:checking class:done class:dragging class:picking={pickerOpen || prioOpen} class:done-today={mode === "doneToday"}>
   {#if mode === "today"}
     <span class="grip" title={t("task.drag")}><Icon name="grip" size={14} /></span>
   {/if}
@@ -82,8 +90,8 @@
     class:on={checking || done}
     class:reopenable
     onclick={() => (reopenable ? onreopen?.(task) : check())}
-    aria-label={reopenable ? t("task.reopen") : t("task.done")}
-    title={reopenable ? t("task.reopen") : done ? "" : t("task.done")}
+    aria-label={reopenable ? t("task.reopen") : [t("task.done"), prioLabel].filter(Boolean).join(" · ")}
+    title={reopenable ? t("task.reopen") : done ? "" : [t("task.done"), prioLabel].filter(Boolean).join(" · ")}
     disabled={done && !reopenable}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" /></svg>
@@ -114,6 +122,20 @@
 
   {#if !editing}
     <div class="actions">
+      {#if mode === "today" || mode === "upcoming" || mode === "overdue"}
+        <button
+          bind:this={prioBtn}
+          class="icon-btn flag p{prio}"
+          class:active={prioOpen}
+          title={t("priority.set")}
+          aria-label={t("priority.set")}
+          aria-haspopup="menu"
+          aria-expanded={prioOpen}
+          onclick={() => (prioOpen = !prioOpen)}
+        >
+          <Icon name="flag" size={15} />
+        </button>
+      {/if}
       {#if mode === "today"}
         <button class="icon-btn" title={t("task.edit")} aria-label={t("task.edit")} onclick={startEdit}>
           <Icon name="pencil" size={15} />
@@ -156,6 +178,9 @@
         <Icon name="trash" size={15} />
       </button>
     </div>
+  {/if}
+  {#if prioOpen && prioBtn}
+    <PriorityMenu anchor={prioBtn} value={task.priority} onpick={(p) => onpriority?.(task, p)} onclose={() => (prioOpen = false)} />
   {/if}
   {#if pickerOpen && dateBtn}
     <DatePicker
@@ -219,6 +244,28 @@
       border-color 0.15s,
       background 0.2s,
       transform 0.2s var(--ease-spring);
+  }
+  /* Priority: the ring of the checkbox takes its colour, softly filled. */
+  .p3 .check:not(.on) {
+    border-color: var(--prio-high);
+    background: var(--prio-high-soft);
+  }
+  .p2 .check:not(.on) {
+    border-color: var(--prio-medium);
+    background: var(--prio-medium-soft);
+  }
+  .p1 .check:not(.on) {
+    border-color: var(--prio-low);
+    background: var(--prio-low-soft);
+  }
+  .flag.p3 {
+    color: var(--prio-high);
+  }
+  .flag.p2 {
+    color: var(--prio-medium);
+  }
+  .flag.p1 {
+    color: var(--prio-low);
   }
   .check:hover:not(:disabled) {
     border-color: var(--accent);

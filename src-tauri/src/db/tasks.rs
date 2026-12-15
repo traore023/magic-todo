@@ -1,13 +1,13 @@
 //! Task queries. Every function takes "today" explicitly so the logic can be
 //! tested without touching the system clock.
 
-use crate::models::Task;
+use crate::models::{Task, PRIORITY_MAX};
 use chrono::NaiveDate;
 use rusqlite::{params, Connection, Row};
 
 pub type Result<T> = std::result::Result<T, String>;
 
-const COLUMNS: &str = "id, title, due_date, position, done_at, created_at, carried";
+const COLUMNS: &str = "id, title, due_date, position, done_at, created_at, carried, priority";
 
 fn from_row(r: &Row) -> rusqlite::Result<Task> {
     Ok(Task {
@@ -18,6 +18,7 @@ fn from_row(r: &Row) -> rusqlite::Result<Task> {
         done_at: r.get(4)?,
         created_at: r.get(5)?,
         carried: r.get(6)?,
+        priority: r.get(7)?,
     })
 }
 
@@ -159,13 +160,25 @@ pub fn all(conn: &Connection) -> Result<Vec<Task>> {
     )
 }
 
+#[cfg(test)]
 pub fn add(conn: &Connection, title: &str, due: NaiveDate, now: &str) -> Result<Task> {
+    add_with_priority(conn, title, due, 0, now)
+}
+
+pub fn add_with_priority(
+    conn: &Connection,
+    title: &str,
+    due: NaiveDate,
+    priority: i64,
+    now: &str,
+) -> Result<Task> {
     let title = clean_title(title)?;
     let due = day(due);
     let pos = next_position(conn, &due)?;
     conn.execute(
-        "INSERT INTO tasks (title, due_date, position, created_at) VALUES (?1, ?2, ?3, ?4)",
-        params![title, due, pos, now],
+        "INSERT INTO tasks (title, due_date, position, created_at, priority)
+         VALUES (?1, ?2, ?3, ?4, ?5)",
+        params![title, due, pos, now, priority.clamp(0, PRIORITY_MAX)],
     )
     .map_err(err)?;
     get(conn, conn.last_insert_rowid())
@@ -176,6 +189,15 @@ pub fn rename(conn: &Connection, id: i64, title: &str) -> Result<Task> {
     conn.execute(
         "UPDATE tasks SET title = ?1 WHERE id = ?2",
         params![title, id],
+    )
+    .map_err(err)?;
+    get(conn, id)
+}
+
+pub fn set_priority(conn: &Connection, id: i64, priority: i64) -> Result<Task> {
+    conn.execute(
+        "UPDATE tasks SET priority = ?1 WHERE id = ?2",
+        params![priority.clamp(0, PRIORITY_MAX), id],
     )
     .map_err(err)?;
     get(conn, id)
@@ -212,7 +234,7 @@ pub fn reopen(conn: &Connection, id: i64) -> Result<()> {
 /// "Do it again": a fresh copy for today, the history entry stays.
 pub fn redo(conn: &Connection, id: i64, today: NaiveDate, now: &str) -> Result<Task> {
     let original = get(conn, id)?;
-    add(conn, &original.title, today, now)
+    add_with_priority(conn, &original.title, today, original.priority, now)
 }
 
 pub fn delete(conn: &Connection, id: i64) -> Result<()> {
@@ -267,8 +289,8 @@ pub fn replace_all(conn: &mut Connection, tasks: &[Task]) -> Result<()> {
                 .map_err(|e| format!("invalid date {stamp:?}: {e}"))?;
         }
         tx.execute(
-            "INSERT INTO tasks (id, title, due_date, position, done_at, created_at, carried)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            "INSERT INTO tasks (id, title, due_date, position, done_at, created_at, carried, priority)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
             params![
                 t.id,
                 clean_title(&t.title)?,
@@ -276,7 +298,8 @@ pub fn replace_all(conn: &mut Connection, tasks: &[Task]) -> Result<()> {
                 t.position,
                 t.done_at,
                 t.created_at,
-                t.carried.max(0)
+                t.carried.max(0),
+                t.priority.clamp(0, PRIORITY_MAX)
             ],
         )
         .map_err(err)?;
@@ -293,6 +316,19 @@ mod tests {
 
     fn d(s: &str) -> NaiveDate {
         parse_day(s).unwrap()
+    }
+
+    #[test]
+    fn priority_defaults_to_none_and_is_clamped() {
+        let db = Db::memory();
+        let conn = db.lock();
+        let t = add(&conn, "plain", d("2026-12-15"), NOW).unwrap();
+        assert_eq!(t.priority, 0);
+        assert_eq!(set_priority(&conn, t.id, 3).unwrap().priority, 3);
+        assert_eq!(set_priority(&conn, t.id, 9).unwrap().priority, 3);
+        assert_eq!(set_priority(&conn, t.id, -1).unwrap().priority, 0);
+        let h = add_with_priority(&conn, "urgent", d("2026-12-15"), 3, NOW).unwrap();
+        assert_eq!(h.priority, 3);
     }
 
     #[test]

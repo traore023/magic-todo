@@ -99,6 +99,7 @@ pub fn run() {
             commands::tasks::tasks_history,
             commands::tasks::task_add,
             commands::tasks::task_rename,
+            commands::tasks::task_set_priority,
             commands::tasks::task_reschedule,
             commands::tasks::task_complete,
             commands::tasks::task_reopen,
