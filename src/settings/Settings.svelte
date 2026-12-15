@@ -72,9 +72,9 @@
   // Presets -----------------------------------------------------------------
 
   const sizePresets = [
-    { value: 48, key: "s.bubble.small" },
-    { value: 60, key: "s.bubble.medium" },
-    { value: 80, key: "s.bubble.large" },
+    { value: 36, key: "s.bubble.small" },
+    { value: 52, key: "s.bubble.medium" },
+    { value: 68, key: "s.bubble.large" },
   ] as const;
 
   const widthPresets = [
@@ -275,7 +275,7 @@
                 <div class="size-row">
                   <div class="preview" style:--size="{s.bubbleSize}px">
                     <span class="mini" style:opacity={s.bubbleIdleOpacity}>
-                      <img src="/logo.png" alt="" draggable="false" />
+                      <img src="/bubble.png" alt="" draggable="false" />
                       <span class="mini-badge">3</span>
                     </span>
                   </div>
@@ -293,7 +293,7 @@
                       {/each}
                     </div>
                     <div class="range">
-                      <input type="range" min="40" max="120" step="2" bind:value={s.bubbleSize} oninput={save} />
+                      <input type="range" min="25" max="80" step="1" bind:value={s.bubbleSize} oninput={save} />
                       <span class="value">{s.bubbleSize} px</span>
                     </div>
                   </div>
@@ -609,8 +609,7 @@
     position: relative;
     width: var(--size);
     height: var(--size);
-    border-radius: 26%;
-    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.4);
+    border-radius: 50%;
     transition:
       width 0.2s var(--ease),
       height 0.2s var(--ease),
@@ -624,18 +623,18 @@
   }
   .mini-badge {
     position: absolute;
-    top: -9%;
-    right: -9%;
-    width: calc(var(--size) * 0.38);
-    height: calc(var(--size) * 0.38);
+    top: -6%;
+    right: -6%;
+    width: max(14px, calc(var(--size) * 0.38));
+    height: max(14px, calc(var(--size) * 0.38));
     border-radius: 50%;
     background: var(--badge);
     color: #fff;
-    font-size: calc(var(--size) * 0.22);
+    font-size: max(9px, calc(var(--size) * 0.22));
     font-weight: 700;
     display: grid;
     place-items: center;
-    box-shadow: 0 0 0 2px #fff;
+    box-shadow: 0 0 0 1.5px #fff;
   }
   .size-controls {
     flex: 1;

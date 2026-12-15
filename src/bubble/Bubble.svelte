@@ -90,7 +90,7 @@
     onpointerleave={() => (hovered = false)}
     oncontextmenu={onContextMenu}
   >
-    <img class="logo" src="/logo.png" alt="" draggable="false" />
+    <img class="logo" src="/bubble.png" alt="" draggable="false" />
 
     {#if count > 0}
       <span class="badge" class:wide={badgeText.length > 1}>{badgeText}</span>
@@ -120,25 +120,18 @@
     position: relative;
     width: var(--size);
     height: var(--size);
-    /* The app logo is the bubble: same rounded square, same glow. */
-    border-radius: 26%;
-    box-shadow:
-      0 6px 16px rgba(124, 58, 237, 0.4),
-      0 1px 3px rgba(0, 0, 0, 0.2);
+    /* The app logo, cut into a circle. No shadow: it stays crisp on any background. */
+    border-radius: 50%;
     display: grid;
     place-items: center;
     color: #fff;
     transition:
       transform 0.25s var(--ease-spring),
-      opacity 0.25s var(--ease),
-      box-shadow 0.25s var(--ease);
+      opacity 0.25s var(--ease);
     touch-action: none;
   }
   .bubble:hover {
     transform: scale(1.06);
-    box-shadow:
-      0 10px 24px rgba(124, 58, 237, 0.55),
-      0 1px 3px rgba(0, 0, 0, 0.2);
   }
   .bubble:active {
     transform: scale(0.96);
@@ -157,34 +150,30 @@
   }
   .badge {
     position: absolute;
-    top: -9%;
-    right: -9%;
-    min-width: calc(var(--size) * 0.38);
-    height: calc(var(--size) * 0.38);
+    top: -6%;
+    right: -6%;
+    min-width: max(14px, calc(var(--size) * 0.38));
+    height: max(14px, calc(var(--size) * 0.38));
     padding: 0 calc(var(--size) * 0.08);
     border-radius: 999px;
     background: var(--badge);
     color: #fff;
-    font-size: calc(var(--size) * 0.22);
+    font-size: max(9px, calc(var(--size) * 0.22));
     font-weight: 700;
-    line-height: calc(var(--size) * 0.38);
+    line-height: max(14px, calc(var(--size) * 0.38));
     font-variant-numeric: tabular-nums;
     text-align: center;
-    box-shadow:
-      0 0 0 2px #fff,
-      0 2px 6px rgba(229, 72, 77, 0.5);
+    box-shadow: 0 0 0 1.5px #fff;
   }
   .badge.wide {
     right: -14%;
   }
   .badge.ok {
-    width: calc(var(--size) * 0.38);
+    width: max(14px, calc(var(--size) * 0.38));
     min-width: 0;
     padding: 0;
     background: var(--success);
-    box-shadow:
-      0 0 0 2px #fff,
-      0 2px 6px rgba(22, 163, 74, 0.45);
+    box-shadow: 0 0 0 1.5px #fff;
     display: grid;
     place-items: center;
   }

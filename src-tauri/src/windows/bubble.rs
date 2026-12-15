@@ -6,7 +6,7 @@ use crate::windows::{monitor_at, BUBBLE};
 use std::time::Duration;
 use tauri::{AppHandle, LogicalSize, Manager, PhysicalPosition, Size, WebviewWindow};
 
-/// Transparent room around the circle for the badge and the shadow.
+/// Transparent room around the circle for the badge and the hover zoom.
 pub fn padding(size: u32) -> u32 {
     ((size as f64) * 0.22).round().max(10.0) as u32
 }

@@ -18,7 +18,7 @@ const settings: Settings = {
   shortcut: "CommandOrControl+Alt+B",
   userName: "Fabian",
   bubbleVisible: true,
-  bubbleSize: 60,
+  bubbleSize: 52,
   bubbleIdleOpacity: 0.9,
   bubbleSnap: true,
   bubbleSide: "right",

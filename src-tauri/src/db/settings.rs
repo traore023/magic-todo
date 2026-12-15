@@ -55,7 +55,7 @@ mod tests {
         )
         .unwrap();
         let s = load(&conn);
-        assert_eq!(s.bubble_size, 120, "clamped");
+        assert_eq!(s.bubble_size, 80, "clamped");
         assert!(s.carry_over, "missing field uses default");
     }
 }

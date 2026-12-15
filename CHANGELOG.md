@@ -11,6 +11,10 @@ All notable changes to this project are documented here. The format follows
 - Welcome on first launch: first name and language, then a guided tour of the bubble, reminders,
   breaks and active hours settings. Replay it from Settings → About.
 
+### Changed
+
+- The bubble is a perfect circle cut from the logo, with no shadow or glow; its size ranges from 25 to 80 px.
+
 ### Fixed
 
 - The Settings window no longer flashes white before showing its dark theme.
