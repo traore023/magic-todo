@@ -1,0 +1,154 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="96" height="96" alt="Bulle icon" />
+
+# Bulle
+
+**Today's tasks, always in sight.**
+
+A tiny floating bubble that sits on the edge of your screen and shows how many tasks are left *today*.
+Click it, check things off, get back to work.
+
+[![CI](https://img.shields.io/badge/CI-GitHub_Actions-6d5dfc)](.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-a855f7)](LICENSE)
+![Platforms](https://img.shields.io/badge/macOS%20·%20Windows%20·%20Linux-supported-17151f)
+![Built with Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db)
+
+[Français](README.fr.md) · [Features](#features) · [Install](#install) · [Build from source](#build-from-source) · [Contributing](CONTRIBUTING.md)
+
+<br />
+
+<img src="docs/screenshots/panel-light.jpg" width="300" alt="Today's tasks panel, light theme" />
+&nbsp;&nbsp;
+<img src="docs/screenshots/panel-dark.jpg" width="300" alt="Today's tasks panel, dark theme" />
+
+</div>
+
+---
+
+## Why Bulle?
+
+Note and to-do apps are great at storing tasks, and great at hiding them in a window you never open.
+Bulle does one thing differently: **your remaining tasks for today are always on screen**, as a small
+badge on a floating bubble, like an unread-messages counter. Tasks planned for other days stay out of
+the way until their day comes.
+
+## Features
+
+**The bubble**
+
+- Always on top, on every desktop/space, never in the taskbar.
+- Drag it anywhere. It snaps to the nearest screen edge (optional) and remembers its place.
+- A red badge shows how many tasks are left today. A green check when you're done.
+- Adjustable size (small, medium, large or anything from 40 to 120 px) and idle opacity.
+- Right-click for quick actions; hide it whenever you want and bring it back from the tray or the shortcut.
+
+<img src="docs/screenshots/bubble.png" width="100" alt="The floating bubble" />
+
+**Today's panel** (click the bubble)
+
+- Only **today's** tasks. Check one and it slides away, with *Undo* for a few seconds.
+- Quick add with <kbd>Enter</kbd>, with a date chip: today, tomorrow or any date.
+- Double-click to rename, drag to reorder, one click to move a task to tomorrow.
+- **Upcoming**: tasks planned for later days, grouped by day.
+- **History**: everything you've completed, by day, searchable, with *Do again today*.
+- Keyboard: <kbd>Esc</kbd> closes, <kbd>⌘/Ctrl</kbd>+<kbd>1/2/3</kbd> switch views, <kbd>⌘/Ctrl</kbd>+<kbd>,</kbd> opens settings.
+
+**Carry-over** — unfinished tasks move to the next day automatically (can be turned off; they then show up as *Overdue*).
+
+**Reminders** — a notification every hour, every 2 hours or at your own frequency, telling you how many tasks are left. Nothing is sent when you're done.
+
+**Screen breaks** — developers forget to stand up. Every *N* minutes a calm dark screen covers all your monitors with a countdown and a breathing animation. *Snooze* and *Skip* buttons (Skip can be disabled for the disciplined).
+
+<img src="docs/screenshots/break.jpg" width="620" alt="Screen break" />
+
+**Everything else**
+
+- Active hours and days for reminders and breaks (e.g. 9:00–19:00, Monday to Friday).
+- Light, dark or system theme. French and English.
+- Launch at login, global keyboard shortcut (default <kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd>).
+- JSON export and import. Your data stays on your computer in a local SQLite file. No account, no cloud, no telemetry.
+
+<img src="docs/screenshots/settings.jpg" width="620" alt="Settings window" />
+
+## Install
+
+Download the installer for your system from the [Releases](../../releases) page:
+
+| System  | File                                     |
+| ------- | ---------------------------------------- |
+| macOS   | `Bulle_x.y.z_aarch64.dmg` (Apple Silicon) or `_x64.dmg` (Intel) |
+| Windows | `Bulle_x.y.z_x64-setup.exe` or `.msi`    |
+| Linux   | `.AppImage`, `.deb` or `.rpm`            |
+
+> **macOS:** builds are not notarized yet. The first time, right-click the app → *Open*, or run
+> `xattr -dr com.apple.quarantine /Applications/Bulle.app`.
+
+Bulle lives in the menu bar (macOS) or system tray (Windows/Linux). Quit it from there.
+
+## Build from source
+
+Requirements: [Rust](https://rustup.rs) ≥ 1.92, [Node.js](https://nodejs.org) ≥ 20.19, and the
+[Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your system
+(Xcode Command Line Tools on macOS, WebView2 + MSVC on Windows, `webkit2gtk-4.1` on Linux).
+
+```bash
+git clone <this repository>
+cd bulle
+npm install
+npm run app:dev      # run the app with hot reload
+npm run app:build    # build installers into src-tauri/target/release/bundle
+```
+
+Other useful commands:
+
+```bash
+npm run dev          # UI only, in your browser, with fake data (no Rust needed)
+npm run check        # TypeScript + Svelte type checking
+npm test             # UI unit tests (Vitest)
+cd src-tauri && cargo test   # Rust tests: database, carry-over, timing rules
+```
+
+The UI preview (`npm run dev`) opens each window as a page: `/panel.html`, `/settings.html`,
+`/break.html`, `/bubble.html`. Add `?theme=dark` or `?theme=light` to force a theme.
+
+## How it works
+
+```
+src-tauri/               Rust core
+  src/db/                SQLite schema, migrations and queries (tasks, settings)
+  src/commands/          functions the UI calls via invoke()
+  src/scheduler/         day change + carry-over, reminders, screen breaks
+  src/windows/           bubble, panel, settings and break windows
+  src/tray.rs            menu bar / system tray
+  src/shortcut.rs        global keyboard shortcut
+src/                     Svelte 5 + TypeScript UI, one entry per window
+  bubble/ panel/ settings/ break/
+  lib/                   API client, i18n, dates, components, design tokens
+```
+
+- **One window per role.** The bubble is a small transparent window; the panel opens beside it on the
+  side with room; settings and break screens are created on demand (one break window per monitor).
+- **The Rust side owns the data and the clock.** Reminders, breaks and midnight carry-over keep
+  working while every window is hidden.
+- **Local-first.** Data lives in `bulle.db` in your app data folder
+  (`~/Library/Application Support/io.github.bulle.app` on macOS, `%APPDATA%\io.github.bulle.app` on Windows,
+  `~/.local/share/io.github.bulle.app` on Linux).
+
+## Known limitations
+
+- **Linux on Wayland:** compositors may refuse "always on top" and free window placement. Run Bulle
+  through XWayland (`GDK_BACKEND=x11 bulle`) or add a "keep above" window rule (KDE).
+- **macOS full-screen apps:** the bubble shows on every Space but may not float above another app's
+  native full-screen window yet.
+- Breaks don't yet detect idleness or full-screen video; use active hours or *Snooze*.
+- Notifications on macOS need permission the first time (System Settings → Notifications → Bulle).
+
+## Roadmap
+
+Idle detection for breaks, recurring tasks, notes on tasks, more languages, signed and notarized builds,
+auto-update. Ideas and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Bulle contributors. Icons inspired by [Lucide](https://lucide.dev) (ISC).

@@ -1,0 +1,85 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="96" height="96" alt="Icône de Bulle" />
+
+# Bulle
+
+**Vos tâches du jour, toujours sous les yeux.**
+
+Une petite bulle flottante posée au bord de l'écran, qui affiche le nombre de tâches qu'il reste à faire *aujourd'hui*.
+Un clic, on coche, on retourne au travail.
+
+[English](README.md) · [Fonctionnalités](#fonctionnalités) · [Installation](#installation) · [Compiler](#compiler-depuis-les-sources) · [Contribuer](CONTRIBUTING.md)
+
+<br />
+
+<img src="docs/screenshots/panel-light.jpg" width="300" alt="Panneau des tâches du jour, thème clair" />
+&nbsp;&nbsp;
+<img src="docs/screenshots/panel-dark.jpg" width="300" alt="Panneau des tâches du jour, thème sombre" />
+
+</div>
+
+---
+
+## Pourquoi Bulle ?
+
+Les applis de notes et de tâches rangent très bien les tâches… dans une fenêtre qu'on n'ouvre jamais.
+Bulle fait une chose différemment : **les tâches qu'il reste aujourd'hui sont toujours à l'écran**, sous
+forme de pastille sur une bulle flottante, comme un compteur de nouveaux messages. Les tâches prévues
+pour d'autres jours restent cachées jusqu'à leur jour.
+
+## Fonctionnalités
+
+**La bulle**
+
+- Toujours au premier plan, sur tous les bureaux, jamais dans la barre des tâches.
+- Déplaçable partout. Elle s'aimante au bord le plus proche (désactivable) et retient sa place.
+- Une pastille rouge indique le nombre de tâches restantes aujourd'hui. Une coche verte quand tout est fait.
+- Taille réglable (petite, moyenne, grande ou de 40 à 120 px) et opacité au repos.
+- Clic droit pour les actions rapides ; on peut la masquer et la retrouver depuis la barre système ou le raccourci.
+
+**Le panneau du jour** (clic sur la bulle)
+
+- Uniquement les tâches **du jour**. Une tâche cochée disparaît, avec « Annuler » pendant quelques secondes.
+- Ajout rapide avec <kbd>Entrée</kbd> et choix de la date : aujourd'hui, demain ou une date précise.
+- Double-clic pour renommer, glisser pour réordonner, un clic pour reporter à demain.
+- **À venir** : les tâches des jours suivants, groupées par jour.
+- **Historique** : tout ce qui a été fait, jour par jour, avec recherche et « Refaire aujourd'hui ».
+
+**Report automatique** des tâches non terminées au lendemain (désactivable ; elles apparaissent alors « En retard »).
+
+**Rappels** : une notification toutes les heures, toutes les 2 h ou à la fréquence choisie, avec le nombre de tâches restantes.
+
+**Pauses écran** : toutes les *N* minutes, un écran sombre et apaisant couvre tous les moniteurs, avec un compte à rebours et une animation de respiration. Boutons « Reporter » et « Passer » (« Passer » peut être désactivé).
+
+**Et aussi** : plage active (heures et jours) pour les rappels et les pauses, thème clair / sombre / système,
+français et anglais, lancement au démarrage, raccourci clavier global (<kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd> par défaut),
+export / import JSON. Les données restent sur votre ordinateur (SQLite local) : pas de compte, pas de cloud, pas de télémétrie.
+
+## Installation
+
+Téléchargez l'installeur de votre système dans les [Releases](../../releases) : `.dmg` (macOS),
+`.exe` ou `.msi` (Windows), `.AppImage`, `.deb` ou `.rpm` (Linux).
+
+> **macOS :** les versions ne sont pas encore notarisées. La première fois : clic droit sur l'appli → *Ouvrir*,
+> ou `xattr -dr com.apple.quarantine /Applications/Bulle.app`.
+
+## Compiler depuis les sources
+
+Prérequis : [Rust](https://rustup.rs) ≥ 1.92, [Node.js](https://nodejs.org) ≥ 20.19 et les
+[prérequis Tauri](https://v2.tauri.app/start/prerequisites/) de votre système.
+
+```bash
+npm install
+npm run app:dev      # lance l'appli avec rechargement à chaud
+npm run app:build    # fabrique les installeurs dans src-tauri/target/release/bundle
+npm run dev          # interface seule dans le navigateur, avec des données fictives
+npm test && (cd src-tauri && cargo test)
+```
+
+L'architecture, les limites connues (Wayland, applis plein écran sur macOS) et la feuille de route sont
+détaillées dans le [README anglais](README.md#how-it-works).
+
+## Licence
+
+[MIT](LICENSE) © 2026 contributeurs de Bulle.

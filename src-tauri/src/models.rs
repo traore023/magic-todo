@@ -1,0 +1,137 @@
+//! Data types shared between the database, the scheduler and the UI.
+
+use serde::{Deserialize, Serialize};
+
+/// A task. `due_date` is a local calendar day (`YYYY-MM-DD`): a task only
+/// shows up in the bubble on that day.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Task {
+    pub id: i64,
+    pub title: String,
+    pub due_date: String,
+    pub position: i64,
+    /// RFC 3339 local time when the task was checked, `None` while open.
+    pub done_at: Option<String>,
+    pub created_at: String,
+    /// How many times the task was carried over to the next day.
+    pub carried: i64,
+}
+
+/// Every user preference. Unknown or missing fields fall back to their
+/// defaults, so older settings keep loading after an upgrade.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Settings {
+    // General
+    pub language: String, // "system" | "fr" | "en"
+    pub theme: String,    // "system" | "light" | "dark"
+    pub autostart: bool,
+    pub shortcut: String,
+
+    // Bubble
+    pub bubble_visible: bool,
+    pub bubble_size: u32,
+    pub bubble_idle_opacity: f64,
+    pub bubble_snap: bool,
+    pub bubble_side: String, // "left" | "right"
+    pub bubble_x: Option<i32>,
+    pub bubble_y: Option<i32>,
+    pub panel_hide_on_blur: bool,
+
+    // Tasks
+    pub carry_over: bool,
+
+    // Reminders
+    pub reminders_enabled: bool,
+    pub reminder_interval_min: u32,
+
+    // Screen breaks
+    pub breaks_enabled: bool,
+    pub break_interval_min: u32,
+    pub break_duration_min: u32,
+    pub break_snooze_min: u32,
+    pub break_allow_skip: bool,
+
+    // Active hours, shared by reminders and breaks
+    pub active_start: String, // "HH:MM"
+    pub active_end: String,   // "HH:MM"
+    /// ISO weekdays, 1 = Monday … 7 = Sunday.
+    pub active_days: Vec<u8>,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Self {
+            language: "system".into(),
+            theme: "system".into(),
+            autostart: false,
+            shortcut: "CommandOrControl+Alt+B".into(),
+            bubble_visible: true,
+            bubble_size: 60,
+            bubble_idle_opacity: 0.9,
+            bubble_snap: true,
+            bubble_side: "right".into(),
+            bubble_x: None,
+            bubble_y: None,
+            panel_hide_on_blur: true,
+            carry_over: true,
+            reminders_enabled: false,
+            reminder_interval_min: 120,
+            breaks_enabled: false,
+            break_interval_min: 120,
+            break_duration_min: 5,
+            break_snooze_min: 5,
+            break_allow_skip: true,
+            active_start: "09:00".into(),
+            active_end: "19:00".into(),
+            active_days: vec![1, 2, 3, 4, 5],
+        }
+    }
+}
+
+impl Settings {
+    /// Clamp values coming from the UI or an imported file into safe ranges.
+    pub fn sanitized(mut self) -> Self {
+        self.bubble_size = self.bubble_size.clamp(40, 120);
+        self.bubble_idle_opacity = self.bubble_idle_opacity.clamp(0.3, 1.0);
+        self.reminder_interval_min = self.reminder_interval_min.clamp(5, 24 * 60);
+        self.break_interval_min = self.break_interval_min.clamp(5, 24 * 60);
+        self.break_duration_min = self.break_duration_min.clamp(1, 60);
+        self.break_snooze_min = self.break_snooze_min.clamp(1, 60);
+        if !matches!(self.language.as_str(), "system" | "fr" | "en") {
+            self.language = "system".into();
+        }
+        if !matches!(self.theme.as_str(), "system" | "light" | "dark") {
+            self.theme = "system".into();
+        }
+        if !matches!(self.bubble_side.as_str(), "left" | "right") {
+            self.bubble_side = "right".into();
+        }
+        self.active_days.retain(|d| (1..=7).contains(d));
+        self.active_days.sort_unstable();
+        self.active_days.dedup();
+        self
+    }
+}
+
+/// Everything exported to / imported from a JSON backup file.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Backup {
+    pub app: String,
+    pub version: u32,
+    pub exported_at: String,
+    pub settings: Settings,
+    pub tasks: Vec<Task>,
+}
+
+/// What the break screen needs to render.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BreakInfo {
+    pub duration_secs: u64,
+    pub allow_skip: bool,
+    pub snooze_min: u32,
+    pub primary: bool,
+}
