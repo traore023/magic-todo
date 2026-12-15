@@ -260,7 +260,12 @@ pub fn replace_all(conn: &mut Connection, tasks: &[Task]) -> Result<()> {
     let tx = conn.transaction().map_err(err)?;
     tx.execute("DELETE FROM tasks", []).map_err(err)?;
     for t in tasks {
+        // A backup is a file from outside: check every field we rely on.
         parse_day(&t.due_date)?;
+        for stamp in std::iter::once(&t.created_at).chain(t.done_at.iter()) {
+            chrono::DateTime::parse_from_rfc3339(stamp)
+                .map_err(|e| format!("invalid date {stamp:?}: {e}"))?;
+        }
         tx.execute(
             "INSERT INTO tasks (id, title, due_date, position, done_at, created_at, carried)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
@@ -271,7 +276,7 @@ pub fn replace_all(conn: &mut Connection, tasks: &[Task]) -> Result<()> {
                 t.position,
                 t.done_at,
                 t.created_at,
-                t.carried
+                t.carried.max(0)
             ],
         )
         .map_err(err)?;
@@ -288,6 +293,29 @@ mod tests {
 
     fn d(s: &str) -> NaiveDate {
         parse_day(s).unwrap()
+    }
+
+    #[test]
+    fn import_rejects_malformed_tasks() {
+        let db = Db::memory();
+        let mut conn = db.lock();
+        let good = add(&conn, "keep me", d("2026-12-15"), NOW).unwrap();
+
+        let mut bad = good.clone();
+        bad.done_at = Some("yesterday-ish".into());
+        assert!(replace_all(&mut conn, &[bad]).is_err());
+
+        let mut bad = good.clone();
+        bad.due_date = "2026-13-45".into();
+        assert!(replace_all(&mut conn, &[bad]).is_err());
+
+        // A failed import leaves the data untouched.
+        assert_eq!(all(&conn).unwrap().len(), 1);
+
+        let mut ok = good.clone();
+        ok.carried = -3;
+        replace_all(&mut conn, &[ok]).unwrap();
+        assert_eq!(all(&conn).unwrap()[0].carried, 0);
     }
 
     #[test]

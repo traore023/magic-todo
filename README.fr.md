@@ -83,6 +83,11 @@ npm test && (cd src-tauri && cargo test)
 L'architecture, les limites connues (Wayland, applis plein écran sur macOS) et la feuille de route sont
 détaillées dans le [README anglais](README.md#how-it-works).
 
+## Confidentialité et sécurité
+
+Pas de compte, pas de serveur, pas de statistiques : Magic To-Do ne fait aucune requête réseau.
+Pour signaler une faille, merci de passer par un canal privé, voir [SECURITY.md](SECURITY.md).
+
 ## Licence
 
 [MIT](LICENSE) © 2026 contributeurs de Magic To-Do.

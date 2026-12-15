@@ -152,11 +152,27 @@
     }
   }
 
-  async function importFile(e: Event) {
+  // The system's confirm() dialog isn't available in every webview, so the
+  // confirmation is part of the page.
+  const MAX_IMPORT_BYTES = 50 * 1024 * 1024;
+  let pendingImport = $state<File | null>(null);
+
+  function importFile(e: Event) {
     const input = e.currentTarget as HTMLInputElement;
     const file = input.files?.[0];
     input.value = "";
-    if (!file || !confirm(t("s.data.import.confirm"))) return;
+    if (!file) return;
+    if (file.size > MAX_IMPORT_BYTES) {
+      flash("warning", t("s.data.import.tooLarge"), 6000);
+      return;
+    }
+    pendingImport = file;
+  }
+
+  async function confirmImport() {
+    const file = pendingImport;
+    pendingImport = null;
+    if (!file) return;
     try {
       const n = await app.importData(await file.text());
       s = await api.get();
@@ -430,6 +446,17 @@
                 </button>
                 <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={importFile} />
               </Field>
+              {#if pendingImport}
+                <div class="confirm" role="alertdialog" aria-label={t("s.data.import.confirm")}>
+                  <Icon name="alert" size={16} />
+                  <span class="confirm-text">
+                    {t("s.data.import.confirm")}
+                    <code>{pendingImport.name}</code>
+                  </span>
+                  <button class="btn" onclick={() => (pendingImport = null)}>{t("s.data.import.cancel")}</button>
+                  <button class="btn danger" onclick={confirmImport}>{t("s.data.import.replace")}</button>
+                </div>
+              {/if}
               {#if info}
                 <Field label={t("s.data.folder")} stacked>
                   <code class="path">{info.dataDir}</code>
@@ -731,6 +758,32 @@
     user-select: text;
   }
 
+  .confirm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 0 8px;
+    padding: 10px 12px;
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--danger) 10%, transparent);
+    color: var(--text);
+  }
+  .confirm :global(svg) {
+    flex: none;
+    color: var(--danger);
+  }
+  .confirm-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .confirm code {
+    display: block;
+    font-size: 12px;
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .about {
     display: flex;
     flex-direction: column;

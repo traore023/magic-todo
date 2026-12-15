@@ -17,8 +17,15 @@ All notable changes to this project are documented here. The format follows
 - The bubble starts in the bottom-right corner of the screen, and its counter badge is snugger
   (a circle for one digit, a pill for two or more).
 
+### Security
+
+- Backup import checks every date, refuses files over 50 MB, and asks for confirmation inside the page.
+- Database migrations commit their schema change and version together.
+- Added SECURITY.md (private vulnerability reporting).
+
 ### Fixed
 
+- Dragging the bubble no longer starts one background thread per move event.
 - The Settings window no longer flashes white before showing its dark theme.
 
 ## [0.5.0] — 2026-12-15

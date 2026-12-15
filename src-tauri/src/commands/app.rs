@@ -120,11 +120,22 @@ pub fn data_export(app: AppHandle, state: State<AppState>) -> Result<String> {
 /// Replaces all tasks and settings with the content of a backup file.
 #[tauri::command]
 pub fn data_import(app: AppHandle, state: State<AppState>, json: String) -> Result<usize> {
-    let backup: Backup = serde_json::from_str(&json).map_err(|e| format!("invalid backup: {e}"))?;
+    const MAX_BYTES: usize = 50 * 1024 * 1024;
+    const MAX_TASKS: usize = 200_000;
+    if json.len() > MAX_BYTES {
+        return Err("backup file too large".into());
+    }
+    let mut backup: Backup =
+        serde_json::from_str(&json).map_err(|e| format!("invalid backup: {e}"))?;
     // "bulle" was the app's first name: its backups still import.
     if backup.app != "magic-todo" && backup.app != "bulle" {
         return Err("not a Magic To-Do backup".into());
     }
+    if backup.tasks.len() > MAX_TASKS {
+        return Err("too many tasks in this backup".into());
+    }
+    // Someone importing a backup has already been welcomed.
+    backup.settings.onboarded = true;
     db::tasks::replace_all(&mut state.db.lock(), &backup.tasks)?;
     crate::commands::settings::apply(&app, backup.settings)?;
     tasks_changed(&app);

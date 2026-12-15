@@ -65,8 +65,14 @@ const MIGRATIONS: &[&str] = &[
 fn migrate(conn: &Connection) -> rusqlite::Result<()> {
     let current: i64 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
     for (i, sql) in MIGRATIONS.iter().enumerate().skip(current as usize) {
-        conn.execute_batch(&format!("BEGIN; {sql}; COMMIT;"))?;
-        conn.pragma_update(None, "user_version", (i + 1) as i64)?;
+        // Schema change and version bump commit together, or not at all.
+        let version = i + 1;
+        if let Err(e) = conn.execute_batch(&format!(
+            "BEGIN; {sql}; PRAGMA user_version = {version}; COMMIT;"
+        )) {
+            let _ = conn.execute_batch("ROLLBACK;");
+            return Err(e);
+        }
     }
     Ok(())
 }

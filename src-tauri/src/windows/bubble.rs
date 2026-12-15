@@ -3,7 +3,7 @@
 
 use crate::state::{self, AppState};
 use crate::windows::{monitor_at, BUBBLE};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tauri::{AppHandle, LogicalSize, Manager, PhysicalPosition, Size, WebviewWindow};
 
 /// Transparent room around the circle for the badge and the hover zoom.
@@ -88,26 +88,38 @@ pub fn set_visible(app: &AppHandle, visible: bool) {
 }
 
 /// Called on every move event of the bubble window. A drag produces a burst
-/// of events: we wait until they stop, then snap and save.
+/// of events: we wait until they stop, then snap and save. A single watcher
+/// thread runs per drag, however many events arrive.
 pub fn on_moved(app: &AppHandle, pos: PhysicalPosition<i32>) {
+    const SETTLE: Duration = Duration::from_millis(350);
     let state = app.state::<AppState>();
-    let generation = {
+    let start_watcher = {
         let mut ui = state.ui();
         if ui.bubble_set_pos == Some(pos) {
             return; // echo of our own set_position
         }
         ui.bubble_set_pos = None;
-        ui.move_generation += 1;
-        ui.move_generation
+        let idle = ui.move_settles_at.is_none();
+        ui.move_settles_at = Some(Instant::now() + SETTLE);
+        idle
     };
     crate::windows::panel::hide(app);
+    if !start_watcher {
+        return;
+    }
     let app = app.clone();
-    std::thread::spawn(move || {
-        std::thread::sleep(Duration::from_millis(350));
-        if app.state::<AppState>().ui().move_generation == generation {
-            let handle = app.clone();
-            let _ = app.run_on_main_thread(move || finish_move(&handle));
+    std::thread::spawn(move || loop {
+        let deadline = app.state::<AppState>().ui().move_settles_at;
+        let Some(deadline) = deadline else { return };
+        let now = Instant::now();
+        if now < deadline {
+            std::thread::sleep(deadline - now);
+            continue;
         }
+        app.state::<AppState>().ui().move_settles_at = None;
+        let handle = app.clone();
+        let _ = app.run_on_main_thread(move || finish_move(&handle));
+        return;
     });
 }
 

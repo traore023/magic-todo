@@ -32,8 +32,8 @@ pub struct UiState {
     /// When the panel last hid itself after losing focus. A click on the
     /// bubble steals focus first, so we must not reopen it right away.
     pub panel_auto_hidden_at: Option<Instant>,
-    /// Incremented on every bubble move, to detect the end of a drag.
-    pub move_generation: u64,
+    /// When the current bubble drag counts as finished (no move since).
+    pub move_settles_at: Option<Instant>,
     /// The last position we set ourselves, so we can ignore its echo.
     pub bubble_set_pos: Option<PhysicalPosition<i32>>,
 }

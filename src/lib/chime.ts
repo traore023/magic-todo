@@ -41,9 +41,12 @@ export function playChime(): () => void {
     notes.forEach((f, i) => bell(f, t0 + round * 2.6 + i * 0.32));
   }
 
-  const timer = setTimeout(() => ctx.close(), 11_000);
+  const close = () => {
+    if (ctx.state !== "closed") ctx.close().catch(() => {});
+  };
+  const timer = setTimeout(close, 11_000);
   return () => {
     clearTimeout(timer);
-    void ctx.close();
+    close();
   };
 }

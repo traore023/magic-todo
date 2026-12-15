@@ -98,8 +98,8 @@ Requirements: [Rust](https://rustup.rs) ≥ 1.92, [Node.js](https://nodejs.org) 
 (Xcode Command Line Tools on macOS, WebView2 + MSVC on Windows, `webkit2gtk-4.1` on Linux).
 
 ```bash
-git clone <this repository>
-cd bulle
+git clone https://github.com/OWNER/magic-todo.git   # final URL once the repository is published
+cd magic-todo
 npm install
 npm run app:dev      # run the app with hot reload
 npm run app:build    # build installers into src-tauri/target/release/bundle
@@ -136,9 +136,9 @@ src/                     Svelte 5 + TypeScript UI, one entry per window
   side with room; settings and break screens are created on demand (one break window per monitor).
 - **The Rust side owns the data and the clock.** Reminders, breaks and midnight carry-over keep
   working while every window is hidden.
-- **Local-first.** Data lives in `bulle.db` in your app data folder
-  (`~/Library/Application Support/io.github.bulle.app` on macOS, `%APPDATA%\io.github.bulle.app` on Windows,
-  `~/.local/share/io.github.bulle.app` on Linux).
+- **Local-first.** Data lives in `magic-todo.db` in your app data folder
+  (`~/Library/Application Support/io.github.magictodo.app` on macOS, `%APPDATA%\io.github.magictodo.app` on Windows,
+  `~/.local/share/io.github.magictodo.app` on Linux). Settings → Data shows the exact path.
 
 ## Known limitations
 
@@ -149,9 +149,15 @@ src/                     Svelte 5 + TypeScript UI, one entry per window
 - Breaks don't yet detect idleness or full-screen video; use active hours or *Snooze*.
 - Notifications on macOS need permission the first time (System Settings → Notifications → Magic To-Do).
 
+## Privacy and security
+
+- No account, no server, no analytics: Magic To-Do makes no network requests.
+- The interface runs with a strict Content Security Policy and only the window permissions it needs.
+- Found a security problem? Please report it privately, see [SECURITY.md](SECURITY.md).
+
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Next up: Idle detection for breaks, recurring tasks, notes on tasks, signed and notarized builds,
+See [ROADMAP.md](ROADMAP.md). Next up: idle detection for breaks, recurring tasks, notes on tasks, signed and notarized builds,
 auto-update. Ideas and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
