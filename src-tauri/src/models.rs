@@ -109,7 +109,7 @@ impl Default for Settings {
 impl Settings {
     /// Clamp values coming from the UI or an imported file into safe ranges.
     pub fn sanitized(mut self) -> Self {
-        self.bubble_size = self.bubble_size.clamp(25, 80);
+        self.bubble_size = self.bubble_size.clamp(30, 80);
         self.panel_width = self.panel_width.clamp(PANEL_MIN_WIDTH, PANEL_MAX_WIDTH);
         self.bubble_idle_opacity = self.bubble_idle_opacity.clamp(0.3, 1.0);
         self.reminder_interval_min = self.reminder_interval_min.clamp(1, 24 * 60);

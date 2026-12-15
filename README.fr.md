@@ -35,7 +35,7 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 - Toujours au premier plan, sur tous les bureaux, jamais dans la barre des tâches.
 - Déplaçable partout. Elle s'aimante au bord le plus proche (désactivable) et retient sa place.
 - Une pastille rouge indique le nombre de tâches restantes aujourd'hui. Une coche verte quand tout est fait.
-- Taille réglable (petite, moyenne, grande ou de 25 à 80 px) et opacité au repos.
+- Taille réglable (petite, moyenne, grande ou de 30 à 80 px) et opacité au repos.
 - Clic droit pour les actions rapides ; on peut la masquer et la retrouver depuis la barre système ou le raccourci.
 
 **Le panneau du jour** (clic sur la bulle)

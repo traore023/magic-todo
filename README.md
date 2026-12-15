@@ -40,7 +40,7 @@ the way until their day comes.
 - Always on top, on every desktop/space, never in the taskbar.
 - Drag it anywhere. It snaps to the nearest screen edge (optional) and remembers its place.
 - A red badge shows how many tasks are left today. A green check when you're done.
-- Adjustable size (small, medium, large or anything from 25 to 80 px) and idle opacity.
+- Adjustable size (small, medium, large or anything from 30 to 80 px) and idle opacity.
 - Right-click for quick actions; hide it whenever you want and bring it back from the tray or the shortcut.
 
 <img src="docs/screenshots/bubble.png" width="100" alt="The floating bubble" />

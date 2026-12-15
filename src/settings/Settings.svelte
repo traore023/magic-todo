@@ -293,7 +293,7 @@
                       {/each}
                     </div>
                     <div class="range">
-                      <input type="range" min="25" max="80" step="1" bind:value={s.bubbleSize} oninput={save} />
+                      <input type="range" min="30" max="80" step="1" bind:value={s.bubbleSize} oninput={save} />
                       <span class="value">{s.bubbleSize} px</span>
                     </div>
                   </div>
