@@ -6,6 +6,7 @@ import type { AppInfo, BreakInfo, BreakOutcome, SaveResult, Settings, Task } fro
 
 export const tasks = {
   today: () => invoke<Task[]>("tasks_today"),
+  doneToday: () => invoke<Task[]>("tasks_done_today"),
   count: () => invoke<number>("tasks_count"),
   upcoming: () => invoke<Task[]>("tasks_upcoming"),
   overdue: () => invoke<Task[]>("tasks_overdue"),
@@ -29,6 +30,7 @@ export const app = {
   togglePanel: () => invoke<void>("panel_toggle"),
   showPanel: () => invoke<void>("panel_show"),
   hidePanel: () => invoke<void>("panel_hide"),
+  fitPanel: (height: number) => invoke<void>("panel_fit", { height }),
   setBubbleVisible: (visible: boolean) => invoke<void>("bubble_set_visible", { visible }),
   openSettings: () => invoke<void>("settings_open"),
   quit: () => invoke<void>("app_quit"),

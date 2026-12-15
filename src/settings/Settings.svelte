@@ -65,6 +65,13 @@
     { value: 80, key: "s.bubble.large" },
   ] as const;
 
+  const widthPresets = [
+    { value: 340, key: "s.panel.compact" },
+    { value: 380, key: "s.panel.normal" },
+    { value: 460, key: "s.panel.wide" },
+    { value: 560, key: "s.panel.wider" },
+  ] as const;
+
   function intervalOptions(withHalfHour: boolean) {
     // "1 min" makes reminders and breaks easy to try out.
     const base = [
@@ -294,6 +301,13 @@
                     { value: "left", label: t("s.left") },
                     { value: "right", label: t("s.right") },
                   ]}
+                />
+              </Field>
+              <Field label={t("s.panel.width")} hint={t("s.panel.width.hint")}>
+                <Segmented
+                  bind:value={s.panelWidth}
+                  onchange={save}
+                  options={widthPresets.map((p) => ({ value: p.value as number, label: t(p.key) }))}
                 />
               </Field>
               <Field label={t("s.panel.blur")}>

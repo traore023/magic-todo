@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
-  import { app, onPanelShown, onTasksChanged, tasks } from "$lib/api";
+  import { app, onPanelShown, onTasksChanged, settings as settingsApi, tasks } from "$lib/api";
   import { initPrefs, prefs, t } from "$lib/prefs.svelte";
   import { dayLabel, dayOf, groupByDay, longDate, todayISO } from "$lib/dates";
   import type { Task } from "$lib/types";
@@ -19,7 +19,9 @@
   let upcoming = $state<Task[]>([]);
   let history = $state<Task[]>([]);
   let search = $state("");
-  let completedToday = $state(0);
+  let doneToday = $state<Task[]>([]);
+  const completedToday = $derived(doneToday.length);
+  const showDone = $derived(prefs.settings?.panelShowDone ?? false);
   let addInput: HTMLInputElement | undefined = $state();
 
   let celebrating = $state(false);
@@ -31,12 +33,18 @@
 
   async function refresh() {
     today = todayISO();
-    const [a, b, c, d] = await Promise.all([tasks.today(), tasks.overdue(), tasks.upcoming(), tasks.history(search)]);
+    const [a, b, c, d, e] = await Promise.all([
+      tasks.today(),
+      tasks.overdue(),
+      tasks.upcoming(),
+      tasks.history(search),
+      tasks.doneToday(),
+    ]);
     todayTasks = a;
     overdue = b;
     upcoming = c;
     history = d;
-    completedToday = d.filter((x) => x.doneAt && dayOf(x.doneAt) === today).length;
+    doneToday = e;
   }
 
   function showToast(text: string, undo?: () => void) {
@@ -61,6 +69,14 @@
     await tasks.complete(task.id);
     showToast(t("toast.completed"), () => tasks.reopen(task.id));
     if (last) celebrating = true;
+  }
+
+  const reopen = (task: Task) => tasks.reopen(task.id);
+
+  async function toggleDone() {
+    if (!prefs.settings) return;
+    const res = await settingsApi.save({ ...$state.snapshot(prefs.settings), panelShowDone: !showDone });
+    prefs.settings = res.settings;
   }
 
   async function remove(task: Task) {
@@ -137,6 +153,26 @@
     searchTimer = setTimeout(refresh, 150);
   }
 
+  // Height follows the content, up to ~80 % of the screen (capped in Rust).
+  let content: HTMLElement | undefined = $state();
+  let inner: HTMLElement | undefined = $state();
+  let lastFit = 0;
+
+  function fit() {
+    if (!content || !inner) return;
+    const wanted = Math.ceil(window.innerHeight - content.clientHeight + inner.offsetHeight + 16);
+    if (Math.abs(wanted - lastFit) < 2) return;
+    lastFit = wanted;
+    app.fitPanel(wanted);
+  }
+
+  $effect(() => {
+    if (!inner) return;
+    const ro = new ResizeObserver(() => fit());
+    ro.observe(inner);
+    return () => ro.disconnect();
+  });
+
   onMount(() => {
     initPrefs();
     refresh();
@@ -185,7 +221,8 @@
     </button>
   </nav>
 
-  <section class="content scroll">
+  <section class="content scroll" bind:this={content}>
+    <div bind:this={inner}>
     {#if view === "today"}
       <div class="sticky">
         <AddTask placeholder={t("add.placeholder")} onadd={add} bind:input={addInput} />
@@ -233,6 +270,25 @@
           {/each}
         </div>
       {/if}
+      {#if doneToday.length > 0}
+        <div class="done-section">
+          <button class="done-toggle" onclick={toggleDone} aria-expanded={showDone}>
+            <span class="done-icon"><Icon name="check" size={11} stroke={3.2} /></span>
+            <span>{t("panel.doneToday")}</span>
+            <span class="count ok">{doneToday.length}</span>
+            <span class="spacer"></span>
+            <span class="link">{showDone ? t("panel.hideDone") : t("panel.showDone")}</span>
+            <span class="chev" class:open={showDone}><Icon name="chevronRight" size={14} /></span>
+          </button>
+          {#if showDone}
+            <div class="done-list">
+              {#each doneToday as task (task.id)}
+                <TaskRow {task} mode="doneToday" onreopen={reopen} ondelete={remove} />
+              {/each}
+            </div>
+          {/if}
+        </div>
+      {/if}
     {:else if view === "upcoming"}
       <div class="sticky">
         <AddTask placeholder={t("add.placeholderUpcoming")} defaultOffset={1} onadd={add} />
@@ -273,6 +329,7 @@
         {/each}
       {/if}
     {/if}
+    </div>
   </section>
 
   {#if celebrating}
@@ -416,6 +473,59 @@
 
   .group {
     margin-top: 6px;
+  }
+
+  .done-section {
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+    padding-top: 6px;
+  }
+  .done-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 34px;
+    padding: 0 8px 0 10px;
+    border-radius: var(--radius-sm, 8px);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+  .done-toggle:hover {
+    background: var(--hover);
+  }
+  .done-icon {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--success);
+  }
+  .count.ok {
+    color: var(--success);
+    background: color-mix(in srgb, var(--success) 14%, transparent);
+  }
+  .spacer {
+    flex: 1;
+  }
+  .done-toggle .link {
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .chev {
+    display: grid;
+    color: var(--muted);
+    transition: transform 0.18s var(--ease);
+  }
+  .chev.open {
+    transform: rotate(90deg);
+  }
+  .done-list {
+    margin-top: 2px;
+    animation: enter 0.18s var(--ease);
   }
   .group-head {
     display: flex;

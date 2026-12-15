@@ -50,6 +50,8 @@ the way until their day comes.
 - The bubble steps aside while the panel is open.
 - Only **today's** tasks. Check one and it slides away, with *Undo* for a few seconds.
 - Quick add with <kbd>Enter</kbd>, with a date chip: today, tomorrow or any date.
+- *Done today*: one click shows what you already finished today, struck through in green, and lets you reopen it.
+- The panel grows with your list (up to about 80 % of the screen, then it scrolls) and you can widen it by dragging its edge.
 - Double-click to rename, drag to reorder, one click to move a task to tomorrow.
 - **Upcoming**: tasks planned for later days, grouped by day.
 - **History**: everything you've completed, by day, searchable, with *Do again today*.

@@ -1,6 +1,6 @@
 [package]
 name = "bulle"
-version = "0.3.0"
+version = "0.4.0"
 description = "A tiny floating bubble that keeps today's tasks in sight."
 authors = ["Bulle contributors"]
 license = "MIT"

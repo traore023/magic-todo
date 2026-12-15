@@ -4,7 +4,7 @@
 
 import { mockIPC, mockWindows } from "@tauri-apps/api/mocks";
 import { emit } from "@tauri-apps/api/event";
-import { addDays, todayISO } from "./dates";
+import { addDays, dayOf, todayISO } from "./dates";
 import type { Settings, Task } from "./types";
 
 const today = todayISO();
@@ -25,6 +25,8 @@ const settings: Settings = {
   bubbleX: null,
   bubbleY: null,
   panelHideOnBlur: true,
+  panelWidth: 380,
+  panelShowDone: false,
   carryOver: true,
   remindersEnabled: true,
   reminderIntervalMin: 120,
@@ -78,6 +80,8 @@ mockIPC(
         return open().filter((t) => t.dueDate > today).sort(sortPos);
       case "tasks_overdue":
         return open().filter((t) => t.dueDate < today).sort(sortPos);
+      case "tasks_done_today":
+        return tasks.filter((t) => t.doneAt && dayOf(t.doneAt) === today).sort((a, b) => b.doneAt!.localeCompare(a.doneAt!));
       case "tasks_history":
         return tasks
           .filter((t) => t.doneAt && t.title.toLowerCase().includes(String(args.search ?? "").toLowerCase()))
@@ -126,7 +130,7 @@ mockIPC(
         emit("settings-changed", settings);
         return { settings, warning: null };
       case "app_info":
-        return { version: "0.3.0 (preview)", dataDir: "~/Library/Application Support/io.github.bulle.app", today };
+        return { version: "0.4.0 (preview)", dataDir: "~/Library/Application Support/io.github.bulle.app", today };
       case "break_info":
       {
         // Add ?nudge to the URL to see the message for skipped breaks.

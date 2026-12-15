@@ -123,6 +123,18 @@ pub fn overdue(conn: &Connection, today: NaiveDate) -> Result<Vec<Task>> {
 }
 
 /// Completed tasks, most recent first, optionally filtered by text.
+/// Tasks completed on `day` (local date of `done_at`), most recent first.
+pub fn done_on(conn: &Connection, on: NaiveDate) -> Result<Vec<Task>> {
+    query(
+        conn,
+        &format!(
+            "SELECT {COLUMNS} FROM tasks WHERE done_at IS NOT NULL
+             AND substr(done_at, 1, 10) = ?1 ORDER BY done_at DESC, id DESC"
+        ),
+        [day(on)],
+    )
+}
+
 pub fn history(conn: &Connection, search: &str, limit: i64) -> Result<Vec<Task>> {
     let pattern = format!(
         "%{}%",
@@ -276,6 +288,21 @@ mod tests {
 
     fn d(s: &str) -> NaiveDate {
         parse_day(s).unwrap()
+    }
+
+    #[test]
+    fn lists_tasks_done_on_a_day() {
+        let db = Db::memory();
+        let conn = db.lock();
+        let a = add(&conn, "done today", d("2026-12-15"), NOW).unwrap();
+        let b = add(&conn, "done yesterday", d("2026-12-14"), NOW).unwrap();
+        add(&conn, "still open", d("2026-12-15"), NOW).unwrap();
+        complete(&conn, a.id, "2026-12-15T11:00:00+01:00").unwrap();
+        complete(&conn, b.id, "2026-12-14T18:00:00+01:00").unwrap();
+
+        let done = done_on(&conn, d("2026-12-15")).unwrap();
+        assert_eq!(done.len(), 1);
+        assert_eq!(done[0].title, "done today");
     }
 
     #[test]

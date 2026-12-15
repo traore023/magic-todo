@@ -1,9 +1,15 @@
 //! The task panel that opens next to the bubble.
 
-use crate::state::AppState;
+use crate::models::{PANEL_MAX_WIDTH, PANEL_MIN_WIDTH};
+use crate::state::{self, AppState};
 use crate::windows::{bubble, monitor_at, BUBBLE, PANEL};
 use std::time::{Duration, Instant};
-use tauri::{AppHandle, Emitter, Manager, PhysicalPosition, WebviewWindow};
+use tauri::{AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, Size, WebviewWindow};
+
+/// The panel never covers more than this share of the screen height.
+const MAX_HEIGHT_SHARE: f64 = 0.82;
+/// Smallest height: room for the date picker, and views don't jump around.
+const MIN_HEIGHT: f64 = 500.0;
 
 fn window(app: &AppHandle) -> Option<WebviewWindow> {
     app.get_webview_window(PANEL)
@@ -35,6 +41,7 @@ pub fn toggle(app: &AppHandle) {
 /// panel is open, and comes back when it closes.
 pub fn show(app: &AppHandle) {
     let Some(win) = window(app) else { return };
+    size_to_settings(app, &win);
     place(app, &win);
     let _ = win.show();
     let _ = win.set_focus();
@@ -46,6 +53,7 @@ pub fn show(app: &AppHandle) {
 
 pub fn hide(app: &AppHandle) {
     if let Some(win) = window(app) {
+        remember_width(app, &win);
         let _ = win.hide();
     }
     if app.state::<AppState>().settings().bubble_visible {
@@ -108,4 +116,107 @@ fn place(app: &AppHandle, panel: &WebviewWindow) {
     let x = x.clamp(ax, (ax + aw - pw).max(ax));
     let y = y.clamp(ay, (ay + ah - ph).max(ay));
     let _ = panel.set_position(PhysicalPosition::new(x, y));
+}
+
+/// Largest height allowed on the panel's current screen, in logical pixels.
+fn max_height(app: &AppHandle, win: &WebviewWindow) -> f64 {
+    let monitor = win
+        .current_monitor()
+        .ok()
+        .flatten()
+        .or_else(|| app.primary_monitor().ok().flatten());
+    match monitor {
+        Some(m) => m.work_area().size.height as f64 / m.scale_factor() * MAX_HEIGHT_SHARE,
+        None => 700.0,
+    }
+}
+
+/// Applies the saved width and the size limits. The user can widen the
+/// panel by dragging its edges; the height follows the content.
+fn size_to_settings(app: &AppHandle, win: &WebviewWindow) {
+    let width = app.state::<AppState>().settings().panel_width as f64;
+    let max_h = max_height(app, win);
+    let scale = win.scale_factor().unwrap_or(1.0);
+    let height = win
+        .inner_size()
+        .map(|s| s.height as f64 / scale)
+        .unwrap_or(560.0)
+        .clamp(MIN_HEIGHT.min(max_h), max_h);
+    let _ = win.set_min_size(Some(Size::Logical(LogicalSize::new(
+        PANEL_MIN_WIDTH as f64,
+        MIN_HEIGHT.min(max_h),
+    ))));
+    let _ = win.set_max_size(Some(Size::Logical(LogicalSize::new(
+        PANEL_MAX_WIDTH as f64,
+        max_h,
+    ))));
+    let _ = win.set_size(Size::Logical(LogicalSize::new(width, height)));
+}
+
+/// Settings changed the width: resize now if the panel is open.
+pub fn apply_width(app: &AppHandle) {
+    if let Some(win) = window(app) {
+        size_to_settings(app, &win);
+        if is_visible(app) {
+            keep_inside(app, &win);
+        }
+    }
+}
+
+/// Saves the width the user dragged the panel to.
+fn remember_width(app: &AppHandle, win: &WebviewWindow) {
+    let scale = win.scale_factor().unwrap_or(1.0);
+    let Ok(size) = win.inner_size() else { return };
+    let width = (size.width as f64 / scale).round() as u32;
+    let state = app.state::<AppState>();
+    let mut s = state.settings();
+    if width == s.panel_width || !(PANEL_MIN_WIDTH..=PANEL_MAX_WIDTH).contains(&width) {
+        return;
+    }
+    s.panel_width = width;
+    if state.set_settings(s.clone()).is_ok() {
+        state::settings_changed(app, &s);
+    }
+}
+
+/// Fits the height to the content, up to [`MAX_HEIGHT_SHARE`] of the screen.
+/// Past that, the list scrolls.
+pub fn fit(app: &AppHandle, content_height: f64) {
+    let Some(win) = window(app) else { return };
+    let scale = win.scale_factor().unwrap_or(1.0);
+    let max_h = max_height(app, &win);
+    let height = content_height.clamp(MIN_HEIGHT.min(max_h), max_h).round();
+    let Ok(size) = win.inner_size() else { return };
+    let current = size.height as f64 / scale;
+    if (current - height).abs() < 1.0 {
+        return;
+    }
+    let width = size.width as f64 / scale;
+    let _ = win.set_size(Size::Logical(LogicalSize::new(width, height)));
+    if is_visible(app) {
+        keep_inside(app, &win);
+    }
+}
+
+/// Moves the panel back inside the work area of its screen if it grew past it.
+fn keep_inside(app: &AppHandle, win: &WebviewWindow) {
+    let Some(m) = win
+        .current_monitor()
+        .ok()
+        .flatten()
+        .or_else(|| app.primary_monitor().ok().flatten())
+    else {
+        return;
+    };
+    let (Ok(pos), Ok(size)) = (win.outer_position(), win.outer_size()) else {
+        return;
+    };
+    let area = m.work_area();
+    let (ax, ay) = (area.position.x, area.position.y);
+    let (aw, ah) = (area.size.width as i32, area.size.height as i32);
+    let x = pos.x.clamp(ax, (ax + aw - size.width as i32).max(ax));
+    let y = pos.y.clamp(ay, (ay + ah - size.height as i32).max(ay));
+    if x != pos.x || y != pos.y {
+        let _ = win.set_position(PhysicalPosition::new(x, y));
+    }
 }

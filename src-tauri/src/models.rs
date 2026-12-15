@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+pub const PANEL_MIN_WIDTH: u32 = 320;
+pub const PANEL_MAX_WIDTH: u32 = 720;
+
 /// A task. `due_date` is a local calendar day (`YYYY-MM-DD`): a task only
 /// shows up in the bubble on that day.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -40,6 +43,10 @@ pub struct Settings {
     pub bubble_x: Option<i32>,
     pub bubble_y: Option<i32>,
     pub panel_hide_on_blur: bool,
+    /// Width of the task panel, in logical pixels.
+    pub panel_width: u32,
+    /// Also list the tasks already done today, under the open ones.
+    pub panel_show_done: bool,
 
     // Tasks
     pub carry_over: bool,
@@ -79,6 +86,8 @@ impl Default for Settings {
             bubble_x: None,
             bubble_y: None,
             panel_hide_on_blur: true,
+            panel_width: 380,
+            panel_show_done: false,
             carry_over: true,
             reminders_enabled: false,
             reminder_interval_min: 120,
@@ -98,6 +107,7 @@ impl Settings {
     /// Clamp values coming from the UI or an imported file into safe ranges.
     pub fn sanitized(mut self) -> Self {
         self.bubble_size = self.bubble_size.clamp(40, 120);
+        self.panel_width = self.panel_width.clamp(PANEL_MIN_WIDTH, PANEL_MAX_WIDTH);
         self.bubble_idle_opacity = self.bubble_idle_opacity.clamp(0.3, 1.0);
         self.reminder_interval_min = self.reminder_interval_min.clamp(1, 24 * 60);
         self.break_interval_min = self.break_interval_min.clamp(1, 24 * 60);

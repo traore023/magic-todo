@@ -32,6 +32,8 @@ export interface Settings {
   bubbleX: number | null;
   bubbleY: number | null;
   panelHideOnBlur: boolean;
+  panelWidth: number;
+  panelShowDone: boolean;
 
   carryOver: boolean;
 

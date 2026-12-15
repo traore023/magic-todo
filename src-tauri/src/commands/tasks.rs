@@ -13,6 +13,11 @@ pub fn tasks_today(state: State<AppState>) -> Result<Vec<Task>> {
 }
 
 #[tauri::command]
+pub fn tasks_done_today(state: State<AppState>) -> Result<Vec<Task>> {
+    tasks::done_on(&state.db.lock(), today())
+}
+
+#[tauri::command]
 pub fn tasks_count(state: State<AppState>) -> Result<i64> {
     tasks::count_today(&state.db.lock(), today())
 }

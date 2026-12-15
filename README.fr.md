@@ -43,6 +43,8 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 - La bulle s'efface tant que le panneau est ouvert.
 - Uniquement les tâches **du jour**. Une tâche cochée disparaît, avec « Annuler » pendant quelques secondes.
 - Ajout rapide avec <kbd>Entrée</kbd> et choix de la date : aujourd'hui, demain ou une date précise.
+- « Faites aujourd'hui » : un clic affiche ce qui est déjà fait aujourd'hui, barré en vert, et permet de le rouvrir.
+- Le panneau grandit avec la liste (jusqu'à environ 80 % de l'écran, ensuite il défile) et s'élargit en tirant son bord.
 - Double-clic pour renommer, glisser pour réordonner, un clic pour reporter à demain.
 - **À venir** : les tâches des jours suivants, groupées par jour.
 - **Historique** : tout ce qui a été fait, jour par jour, avec recherche et « Refaire aujourd'hui ».

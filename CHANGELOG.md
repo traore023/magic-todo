@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] — 2026-12-15
+
+### Added
+
+- "Done today" section under today's list, shown or hidden with one click, to see and reopen what you finished.
+- Resizable panel width (drag the edge, or pick it in Settings), remembered between sessions.
+
+### Changed
+
+- The panel's height follows its content, up to about 82 % of the screen; the list scrolls beyond.
+
 ## [0.3.0] — 2026-12-15
 
 ### Added

@@ -5,7 +5,7 @@
   import { addDays, dayLabel, timeOf, todayISO } from "$lib/dates";
   import type { Task } from "$lib/types";
 
-  type Mode = "today" | "upcoming" | "overdue" | "history";
+  type Mode = "today" | "upcoming" | "overdue" | "history" | "doneToday";
 
   let {
     task,
@@ -15,6 +15,7 @@
     ondelete,
     onmove,
     onredo,
+    onreopen,
     dragging = false,
   }: {
     task: Task;
@@ -24,6 +25,7 @@
     ondelete?: (t: Task) => void;
     onmove?: (t: Task, dueDate: string) => void;
     onredo?: (t: Task) => void;
+    onreopen?: (t: Task) => void;
     dragging?: boolean;
   } = $props();
 
@@ -33,7 +35,8 @@
   let pickerOpen = $state(false);
   let dateBtn: HTMLButtonElement | undefined = $state();
 
-  const done = $derived(mode === "history");
+  const done = $derived(mode === "history" || mode === "doneToday");
+  const reopenable = $derived(mode === "doneToday");
 
   function check() {
     if (checking || done) return;
@@ -69,7 +72,7 @@
 
 </script>
 
-<div class="row" class:checking class:done class:dragging class:picking={pickerOpen}>
+<div class="row" class:checking class:done class:dragging class:picking={pickerOpen} class:done-today={mode === "doneToday"}>
   {#if mode === "today"}
     <span class="grip" title={t("task.drag")}><Icon name="grip" size={14} /></span>
   {/if}
@@ -77,10 +80,11 @@
   <button
     class="check"
     class:on={checking || done}
-    onclick={check}
-    aria-label={t("task.done")}
-    title={done ? "" : t("task.done")}
-    disabled={done}
+    class:reopenable
+    onclick={() => (reopenable ? onreopen?.(task) : check())}
+    aria-label={reopenable ? t("task.reopen") : t("task.done")}
+    title={reopenable ? t("task.reopen") : done ? "" : t("task.done")}
+    disabled={done && !reopenable}
   >
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" /></svg>
   </button>
@@ -98,7 +102,7 @@
     {:else}
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <span class="title" ondblclick={startEdit}>{task.title}</span>
-      {#if mode === "history" && task.doneAt}
+      {#if (mode === "history" || mode === "doneToday") && task.doneAt}
         <span class="meta">{t("history.doneAt", { time: timeOf(task.doneAt, prefs.lang) })}</span>
       {:else if mode === "overdue"}
         <span class="meta warn">{dayLabel(task.dueDate, prefs.lang)}</span>
@@ -242,6 +246,16 @@
     transform: none;
     cursor: default;
   }
+  .done .check.reopenable {
+    cursor: pointer;
+  }
+  .done .check.reopenable:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  .done .check.reopenable:hover svg {
+    stroke: var(--muted);
+  }
   .check.on svg {
     stroke-dashoffset: 0;
   }
@@ -263,6 +277,12 @@
   }
   .done .title {
     color: var(--text-2);
+  }
+  .done-today .title {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in srgb, var(--success) 70%, transparent);
+    text-decoration-thickness: 1.5px;
   }
   .meta {
     font-size: 11.5px;

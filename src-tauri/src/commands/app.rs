@@ -9,6 +9,12 @@ use tauri::{AppHandle, Manager, State, WebviewWindow};
 
 type Result<T> = std::result::Result<T, String>;
 
+/// The panel asks for the height its content needs; Rust caps it to the screen.
+#[tauri::command]
+pub fn panel_fit(app: AppHandle, height: f64) {
+    windows::panel::fit(&app, height);
+}
+
 #[tauri::command]
 pub fn panel_toggle(app: AppHandle) {
     windows::panel::toggle(&app);

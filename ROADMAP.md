@@ -29,6 +29,14 @@ Requests are listed here as soon as they come in, so nothing gets lost. Tick the
       downloads and every other process keep running. Make this explicit in the code and docs.
 - [x] **1-minute option** for reminders and breaks, to test everything without waiting hours.
 
+## v0.4 — requested and shipped 2026-12-15
+
+- [x] **Show what's done today**: a toggle under today's list shows the tasks already completed today,
+      struck through in green, below the open ones. A click on the green check reopens a task.
+- [x] **Panel height under control**: it follows its content, never taller than about 82 % of the screen,
+      and the list scrolls past that.
+- [x] **Wider panel**: drag the panel's edge, or pick a width in Settings (compact to extra wide). Remembered.
+
 ## Later
 
 - Idle detection for breaks (skip when the user is away) and full-screen video detection.

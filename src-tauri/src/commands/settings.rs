@@ -61,6 +61,9 @@ pub fn apply(app: &AppHandle, new: Settings) -> Result<SaveResult, String> {
             windows::panel::hide(app);
         }
     }
+    if new.panel_width != old.panel_width {
+        windows::panel::apply_width(app);
+    }
     if new.autostart != old.autostart {
         let launcher = app.autolaunch();
         let _ = if new.autostart {

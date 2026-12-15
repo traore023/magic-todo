@@ -86,6 +86,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             commands::tasks::tasks_today,
+            commands::tasks::tasks_done_today,
             commands::tasks::tasks_count,
             commands::tasks::tasks_upcoming,
             commands::tasks::tasks_overdue,
@@ -102,6 +103,7 @@ pub fn run() {
             commands::settings::settings_save,
             commands::app::panel_toggle,
             commands::app::panel_show,
+            commands::app::panel_fit,
             commands::app::panel_hide,
             commands::app::bubble_set_visible,
             commands::app::settings_open,
