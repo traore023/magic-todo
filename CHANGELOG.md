@@ -4,6 +4,17 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.6.0] — 2026-12-15
+
+### Added
+
+- Welcome on first launch: first name and language, then a guided tour of the bubble, reminders,
+  breaks and active hours settings. Replay it from Settings → About.
+
+### Fixed
+
+- The Settings window no longer flashes white before showing its dark theme.
+
 ## [0.5.0] — 2026-12-15
 
 ### Changed

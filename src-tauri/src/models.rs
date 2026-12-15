@@ -47,6 +47,8 @@ pub struct Settings {
     pub panel_width: u32,
     /// Also list the tasks already done today, under the open ones.
     pub panel_show_done: bool,
+    /// The welcome tour was completed or skipped.
+    pub onboarded: bool,
 
     // Tasks
     pub carry_over: bool,
@@ -88,6 +90,7 @@ impl Default for Settings {
             panel_hide_on_blur: true,
             panel_width: 380,
             panel_show_done: false,
+            onboarded: false,
             carry_over: true,
             reminders_enabled: false,
             reminder_interval_min: 120,

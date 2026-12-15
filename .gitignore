@@ -6,3 +6,6 @@ src-tauri/gen/schemas/
 *.log
 .vscode/*
 !.vscode/extensions.json
+
+# Private development plans: never committed
+private/

@@ -27,6 +27,8 @@ const settings: Settings = {
   panelHideOnBlur: true,
   panelWidth: 380,
   panelShowDone: false,
+  // Add ?welcome to the URL to see the first-launch tour.
+  onboarded: !new URLSearchParams(location.search).has("welcome"),
   carryOver: true,
   remindersEnabled: true,
   reminderIntervalMin: 120,
@@ -130,7 +132,7 @@ mockIPC(
         emit("settings-changed", settings);
         return { settings, warning: null };
       case "app_info":
-        return { version: "0.5.0 (preview)", dataDir: "~/Library/Application Support/io.github.magictodo.app", today };
+        return { version: "0.6.0 (preview)", dataDir: "~/Library/Application Support/io.github.magictodo.app", today };
       case "break_info":
       {
         // Add ?nudge to the URL to see the message for skipped breaks.

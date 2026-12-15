@@ -34,6 +34,8 @@ export interface Settings {
   panelHideOnBlur: boolean;
   panelWidth: number;
   panelShowDone: boolean;
+  /** The welcome tour was completed or skipped. */
+  onboarded: boolean;
 
   carryOver: boolean;
 

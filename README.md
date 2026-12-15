@@ -67,6 +67,7 @@ the way until their day comes.
 
 **Everything else**
 
+- A short welcome on first launch: your first name, then a quick tour of the main settings.
 - A 1-minute interval for reminders and breaks, handy to try them out.
 - Active hours and days for reminders and breaks (e.g. 9:00–19:00, Monday to Friday).
 - Light, dark or system theme. English, French, Turkish, German and Spanish.

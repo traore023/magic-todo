@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
+  import { getCurrentWindow } from "@tauri-apps/api/window";
   import { app, breaks, onSettingsChanged, settings as api } from "$lib/api";
   import { initPrefs, prefs, t, tl } from "$lib/prefs.svelte";
   import { accelFromEvent, formatAccel } from "$lib/shortcut";
@@ -8,6 +9,7 @@
   import Field from "$lib/components/Field.svelte";
   import Toggle from "$lib/components/Toggle.svelte";
   import Segmented from "$lib/components/Segmented.svelte";
+  import Welcome from "./Welcome.svelte";
   import { LANGS, LANG_NAMES, type StringKey } from "$lib/i18n";
 
   type Section = "general" | "bubble" | "tasks" | "reminders" | "breaks" | "schedule" | "data" | "about";
@@ -28,6 +30,16 @@
   let status = $state<{ kind: "saved" | "warning" | "info"; text: string } | null>(null);
   let statusTimer: ReturnType<typeof setTimeout> | undefined;
   let recording = $state(false);
+  let touring = $state(false);
+
+  function endTour() {
+    touring = false;
+    section = "general";
+    if (s && !s.onboarded) {
+      s.onboarded = true;
+      save();
+    }
+  }
   let fileInput: HTMLInputElement | undefined = $state();
 
   function flash(kind: "saved" | "warning" | "info", text: string, ms = 2200) {
@@ -156,9 +168,16 @@
   }
 
   onMount(() => {
-    initPrefs().then((loaded) => {
+    initPrefs().then(async (loaded) => {
       s = loaded;
       syncPresets();
+      touring = !loaded.onboarded;
+      // The window starts hidden: show it once it's painted, so it never flashes.
+      await tick();
+      requestAnimationFrame(() => {
+        const win = getCurrentWindow();
+        win.show().then(() => win.setFocus());
+      });
     });
     app.info().then((i) => (info = i));
     // Follow changes made elsewhere (tray, bubble menu), unless we're saving.
@@ -424,6 +443,7 @@
               <p class="tagline">{t("s.about.tagline")}</p>
               {#if info}<p class="muted">{t("s.about.version", { v: info.version })}</p>{/if}
               <p class="muted">{t("s.about.license")}</p>
+              <button class="btn" onclick={() => (touring = true)}>{t("s.tour.replay")}</button>
               <button class="btn danger" onclick={() => app.quit()}><Icon name="power" size={15} />{t("s.quit")}</button>
             </div>
           {/if}
@@ -431,6 +451,10 @@
       {/key}
     {/if}
   </main>
+
+  {#if s && touring}
+    <Welcome bind:s {save} goto={(id) => (section = id)} onclose={endTour} />
+  {/if}
 
   {#if status}
     <div class="status {status.kind}" role="status">

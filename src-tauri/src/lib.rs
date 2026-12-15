@@ -64,6 +64,10 @@ pub fn run() {
             windows::bubble::apply(&handle);
             scheduler::carry_over_now(&handle);
             state::tasks_changed(&handle);
+            // First launch: greet the user and walk them through the settings.
+            if !settings.onboarded {
+                windows::settings::open(&handle);
+            }
             scheduler::start(handle);
             Ok(())
         })

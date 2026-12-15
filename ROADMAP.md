@@ -42,6 +42,12 @@ Requests are listed here as soon as they come in, so nothing gets lost. Tick the
 - [x] **New name: Magic To-Do** (was "Bulle"), with the new icon. Data from Bulle is migrated.
 - [x] **Readable chosen date**: "22 December" instead of a cut-off "Tuesday, Dec…"; weekday only on a wide panel.
 
+## v0.6 — requested and shipped 2026-12-15
+
+- [x] **No more flash when Settings opens**: the window is painted in the theme's colour and shown once ready.
+- [x] **Welcome on first launch**: asks for a first name (and language), then a short guided tour of the
+      main settings. It can be replayed from Settings → About.
+
 ## Later
 
 - Idle detection for breaks (skip when the user is away) and full-screen video detection.
