@@ -10,6 +10,7 @@
     "core:window:allow-show",
     "core:window:allow-set-focus",
     "core:window:allow-set-cursor-icon",
+    "core:window:allow-start-resize-dragging",
     "core:window:allow-close",
     "core:menu:default",
     "core:event:default"

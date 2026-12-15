@@ -9,6 +9,18 @@
   import AddTask from "$lib/components/AddTask.svelte";
   import EmptyState from "$lib/components/EmptyState.svelte";
   import Celebration from "$lib/components/Celebration.svelte";
+  import { getCurrentWindow } from "@tauri-apps/api/window";
+
+  // The visible card sits 8px inside the transparent window, so the system's
+  // resize edge is outside what you see. These grips straddle the visible
+  // edge and start the same native resize.
+  function resizeFrom(edge: "West" | "East", e: PointerEvent) {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    getCurrentWindow()
+      .startResizeDragging(edge)
+      .catch(() => {});
+  }
 
   type View = "today" | "upcoming" | "history";
 
@@ -186,6 +198,9 @@
 
 <svelte:window onkeydown={onKey} />
 
+<div class="grip west" aria-hidden="true" onpointerdown={(e) => resizeFrom("West", e)}></div>
+<div class="grip east" aria-hidden="true" onpointerdown={(e) => resizeFrom("East", e)}></div>
+
 <main class="card">
   <header>
     <div class="heading">
@@ -349,6 +364,22 @@
   :global(body) {
     background: transparent !important;
     overflow: hidden;
+  }
+
+  .grip {
+    position: fixed;
+    top: 20px;
+    bottom: 20px;
+    /* 8px of transparent margin + 6px over the card's edge. */
+    width: 14px;
+    z-index: 50;
+    cursor: ew-resize;
+  }
+  .grip.west {
+    left: 0;
+  }
+  .grip.east {
+    right: 0;
   }
 
   .card {

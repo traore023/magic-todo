@@ -142,15 +142,21 @@ fn size_to_settings(app: &AppHandle, win: &WebviewWindow) {
         .map(|s| s.height as f64 / scale)
         .unwrap_or(560.0)
         .clamp(MIN_HEIGHT.min(max_h), max_h);
+    lock_height(win, height);
+    let _ = win.set_size(Size::Logical(LogicalSize::new(width, height)));
+}
+
+/// The height follows the content, so only the width can be dragged: the
+/// top and bottom edges then show no resize cursor that would do nothing.
+fn lock_height(win: &WebviewWindow, height: f64) {
     let _ = win.set_min_size(Some(Size::Logical(LogicalSize::new(
         PANEL_MIN_WIDTH as f64,
-        MIN_HEIGHT.min(max_h),
+        height,
     ))));
     let _ = win.set_max_size(Some(Size::Logical(LogicalSize::new(
         PANEL_MAX_WIDTH as f64,
-        max_h,
+        height,
     ))));
-    let _ = win.set_size(Size::Logical(LogicalSize::new(width, height)));
 }
 
 /// Settings changed the width: resize now if the panel is open.
@@ -192,6 +198,7 @@ pub fn fit(app: &AppHandle, content_height: f64) {
         return;
     }
     let width = size.width as f64 / scale;
+    lock_height(&win, height);
     let _ = win.set_size(Size::Logical(LogicalSize::new(width, height)));
     if is_visible(app) {
         keep_inside(app, &win);
