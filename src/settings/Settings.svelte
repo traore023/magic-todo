@@ -260,6 +260,9 @@
                   ]}
                 />
               </Field>
+              <Field label={t("s.sounds")} hint={t("s.sounds.hint")}>
+                <Toggle bind:checked={s.soundsEnabled} label={t("s.sounds")} onchange={save} />
+              </Field>
               <Field label={t("s.autostart")} hint={t("s.autostart.hint")}>
                 <Toggle bind:checked={s.autostart} label={t("s.autostart")} onchange={save} />
               </Field>
@@ -374,6 +377,13 @@
                   <span class="unit">{t("s.minutes")}</span>
                 </Field>
               {/if}
+              <Field
+                label={t("s.reminders.sound")}
+                hint={s.soundsEnabled ? t("s.reminders.sound.hint") : t("s.sounds.off")}
+                disabled={!s.remindersEnabled || !s.soundsEnabled}
+              >
+                <Toggle bind:checked={s.reminderSound} label={t("s.reminders.sound")} onchange={save} />
+              </Field>
             </div>
             <p class="note"><Icon name="clock" size={14} /> {t("s.schedule.hint")}</p>
           {:else if section === "breaks"}
@@ -399,7 +409,11 @@
                 <input class="input num" type="number" min="1" max="60" bind:value={s.breakSnoozeMin} onchange={save} />
                 <span class="unit">{t("s.min")}</span>
               </Field>
-              <Field label={t("s.breaks.sound")} hint={t("s.breaks.sound.hint")} disabled={!s.breaksEnabled}>
+              <Field
+                label={t("s.breaks.sound")}
+                hint={s.soundsEnabled ? t("s.breaks.sound.hint") : t("s.sounds.off")}
+                disabled={!s.breaksEnabled || !s.soundsEnabled}
+              >
                 <Toggle bind:checked={s.breakSound} label={t("s.breaks.sound")} onchange={save} />
               </Field>
             </div>

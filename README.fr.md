@@ -57,7 +57,7 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 
 **Pauses écran** : toutes les *N* minutes, un écran sombre et apaisant couvre tous les moniteurs, avec un carillon doux qui monte peu à peu, une grenouille endormie, un compte à rebours et un message sympa qui vous appelle par votre prénom (38 par langue, dont des messages du soir). « Reporter » et « Je continue » restent toujours disponibles. L'écran montre aussi les pauses du jour, celles non respectées en rouge, et insiste gentiment si vous les sautez souvent. Une pause n'est qu'une fenêtre par-dessus les autres : vos compilations, téléchargements et agents IA continuent de tourner.
 
-**Et aussi** : un accueil au premier lancement (prénom, puis visite guidée des réglages), plage active (heures et jours) pour les rappels et les pauses, thème clair / sombre / système,
+**Et aussi** : un accueil au premier lancement (prénom, puis visite guidée des réglages), plage active (heures et jours) pour les rappels et les pauses, sons réglables (un interrupteur coupe tout), thème clair / sombre / système,
 français, anglais, turc, allemand et espagnol, lancement au démarrage, raccourci clavier global (<kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd> par défaut),
 export / import JSON. Les données restent sur votre ordinateur (SQLite local) : pas de compte, pas de cloud, pas de télémétrie.
 

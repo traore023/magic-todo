@@ -49,6 +49,8 @@ export interface Settings {
   breakDurationMin: number;
   breakSnoozeMin: number;
   breakSound: boolean;
+  reminderSound: boolean;
+  soundsEnabled: boolean;
 
   activeStart: string;
   activeEnd: string;

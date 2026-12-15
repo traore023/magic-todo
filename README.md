@@ -72,6 +72,7 @@ the way until their day comes.
 - A short welcome on first launch: your first name, then a quick tour of the main settings.
 - A 1-minute interval for reminders and breaks, handy to try them out.
 - Active hours and days for reminders and breaks (e.g. 9:00–19:00, Monday to Friday).
+- Sounds you control: a soft sound for reminders, a chime for breaks, and one switch to silence everything.
 - Light, dark or system theme. English, French, Turkish, German and Spanish.
 - Launch at login, global keyboard shortcut (default <kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd>).
 - JSON export and import. Your data stays on your computer in a local SQLite file. No account, no cloud, no telemetry.

@@ -71,7 +71,7 @@ pub fn break_info(window: WebviewWindow, state: State<AppState>) -> BreakInfo {
         skipped_streak,
         duration_secs: s.break_duration_min as u64 * 60,
         snooze_min: s.break_snooze_min,
-        sound: s.break_sound,
+        sound: s.break_sound_on(),
         primary: window.label() == format!("{BREAK_PREFIX}0"),
     }
 }

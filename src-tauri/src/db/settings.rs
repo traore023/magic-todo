@@ -46,6 +46,17 @@ mod tests {
     }
 
     #[test]
+    fn master_sound_switch_silences_everything() {
+        let mut s = Settings::default();
+        assert!(s.reminder_sound_on() && s.break_sound_on());
+        s.sounds_enabled = false;
+        assert!(!s.reminder_sound_on() && !s.break_sound_on());
+        s.sounds_enabled = true;
+        s.reminder_sound = false;
+        assert!(!s.reminder_sound_on() && s.break_sound_on());
+    }
+
+    #[test]
     fn partial_json_falls_back_to_defaults() {
         let db = Db::memory();
         let conn = db.lock();

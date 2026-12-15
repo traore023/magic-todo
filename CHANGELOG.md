@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Sound settings: a master *Sounds* switch in General, plus a sound for reminder notifications
+  (on by default) next to the break chime. Reminders and breaks can now be completely silent.
 - Welcome on first launch: first name and language, then a guided tour of the bubble, reminders,
   breaks and active hours settings. Replay it from Settings → About.
 

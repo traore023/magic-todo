@@ -37,6 +37,8 @@ const settings: Settings = {
   breakDurationMin: 5,
   breakSnoozeMin: 5,
   breakSound: true,
+  reminderSound: true,
+  soundsEnabled: true,
   activeStart: "09:00",
   activeEnd: "19:00",
   activeDays: [1, 2, 3, 4, 5],

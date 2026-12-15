@@ -58,9 +58,14 @@ pub struct Settings {
     // Tasks
     pub carry_over: bool,
 
+    /// Master switch: when off, Magic To-Do makes no sound at all.
+    pub sounds_enabled: bool,
+
     // Reminders
     pub reminders_enabled: bool,
     pub reminder_interval_min: u32,
+    /// Reminder notifications play the system's notification sound.
+    pub reminder_sound: bool,
 
     // Screen breaks
     pub breaks_enabled: bool,
@@ -99,6 +104,8 @@ impl Default for Settings {
             carry_over: true,
             reminders_enabled: false,
             reminder_interval_min: 120,
+            reminder_sound: true,
+            sounds_enabled: true,
             breaks_enabled: false,
             break_interval_min: 120,
             break_duration_min: 5,
@@ -112,6 +119,14 @@ impl Default for Settings {
 }
 
 impl Settings {
+    pub fn reminder_sound_on(&self) -> bool {
+        self.sounds_enabled && self.reminder_sound
+    }
+
+    pub fn break_sound_on(&self) -> bool {
+        self.sounds_enabled && self.break_sound
+    }
+
     /// Clamp values coming from the UI or an imported file into safe ranges.
     pub fn sanitized(mut self) -> Self {
         self.bubble_size = self.bubble_size.clamp(30, 80);

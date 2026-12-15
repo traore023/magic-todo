@@ -13,6 +13,14 @@ use std::time::Duration;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_notification::NotificationExt;
 
+/// A short, soft system sound for reminder notifications.
+#[cfg(target_os = "macos")]
+const NOTIFICATION_SOUND: &str = "Glass";
+#[cfg(target_os = "windows")]
+const NOTIFICATION_SOUND: &str = "Default";
+#[cfg(all(not(target_os = "macos"), not(target_os = "windows")))]
+const NOTIFICATION_SOUND: &str = "message-new-instant";
+
 const TICK: Duration = Duration::from_secs(15);
 
 pub fn start(app: AppHandle) {
@@ -74,12 +82,15 @@ fn tick(app: &AppHandle) {
                 };
                 if decision == Tick::Fire && count > 0 {
                     let lang = i18n::lang(&settings);
-                    let _ = app
+                    let mut note = app
                         .notification()
                         .builder()
                         .title(i18n::t(lang, "reminder_title"))
-                        .body(i18n::reminder_body(lang, &settings.user_name, count, total))
-                        .show();
+                        .body(i18n::reminder_body(lang, &settings.user_name, count, total));
+                    if settings.reminder_sound_on() {
+                        note = note.sound(NOTIFICATION_SOUND);
+                    }
+                    let _ = note.show();
                 }
             }
         }
