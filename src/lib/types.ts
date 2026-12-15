@@ -60,6 +60,20 @@ export interface BreakInfo {
   snoozeMin: number;
   sound: boolean;
   primary: boolean;
+  /** Today's earlier breaks, oldest first. */
+  history: BreakRecord[];
+  /** Breaks cut short in a row. */
+  skippedStreak: number;
+}
+
+export type BreakOutcome = "taken" | "skipped" | "snoozed";
+
+export interface BreakRecord {
+  id: number;
+  /** Local time, YYYY-MM-DDTHH:MM:SS. */
+  startedAt: string;
+  endedAt: string | null;
+  outcome: BreakOutcome | null;
 }
 
 export interface AppInfo {

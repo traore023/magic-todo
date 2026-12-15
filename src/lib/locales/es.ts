@@ -23,6 +23,9 @@ const es: Dict = {
   "add.placeholderUpcoming": "Planificar una tarea…",
   "add.when": "¿Cuándo?",
   "add.pickDate": "Elegir una fecha",
+  "date.nextMonday": "Próximo lunes",
+  "date.prevMonth": "Mes anterior",
+  "date.nextMonth": "Mes siguiente",
   "task.done": "Completar",
   "task.edit": "Editar",
   "task.delete": "Eliminar",
@@ -106,6 +109,7 @@ const es: Dict = {
   "s.custom": "Personalizado",
   "s.minutes": "minutos",
   "s.min": "min",
+  "s.min1": "1 min",
   "s.hour1": "1 h",
   "s.hour2": "2 h",
   "s.min30": "30 min",
@@ -144,6 +148,12 @@ const es: Dict = {
   "break.doneTitle": "Descanso terminado",
   "break.doneBody": "¡Bienvenido de nuevo {name}! A seguir.",
   "break.resume": "Seguir",
+  "break.history": "Pausas de hoy",
+  "break.taken": "Hecha",
+  "break.skipped": "No respetada",
+  "break.snoozed": "Pospuesta",
+  "break.now": "Ahora",
+  "break.background": "Tus apps y agentes siguen funcionando en segundo plano.",
 };
 
 export default es;

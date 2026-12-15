@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
+  import DatePicker from "./DatePicker.svelte";
   import { t, prefs } from "$lib/prefs.svelte";
   import { addDays, dayLabel, todayISO } from "$lib/dates";
 
@@ -19,8 +20,8 @@
   let title = $state("");
   // svelte-ignore state_referenced_locally
   let due = $state(addDays(todayISO(), defaultOffset));
-  let menuOpen = $state(false);
-  let dateInput: HTMLInputElement | undefined = $state();
+  let pickerOpen = $state(false);
+  let chip: HTMLButtonElement | undefined = $state();
 
   const isDefault = $derived(due === addDays(todayISO(), defaultOffset));
 
@@ -32,21 +33,6 @@
     await onadd(value, due);
     due = addDays(todayISO(), defaultOffset);
   }
-
-  function choose(offset: number) {
-    due = addDays(todayISO(), offset);
-    menuOpen = false;
-    input?.focus();
-  }
-
-  function pick() {
-    menuOpen = false;
-    try {
-      dateInput?.showPicker();
-    } catch {
-      dateInput?.focus();
-    }
-  }
 </script>
 
 <form class="add" onsubmit={submit}>
@@ -54,33 +40,30 @@
   <input bind:this={input} bind:value={title} {placeholder} maxlength="500" />
   <div class="when">
     <button
+      bind:this={chip}
       type="button"
       class="chip"
       class:custom={!isDefault}
-      onclick={() => (menuOpen = !menuOpen)}
+      class:open={pickerOpen}
+      onclick={() => (pickerOpen = !pickerOpen)}
       title={t("add.when")}
+      aria-haspopup="dialog"
+      aria-expanded={pickerOpen}
     >
       <Icon name="calendar" size={13} />
       <span>{dayLabel(due, prefs.lang)}</span>
     </button>
-    <input
-      bind:this={dateInput}
-      class="hidden-date"
-      type="date"
-      min={todayISO()}
-      value={due}
-      onchange={(e) => {
-        if (e.currentTarget.value) due = e.currentTarget.value;
-        input?.focus();
-      }}
-      tabindex="-1"
-    />
-    {#if menuOpen}
-      <div class="menu" role="menu">
-        <button type="button" role="menuitem" onclick={() => choose(0)}>{t("today")}</button>
-        <button type="button" role="menuitem" onclick={() => choose(1)}>{dayLabel(addDays(todayISO(), 1), prefs.lang)}</button>
-        <button type="button" role="menuitem" onclick={pick}>{t("add.pickDate")}…</button>
-      </div>
+    {#if pickerOpen && chip}
+      <DatePicker
+        anchor={chip}
+        value={due}
+        min={todayISO()}
+        onpick={(day) => {
+          due = day;
+          input?.focus();
+        }}
+        onclose={() => (pickerOpen = false)}
+      />
     {/if}
   </div>
 </form>
@@ -110,7 +93,7 @@
     color: var(--accent);
     display: grid;
   }
-  input:not(.hidden-date) {
+  input {
     flex: 1;
     min-width: 0;
     border: 0;
@@ -148,42 +131,7 @@
     border-color: var(--accent-ring);
     background: var(--accent-soft);
   }
-  .hidden-date {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .menu {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 6px);
-    z-index: 10;
-    min-width: 170px;
-    padding: 4px;
-    border-radius: var(--radius);
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    animation: drop 0.14s var(--ease);
-  }
-  .menu button {
-    text-align: left;
-    padding: 7px 10px;
-    border-radius: var(--radius-xs);
-  }
-  .menu button:hover {
-    background: var(--hover);
-  }
-  @keyframes drop {
-    from {
-      opacity: 0;
-      transform: translateY(-4px);
-    }
+  .chip.open {
+    border-color: var(--accent);
   }
 </style>

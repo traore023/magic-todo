@@ -12,6 +12,8 @@
     trash: "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6",
     arrowRight: "M5 12h14M12 5l7 7-7 7",
     arrowLeft: "M19 12H5M12 19l-7-7 7-7",
+    chevronLeft: "m15 18-6-6 6-6",
+    chevronRight: "m9 18 6-6-6-6",
     grip: "M9 5h.01M9 12h.01M9 19h.01M15 5h.01M15 12h.01M15 19h.01",
     search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
     redo: "M3 12a9 9 0 1 0 2.64-6.36L3 8M3 3v5h5",

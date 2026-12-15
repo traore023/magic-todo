@@ -1,7 +1,7 @@
 //! Window actions, screen breaks and backups.
 
 use crate::db;
-use crate::models::{Backup, BreakInfo};
+use crate::models::{Backup, BreakInfo, BreakOutcome};
 use crate::state::{now_rfc3339, tasks_changed, today, AppState};
 use crate::windows::{self, BREAK_PREFIX};
 use serde::Serialize;
@@ -47,7 +47,13 @@ pub fn break_start(app: AppHandle) {
 #[tauri::command]
 pub fn break_info(window: WebviewWindow, state: State<AppState>) -> BreakInfo {
     let s = state.settings();
+    let current = state.sched().break_id;
+    let mut history = db::breaks::on_day(&state.db.lock(), today()).unwrap_or_default();
+    history.retain(|b| Some(b.id) != current);
+    let skipped_streak = db::breaks::skipped_streak(&history);
     BreakInfo {
+        history,
+        skipped_streak,
         duration_secs: s.break_duration_min as u64 * 60,
         snooze_min: s.break_snooze_min,
         sound: s.break_sound,
@@ -56,8 +62,8 @@ pub fn break_info(window: WebviewWindow, state: State<AppState>) -> BreakInfo {
 }
 
 #[tauri::command]
-pub fn break_end(app: AppHandle, snooze: bool) {
-    windows::breaks::end(&app, snooze);
+pub fn break_end(app: AppHandle, outcome: BreakOutcome) {
+    windows::breaks::end(&app, outcome);
 }
 
 #[derive(Serialize)]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { LANGS } from "./i18n";
-import { QUOTES, pickQuote } from "./quotes";
+import { NUDGES, QUOTES, pickNudge, pickQuote } from "./quotes";
 
 describe("break quotes", () => {
   it("has about 30 day lines and some evening lines in every language", () => {
@@ -29,5 +29,15 @@ describe("break quotes", () => {
     expect(pickQuote("fr", "Fabian", evening, () => 0)).toContain("À chaque jour suffit sa peine");
     const first = QUOTES.en.day[0];
     expect(pickQuote("en", "", new Date(2026, 11, 15, 10), () => 0, first)).not.toBe("Hey, it's time for a break.");
+  });
+
+  it("has nudges for skipped breaks in every language", () => {
+    for (const lang of LANGS) {
+      expect(NUDGES[lang].length, lang).toBeGreaterThanOrEqual(5);
+      for (const line of NUDGES[lang]) expect(line, `${lang}: ${line}`).toMatch(/[ ,]\{name\}/);
+    }
+    expect(pickNudge("fr", "Fabian", 3, () => 0)).toBe(
+      "Hé Fabian, ça fait 3 pauses que tu sautes. Pourquoi tu n'aimes pas les pauses ?",
+    );
   });
 });

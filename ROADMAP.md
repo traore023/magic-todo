@@ -17,6 +17,18 @@ Requests are listed here as soon as they come in, so nothing gets lost. Tick the
       "1 of 9 left, almost there!".
 - [x] **Celebration** when the very last task of the day is checked.
 
+## v0.3 — requested and shipped 2026-12-15 (after the first test)
+
+- [x] **Better date picker**: our own calendar instead of the system one, which looks out of place.
+      It closes on a click outside or with Escape, like any menu.
+- [x] **Break history on the break screen**: today's breaks, with the ones cut short by "I'll keep going"
+      shown in red (not respected), snoozed ones in amber.
+- [x] **Nudge when breaks keep getting skipped**: after a few skipped breaks in a row, a dedicated message
+      ("Why don't you like breaks?").
+- [x] **Breaks never stop background work**: the break screen is only a window on top. Builds, agents,
+      downloads and every other process keep running. Make this explicit in the code and docs.
+- [x] **1-minute option** for reminders and breaks, to test everything without waiting hours.
+
 ## Later
 
 - Idle detection for breaks (skip when the user is away) and full-screen video detection.

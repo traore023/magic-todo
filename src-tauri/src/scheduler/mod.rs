@@ -5,6 +5,7 @@ pub mod rules;
 
 use crate::db;
 use crate::i18n;
+use crate::models::BreakOutcome;
 use crate::state::{self, now_local, today, AppState};
 use crate::windows::breaks;
 use rules::{check, minutes, Tick};
@@ -92,7 +93,7 @@ fn tick(app: &AppHandle) {
         // Safety net: never leave a break screen up much longer than asked.
         if now > started + minutes(settings.break_duration_min) + chrono::Duration::seconds(30) {
             let handle = app.clone();
-            let _ = app.run_on_main_thread(move || breaks::end(&handle, false));
+            let _ = app.run_on_main_thread(move || breaks::end(&handle, BreakOutcome::Taken));
         }
     } else if settings.breaks_enabled {
         let interval = minutes(settings.break_interval_min);

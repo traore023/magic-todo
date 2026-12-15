@@ -126,9 +126,25 @@ mockIPC(
         emit("settings-changed", settings);
         return { settings, warning: null };
       case "app_info":
-        return { version: "0.2.0 (preview)", dataDir: "~/Library/Application Support/io.github.bulle.app", today };
+        return { version: "0.3.0 (preview)", dataDir: "~/Library/Application Support/io.github.bulle.app", today };
       case "break_info":
-        return { durationSecs: 300, snoozeMin: 5, sound: true, primary: true };
+      {
+        // Add ?nudge to the URL to see the message for skipped breaks.
+        const nudge = new URLSearchParams(location.search).has("nudge");
+        const rec = (id: number, h: string, outcome: "taken" | "skipped" | "snoozed") => ({
+          id,
+          startedAt: `${today}T${h}:00`,
+          endedAt: `${today}T${h}:05`,
+          outcome,
+        });
+        const history = [
+          rec(1, "09:30", "taken"),
+          rec(2, "11:30", nudge ? "skipped" : "snoozed"),
+          rec(3, "11:35", nudge ? "skipped" : "taken"),
+          rec(4, "13:30", "skipped"),
+        ];
+        return { durationSecs: 300, snoozeMin: 5, sound: true, primary: true, history, skippedStreak: nudge ? 3 : 1 };
+      }
       case "data_export":
         return "~/Downloads/bulle-backup.json";
       default:

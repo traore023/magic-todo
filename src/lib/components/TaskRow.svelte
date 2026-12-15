@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from "./Icon.svelte";
+  import DatePicker from "./DatePicker.svelte";
   import { t, prefs } from "$lib/prefs.svelte";
   import { addDays, dayLabel, timeOf, todayISO } from "$lib/dates";
   import type { Task } from "$lib/types";
@@ -29,7 +30,8 @@
   let checking = $state(false);
   let editing = $state(false);
   let draft = $state("");
-  let dateInput: HTMLInputElement | undefined = $state();
+  let pickerOpen = $state(false);
+  let dateBtn: HTMLButtonElement | undefined = $state();
 
   const done = $derived(mode === "history");
 
@@ -65,17 +67,9 @@
     el.select();
   }
 
-  function pickDate() {
-    if (!dateInput) return;
-    try {
-      dateInput.showPicker();
-    } catch {
-      dateInput.focus();
-    }
-  }
 </script>
 
-<div class="row" class:checking class:done class:dragging>
+<div class="row" class:checking class:done class:dragging class:picking={pickerOpen}>
   {#if mode === "today"}
     <span class="grip" title={t("task.drag")}><Icon name="grip" size={14} /></span>
   {/if}
@@ -137,20 +131,18 @@
         >
           <Icon name="arrowLeft" size={15} />
         </button>
-        <span class="date-wrap">
-          <button class="icon-btn" title={t("add.pickDate")} aria-label={t("add.pickDate")} onclick={pickDate}>
-            <Icon name="calendar" size={15} />
-          </button>
-          <input
-            bind:this={dateInput}
-            class="hidden-date"
-            type="date"
-            min={addDays(todayISO(), 1)}
-            value={task.dueDate}
-            onchange={(e) => e.currentTarget.value && onmove?.(task, e.currentTarget.value)}
-            tabindex="-1"
-          />
-        </span>
+        <button
+          bind:this={dateBtn}
+          class="icon-btn"
+          class:active={pickerOpen}
+          title={t("add.pickDate")}
+          aria-label={t("add.pickDate")}
+          aria-haspopup="dialog"
+          aria-expanded={pickerOpen}
+          onclick={() => (pickerOpen = !pickerOpen)}
+        >
+          <Icon name="calendar" size={15} />
+        </button>
       {:else if mode === "history"}
         <button class="icon-btn" title={t("task.redo")} aria-label={t("task.redo")} onclick={() => onredo?.(task)}>
           <Icon name="redo" size={15} />
@@ -160,6 +152,15 @@
         <Icon name="trash" size={15} />
       </button>
     </div>
+  {/if}
+  {#if pickerOpen && dateBtn}
+    <DatePicker
+      anchor={dateBtn}
+      value={task.dueDate}
+      min={addDays(todayISO(), 1)}
+      onpick={(day) => onmove?.(task, day)}
+      onclose={() => (pickerOpen = false)}
+    />
   {/if}
 </div>
 
@@ -308,15 +309,8 @@
     color: var(--danger);
   }
 
-  .date-wrap {
-    position: relative;
-    display: inline-flex;
-  }
-  .hidden-date {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    width: 100%;
+  .row.picking .actions {
+    opacity: 1;
+    pointer-events: auto;
   }
 </style>

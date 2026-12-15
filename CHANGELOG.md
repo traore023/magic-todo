@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] — 2026-12-15
+
+### Added
+
+- Our own date picker (quick choices and a month calendar) that closes on a click outside or Escape.
+- Break history on the break screen: taken, snoozed and not respected (red) breaks of the day.
+- A dedicated message when several breaks in a row are skipped.
+- A 1-minute interval for reminders and breaks, to try them out quickly.
+
+### Changed
+
+- Breaks are recorded in the local database (taken, skipped or snoozed).
+
 ## [0.2.0] — 2026-12-15
 
 ### Added

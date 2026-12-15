@@ -66,17 +66,19 @@
   ] as const;
 
   function intervalOptions(withHalfHour: boolean) {
+    // "1 min" makes reminders and breaks easy to try out.
     const base = [
       { value: "60", label: t("s.hour1") },
       { value: "120", label: t("s.hour2") },
       { value: "180", label: t("s.hour3") },
       { value: "custom", label: t("s.custom") },
     ];
-    return withHalfHour ? [{ value: "30", label: t("s.min30") }, ...base] : base;
+    const short = [{ value: "1", label: t("s.min1") }, ...(withHalfHour ? [{ value: "30", label: t("s.min30") }] : [])];
+    return [...short, ...base];
   }
 
   const presetOf = (min: number, withHalfHour: boolean) =>
-    [...(withHalfHour ? [30] : []), 60, 120, 180].includes(min) ? String(min) : "custom";
+    [1, ...(withHalfHour ? [30] : []), 60, 120, 180].includes(min) ? String(min) : "custom";
 
   let reminderPreset = $state("120");
   let breakPreset = $state("120");
@@ -316,7 +318,7 @@
               </Field>
               {#if reminderPreset === "custom"}
                 <Field label={t("s.every")} disabled={!s.remindersEnabled}>
-                  <input class="input num" type="number" min="5" max="1440" bind:value={s.reminderIntervalMin} onchange={save} />
+                  <input class="input num" type="number" min="1" max="1440" bind:value={s.reminderIntervalMin} onchange={save} />
                   <span class="unit">{t("s.minutes")}</span>
                 </Field>
               {/if}
@@ -333,7 +335,7 @@
               </Field>
               {#if breakPreset === "custom"}
                 <Field label={t("s.every")} disabled={!s.breaksEnabled}>
-                  <input class="input num" type="number" min="5" max="1440" bind:value={s.breakIntervalMin} onchange={save} />
+                  <input class="input num" type="number" min="1" max="1440" bind:value={s.breakIntervalMin} onchange={save} />
                   <span class="unit">{t("s.minutes")}</span>
                 </Field>
               {/if}

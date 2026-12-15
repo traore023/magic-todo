@@ -23,6 +23,9 @@ const tr: Dict = {
   "add.placeholderUpcoming": "Görev planla…",
   "add.when": "Ne zaman?",
   "add.pickDate": "Tarih seç",
+  "date.nextMonday": "Gelecek pazartesi",
+  "date.prevMonth": "Önceki ay",
+  "date.nextMonth": "Sonraki ay",
   "task.done": "Tamamla",
   "task.edit": "Düzenle",
   "task.delete": "Sil",
@@ -106,6 +109,7 @@ const tr: Dict = {
   "s.custom": "Özel",
   "s.minutes": "dakika",
   "s.min": "dk",
+  "s.min1": "1 dk",
   "s.hour1": "1 sa",
   "s.hour2": "2 sa",
   "s.min30": "30 dk",
@@ -144,6 +148,12 @@ const tr: Dict = {
   "break.doneTitle": "Mola bitti",
   "break.doneBody": "Tekrar hoş geldin {name}! Hadi devam.",
   "break.resume": "Devam et",
+  "break.history": "Bugünkü molalar",
+  "break.taken": "Verildi",
+  "break.skipped": "Uyulmadı",
+  "break.snoozed": "Ertelendi",
+  "break.now": "Şimdi",
+  "break.background": "Uygulamaların ve ajanların arka planda çalışmaya devam ediyor.",
 };
 
 export default tr;

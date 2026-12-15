@@ -99,8 +99,8 @@ impl Settings {
     pub fn sanitized(mut self) -> Self {
         self.bubble_size = self.bubble_size.clamp(40, 120);
         self.bubble_idle_opacity = self.bubble_idle_opacity.clamp(0.3, 1.0);
-        self.reminder_interval_min = self.reminder_interval_min.clamp(5, 24 * 60);
-        self.break_interval_min = self.break_interval_min.clamp(5, 24 * 60);
+        self.reminder_interval_min = self.reminder_interval_min.clamp(1, 24 * 60);
+        self.break_interval_min = self.break_interval_min.clamp(1, 24 * 60);
         self.break_duration_min = self.break_duration_min.clamp(1, 60);
         self.break_snooze_min = self.break_snooze_min.clamp(1, 60);
         self.user_name = self.user_name.trim().chars().take(40).collect();
@@ -142,4 +142,50 @@ pub struct BreakInfo {
     pub snooze_min: u32,
     pub sound: bool,
     pub primary: bool,
+    /// Today's earlier breaks, oldest first.
+    pub history: Vec<BreakRecord>,
+    /// How many breaks in a row were cut short (snoozes don't count).
+    pub skipped_streak: u32,
+}
+
+/// How a break ended.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum BreakOutcome {
+    /// The countdown ran to the end.
+    Taken,
+    /// "I'll keep going": the break was not respected.
+    Skipped,
+    /// Postponed by the snooze delay.
+    Snoozed,
+}
+
+impl BreakOutcome {
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Taken => "taken",
+            Self::Skipped => "skipped",
+            Self::Snoozed => "snoozed",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<Self> {
+        match s {
+            "taken" => Some(Self::Taken),
+            "skipped" => Some(Self::Skipped),
+            "snoozed" => Some(Self::Snoozed),
+            _ => None,
+        }
+    }
+}
+
+/// One break, as stored in the history.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BreakRecord {
+    pub id: i64,
+    /// Local time, `YYYY-MM-DDTHH:MM:SS`.
+    pub started_at: String,
+    pub ended_at: Option<String>,
+    pub outcome: Option<BreakOutcome>,
 }

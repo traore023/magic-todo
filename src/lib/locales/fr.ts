@@ -2,7 +2,7 @@ import type { Dict } from "./en";
 
 const fr: Dict = {
   appName: "Bulle",
-  today: "Aujourd'hui",
+  today: "Aujourd’hui",
   upcoming: "À venir",
   history: "Historique",
   settings: "Paramètres",
@@ -23,6 +23,9 @@ const fr: Dict = {
   "add.placeholderUpcoming": "Planifier une tâche…",
   "add.when": "Quand ?",
   "add.pickDate": "Choisir une date",
+  "date.nextMonday": "Lundi prochain",
+  "date.prevMonth": "Mois précédent",
+  "date.nextMonth": "Mois suivant",
   "task.done": "Terminer",
   "task.edit": "Modifier",
   "task.delete": "Supprimer",
@@ -106,6 +109,7 @@ const fr: Dict = {
   "s.custom": "Personnalisé",
   "s.minutes": "minutes",
   "s.min": "min",
+  "s.min1": "1 min",
   "s.hour1": "1 h",
   "s.hour2": "2 h",
   "s.min30": "30 min",
@@ -144,6 +148,12 @@ const fr: Dict = {
   "break.doneTitle": "Pause terminée",
   "break.doneBody": "Bon retour {name} ! On s'y remet.",
   "break.resume": "Reprendre",
+  "break.history": "Pauses du jour",
+  "break.taken": "Prise",
+  "break.skipped": "Non respectée",
+  "break.snoozed": "Reportée",
+  "break.now": "Maintenant",
+  "break.background": "Tes applis et tes agents continuent de tourner en arrière-plan.",
 };
 
 export default fr;

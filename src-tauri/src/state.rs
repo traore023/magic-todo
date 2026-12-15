@@ -22,6 +22,8 @@ pub struct SchedState {
     pub next_break: Option<NaiveDateTime>,
     /// When the break currently on screen started.
     pub break_started: Option<NaiveDateTime>,
+    /// History row of the break currently on screen.
+    pub break_id: Option<i64>,
 }
 
 /// Small bits of window bookkeeping.

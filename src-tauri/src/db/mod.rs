@@ -1,5 +1,6 @@
 //! Local SQLite storage. One file in the app data folder, no server.
 
+pub mod breaks;
 pub mod settings;
 pub mod tasks;
 
@@ -51,6 +52,14 @@ const MIGRATIONS: &[&str] = &[
         key   TEXT PRIMARY KEY,
         value TEXT NOT NULL
     );",
+    // 2 — break history
+    "CREATE TABLE breaks (
+        id          INTEGER PRIMARY KEY AUTOINCREMENT,
+        started_at  TEXT    NOT NULL,
+        ended_at    TEXT,
+        outcome     TEXT
+    );
+    CREATE INDEX idx_breaks_started ON breaks(started_at);",
 ];
 
 fn migrate(conn: &Connection) -> rusqlite::Result<()> {

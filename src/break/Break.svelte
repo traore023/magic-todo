@@ -3,10 +3,10 @@
   import { breaks } from "$lib/api";
   import { initPrefs, prefs, t } from "$lib/prefs.svelte";
   import { formatCountdown } from "$lib/dates";
-  import { pickQuote, templateOf } from "$lib/quotes";
+  import { NUDGE_AFTER, pickNudge, pickQuote, templateOf } from "$lib/quotes";
   import { playChime } from "$lib/chime";
   import Mascot from "$lib/components/Mascot.svelte";
-  import type { BreakInfo } from "$lib/types";
+  import type { BreakInfo, BreakOutcome } from "$lib/types";
 
   const LAST_KEY = "bulle.lastBreakQuote";
 
@@ -19,9 +19,14 @@
   const name = $derived(prefs.settings?.userName ?? "");
   const progress = $derived(info ? 1 - remaining / info.durationSecs : 0);
 
-  function end(snooze: boolean) {
-    breaks.end(snooze);
+  const OUTCOME_KEY = { taken: "break.taken", skipped: "break.skipped", snoozed: "break.snoozed" } as const;
+
+  function end(outcome: BreakOutcome) {
+    breaks.end(outcome);
   }
+
+  /** "14:05" from a local "YYYY-MM-DDTHH:MM:SS". */
+  const hhmm = (at: string) => at.slice(11, 16);
 
   onMount(() => {
     let timer: ReturnType<typeof setInterval> | undefined;
@@ -29,8 +34,12 @@
 
     Promise.all([initPrefs(), breaks.info()]).then(([settings, i]) => {
       info = i;
-      quote = pickQuote(prefs.lang, settings.userName, new Date(), Math.random, localStorage.getItem(LAST_KEY));
-      localStorage.setItem(LAST_KEY, templateOf(prefs.lang, quote, settings.userName) ?? "");
+      if (i.skippedStreak >= NUDGE_AFTER) {
+        quote = pickNudge(prefs.lang, settings.userName, i.skippedStreak);
+      } else {
+        quote = pickQuote(prefs.lang, settings.userName, new Date(), Math.random, localStorage.getItem(LAST_KEY));
+        localStorage.setItem(LAST_KEY, templateOf(prefs.lang, quote, settings.userName) ?? "");
+      }
       if (i.sound && i.primary) stopChime = playChime();
 
       endsAt = Date.now() + i.durationSecs * 1000;
@@ -41,7 +50,7 @@
           finished = true;
           clearInterval(timer);
           // Only the main screen closes the break, to avoid racing calls.
-          if (i.primary) setTimeout(() => end(false), 5000);
+          if (i.primary) setTimeout(() => end("taken"), 5000);
         }
       }, 250);
     });
@@ -69,7 +78,7 @@
     <p>{t("break.doneBody", { name })}</p>
     {#if info?.primary}
       <div class="actions">
-        <button class="primary" onclick={() => end(false)}>{t("break.resume")}</button>
+        <button class="primary" onclick={() => end("taken")}>{t("break.resume")}</button>
       </div>
     {/if}
   {:else}
@@ -78,11 +87,33 @@
     <p class="breathe">{t("break.breathe")}</p>
     {#if info?.primary}
       <div class="actions">
-        <button onclick={() => end(true)}>{t("break.snooze", { n: info.snoozeMin })}</button>
-        <button class="ghost" onclick={() => end(false)}>{t("break.continue")}</button>
+        <button onclick={() => end("snoozed")}>{t("break.snooze", { n: info.snoozeMin })}</button>
+        <button class="ghost" onclick={() => end("skipped")}>{t("break.continue")}</button>
       </div>
     {/if}
   {/if}
+
+  <footer>
+    {#if info && info.history.length > 0}
+      <div class="history" aria-label={t("break.history")}>
+        <span class="label">{t("break.history")}</span>
+        <ol>
+          {#each info.history as b (b.id)}
+            <li class={b.outcome ?? "skipped"} title={t(OUTCOME_KEY[b.outcome ?? "skipped"])}>
+              <span class="dot"></span>
+              <span class="at">{hhmm(b.startedAt)}</span>
+              <span class="what">{t(OUTCOME_KEY[b.outcome ?? "skipped"])}</span>
+            </li>
+          {/each}
+          <li class="now">
+            <span class="dot"></span>
+            <span class="what">{t("break.now")}</span>
+          </li>
+        </ol>
+      </div>
+    {/if}
+    <p class="background">{t("break.background")}</p>
+  </footer>
 </main>
 
 <style>
@@ -94,6 +125,7 @@
   }
 
   main {
+    position: relative;
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -231,6 +263,91 @@
     color: #fff;
     background: rgba(255, 255, 255, 0.06);
   }
+  footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+  }
+  .history {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .history .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(243, 242, 248, 0.4);
+  }
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 11px 0 9px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(243, 242, 248, 0.75);
+  }
+  li .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  li .at {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: #f3f2f8;
+  }
+  li.taken {
+    color: #4ade80;
+  }
+  li.snoozed {
+    color: #fbbf24;
+  }
+  li.skipped {
+    color: #ff6b7a;
+    background: rgba(255, 77, 94, 0.12);
+    border-color: rgba(255, 77, 94, 0.35);
+  }
+  li.now {
+    color: #a99dff;
+    border-style: dashed;
+  }
+  li.now .dot {
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .background {
+    font-size: 12.5px;
+    color: rgba(243, 242, 248, 0.35);
+  }
+
   .actions .primary {
     background: linear-gradient(135deg, #6d5dfc, #a855f7);
     border-color: transparent;

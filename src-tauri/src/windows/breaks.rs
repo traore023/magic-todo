@@ -1,5 +1,12 @@
 //! Screen breaks: a dark full-screen window on every monitor.
+//!
+//! A break is only a set of windows drawn on top of the others. It does not
+//! lock the session, sleep the machine, pause, throttle or signal any process:
+//! builds, downloads, AI agents and everything else keep running underneath.
+//! Keep it that way.
 
+use crate::db;
+use crate::models::BreakOutcome;
 use crate::scheduler::rules::minutes;
 use crate::state::{now_local, AppState};
 use crate::windows::BREAK_PREFIX;
@@ -16,7 +23,16 @@ pub fn start(app: &AppHandle) {
         return;
     }
     crate::windows::panel::hide(app);
-    app.state::<AppState>().sched().break_started = Some(now_local());
+    let state = app.state::<AppState>();
+    let now = now_local();
+    let id = db::breaks::start(&state.db.lock(), now)
+        .map_err(|e| log::error!("cannot record break: {e}"))
+        .ok();
+    {
+        let mut sched = state.sched();
+        sched.break_started = Some(now);
+        sched.break_id = id;
+    }
 
     let mut monitors = app.available_monitors().unwrap_or_default();
     // The primary screen goes first: it gets the buttons.
@@ -51,9 +67,9 @@ pub fn start(app: &AppHandle) {
     }
 }
 
-/// Ends the break. `snooze` postpones it by the snooze delay, otherwise the
-/// next one is a full interval away.
-pub fn end(app: &AppHandle, snooze: bool) {
+/// Ends the break and records how. A snooze brings it back after the snooze
+/// delay, otherwise the next one is a full interval away.
+pub fn end(app: &AppHandle, outcome: BreakOutcome) {
     for (label, win) in app.webview_windows() {
         if label.starts_with(BREAK_PREFIX) {
             let _ = win.destroy();
@@ -61,12 +77,21 @@ pub fn end(app: &AppHandle, snooze: bool) {
     }
     let state = app.state::<AppState>();
     let s = state.settings();
-    let mut sched = state.sched();
-    sched.break_started = None;
-    let delay = if snooze {
-        s.break_snooze_min
-    } else {
-        s.break_interval_min
+    let now = now_local();
+    let id = {
+        let mut sched = state.sched();
+        sched.break_started = None;
+        let delay = if outcome == BreakOutcome::Snoozed {
+            s.break_snooze_min
+        } else {
+            s.break_interval_min
+        };
+        sched.next_break = Some(now + minutes(delay));
+        sched.break_id.take()
     };
-    sched.next_break = Some(now_local() + minutes(delay));
+    if let Some(id) = id {
+        if let Err(e) = db::breaks::finish(&state.db.lock(), id, now, outcome) {
+            log::error!("cannot record break end: {e}");
+        }
+    }
 }

@@ -59,12 +59,13 @@ the way until their day comes.
 
 **Reminders** — a notification every hour, every 2 hours or at your own frequency, telling you how far along you are ("4 of 9 left, nice progress"). Nothing is sent when you're done, and checking the last task of the day sets off a little confetti celebration.
 
-**Screen breaks** — developers forget to stand up. Every *N* minutes a calm dark screen covers all your monitors, with a soft chime that swells gently, a sleepy frog, a countdown and a friendly message that calls you by your first name (38 per language, with special ones in the evening). *Snooze* is there, and so is *I'll keep going*: you always stay in control.
+**Screen breaks** — developers forget to stand up. Every *N* minutes a calm dark screen covers all your monitors, with a soft chime that swells gently, a sleepy frog, a countdown and a friendly message that calls you by your first name (38 per language, with special ones in the evening). *Snooze* is there, and so is *I'll keep going*: you always stay in control. The screen also shows today's breaks, with the skipped ones in red, and gets a little more insistent if you keep skipping them. A break is only a window on top: your builds, downloads and AI agents keep running underneath.
 
 <img src="docs/screenshots/break.jpg" width="620" alt="Screen break" />
 
 **Everything else**
 
+- A 1-minute interval for reminders and breaks, handy to try them out.
 - Active hours and days for reminders and breaks (e.g. 9:00–19:00, Monday to Friday).
 - Light, dark or system theme. English, French, Turkish, German and Spanish.
 - Launch at login, global keyboard shortcut (default <kbd>⌘/Ctrl</kbd>+<kbd>⌥/Alt</kbd>+<kbd>B</kbd>).

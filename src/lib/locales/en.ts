@@ -27,6 +27,9 @@ const en = {
   "add.placeholderUpcoming": "Plan a task…",
   "add.when": "When?",
   "add.pickDate": "Pick a date",
+  "date.nextMonday": "Next Monday",
+  "date.prevMonth": "Previous month",
+  "date.nextMonth": "Next month",
   "task.done": "Complete",
   "task.edit": "Edit",
   "task.delete": "Delete",
@@ -112,6 +115,7 @@ const en = {
   "s.custom": "Custom",
   "s.minutes": "minutes",
   "s.min": "min",
+  "s.min1": "1 min",
   "s.hour1": "1 h",
   "s.hour2": "2 h",
   "s.min30": "30 min",
@@ -151,6 +155,12 @@ const en = {
   "break.doneTitle": "Break over",
   "break.doneBody": "Welcome back {name}! Let's get going.",
   "break.resume": "Resume",
+  "break.history": "Today's breaks",
+  "break.taken": "Taken",
+  "break.skipped": "Not respected",
+  "break.snoozed": "Snoozed",
+  "break.now": "Now",
+  "break.background": "Your apps and agents keep running in the background.",
 };
 
 export type Dict = { [K in keyof typeof en]: (typeof en)[K] extends string[] ? string[] : string };

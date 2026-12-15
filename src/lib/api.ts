@@ -2,7 +2,7 @@
 
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
-import type { AppInfo, BreakInfo, SaveResult, Settings, Task } from "./types";
+import type { AppInfo, BreakInfo, BreakOutcome, SaveResult, Settings, Task } from "./types";
 
 export const tasks = {
   today: () => invoke<Task[]>("tasks_today"),
@@ -40,7 +40,7 @@ export const app = {
 export const breaks = {
   start: () => invoke<void>("break_start"),
   info: () => invoke<BreakInfo>("break_info"),
-  end: (snooze: boolean) => invoke<void>("break_end", { snooze }),
+  end: (outcome: BreakOutcome) => invoke<void>("break_end", { outcome }),
 };
 
 /** Fires with today's remaining count whenever any task changes. */

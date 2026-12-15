@@ -238,6 +238,61 @@ const es: Quotes = {
 
 export const QUOTES: Record<Lang, Quotes> = { en, fr, tr, de, es };
 
+/**
+ * Shown instead of the usual line when several breaks in a row were cut
+ * short. `{n}` is how many. Kind, never guilt-tripping.
+ */
+export const NUDGES: Record<Lang, string[]> = {
+  en: [
+    "Hey {name}, that's {n} breaks skipped in a row. Why don't you like breaks?",
+    "Hey {name}, {n} breaks skipped. What's stopping you? Five minutes, that's all.",
+    "Still not tempted, {name}? {n} breaks skipped. Your back would love this one.",
+    "Hey {name}, a rested mind fixes bugs faster. Give this one a try.",
+    "Let's make a deal, {name}: take this one, then go full speed.",
+    "Hey {name}, your eyes have been asking for a break for {n} rounds now.",
+  ],
+  fr: [
+    "Hé {name}, ça fait {n} pauses que tu sautes. Pourquoi tu n'aimes pas les pauses ?",
+    "Hé {name}, {n} pauses ignorées. Qu'est-ce qui t'en empêche ? Cinq minutes, c'est tout.",
+    "Toujours pas tenté, {name} ? {n} pauses sautées. Ton dos aimerait bien celle-ci.",
+    "Hé {name}, un esprit reposé corrige les bugs plus vite. Essaie celle-ci.",
+    "On fait un deal, {name} : tu prends celle-là, et après tu repars à fond.",
+    "Hé {name}, tes yeux réclament une pause depuis {n} rounds.",
+  ],
+  tr: [
+    "Hey {name}, art arda {n} molayı atladın. Molaları neden sevmiyorsun?",
+    "Hey {name}, {n} mola atlandı. Seni ne durduruyor? Sadece beş dakika.",
+    "Hâlâ ikna olmadın mı, {name}? {n} mola atlandı. Sırtın bu molayı çok isterdi.",
+    "Hey {name}, dinlenmiş bir zihin hataları daha hızlı çözer. Bunu bir dene.",
+    "Anlaşalım mı, {name}? Bu molayı ver, sonra tam gaz devam et.",
+    "Hey {name}, gözlerin {n} turdur mola istiyor.",
+  ],
+  de: [
+    "Hey {name}, das sind {n} übersprungene Pausen am Stück. Warum magst du keine Pausen?",
+    "Hey {name}, {n} Pausen ausgelassen. Was hält dich ab? Nur fünf Minuten.",
+    "Immer noch nicht überzeugt, {name}? {n} Pausen übersprungen. Dein Rücken hätte diese gern.",
+    "Hey {name}, ein ausgeruhter Kopf findet Bugs schneller. Probier diese mal.",
+    "Deal, {name}? Diese Pause machen, danach volle Kraft voraus.",
+    "Hey {name}, deine Augen wollen seit {n} Runden eine Pause.",
+  ],
+  es: [
+    "Oye {name}, llevas {n} pausas saltadas seguidas. ¿Por qué no te gustan las pausas?",
+    "Oye {name}, {n} pausas ignoradas. ¿Qué te lo impide? Son solo cinco minutos.",
+    "¿Todavía nada, {name}? {n} pausas saltadas. A tu espalda le encantaría esta.",
+    "Oye {name}, una mente descansada arregla bugs más rápido. Prueba esta.",
+    "¿Trato hecho, {name}? Te tomas esta y luego a toda máquina.",
+    "Oye {name}, tus ojos llevan {n} rondas pidiendo una pausa.",
+  ],
+};
+
+/** Breaks skipped in a row before the nudge replaces the usual message. */
+export const NUDGE_AFTER = 2;
+
+export function pickNudge(lang: Lang, name: string, skipped: number, random = Math.random): string {
+  const pool = NUDGES[lang];
+  return withName(pool[Math.floor(random() * pool.length)], name).replaceAll("{n}", String(skipped));
+}
+
 /** Evening lines from 6 pm (or before 5 am), day lines otherwise. */
 export function isEvening(now: Date): boolean {
   const h = now.getHours();
