@@ -152,24 +152,25 @@
     position: absolute;
     top: -6%;
     right: -6%;
-    min-width: max(14px, calc(var(--size) * 0.38));
-    height: max(14px, calc(var(--size) * 0.38));
-    padding: 0 calc(var(--size) * 0.08);
+    /* Snug around the number: a circle for one digit, a pill for "12" or "99+". */
+    min-width: max(13px, calc(var(--size) * 0.31));
+    height: max(13px, calc(var(--size) * 0.31));
+    padding: 0 max(3px, calc(var(--size) * 0.05));
     border-radius: 999px;
     background: var(--badge);
     color: #fff;
     font-size: max(9px, calc(var(--size) * 0.22));
     font-weight: 700;
-    line-height: max(14px, calc(var(--size) * 0.38));
+    line-height: max(13px, calc(var(--size) * 0.31));
     font-variant-numeric: tabular-nums;
     text-align: center;
     box-shadow: 0 0 0 1.5px #fff;
   }
   .badge.wide {
-    right: -14%;
+    right: -12%;
   }
   .badge.ok {
-    width: max(14px, calc(var(--size) * 0.38));
+    width: max(13px, calc(var(--size) * 0.31));
     min-width: 0;
     padding: 0;
     background: var(--success);
@@ -178,8 +179,8 @@
     place-items: center;
   }
   .badge.ok svg {
-    width: calc(var(--size) * 0.24);
-    height: calc(var(--size) * 0.24);
+    width: calc(var(--size) * 0.2);
+    height: calc(var(--size) * 0.2);
     fill: none;
     stroke: #fff;
     stroke-width: 3;

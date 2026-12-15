@@ -625,8 +625,8 @@
     position: absolute;
     top: -6%;
     right: -6%;
-    width: max(14px, calc(var(--size) * 0.38));
-    height: max(14px, calc(var(--size) * 0.38));
+    width: max(13px, calc(var(--size) * 0.31));
+    height: max(13px, calc(var(--size) * 0.31));
     border-radius: 50%;
     background: var(--badge);
     color: #fff;

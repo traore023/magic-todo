@@ -14,6 +14,8 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - The bubble is a perfect circle cut from the logo, with no shadow or glow; its size ranges from 30 to 80 px.
+- The bubble starts in the bottom-right corner of the screen, and its counter badge is snugger
+  (a circle for one digit, a pill for two or more).
 
 ### Fixed
 

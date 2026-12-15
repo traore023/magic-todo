@@ -53,14 +53,18 @@ fn default_position(app: &AppHandle, win: &WebviewWindow, side: &str) -> Physica
         return PhysicalPosition::new(100, 100);
     };
     let area = m.work_area();
-    let w = win.outer_size().map(|s| s.width as i32).unwrap_or(80);
+    let (w, h) = win
+        .outer_size()
+        .map(|s| (s.width as i32, s.height as i32))
+        .unwrap_or((80, 80));
     let margin = (12.0 * m.scale_factor()) as i32;
     let x = if side == "left" {
         area.position.x + margin
     } else {
         area.position.x + area.size.width as i32 - w - margin
     };
-    let y = area.position.y + (area.size.height as f64 * 0.55) as i32;
+    // Bottom corner of the chosen side, out of the way of most content.
+    let y = area.position.y + area.size.height as i32 - h - margin;
     PhysicalPosition::new(x, y)
 }
 
