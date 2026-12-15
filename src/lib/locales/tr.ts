@@ -1,7 +1,7 @@
 import type { Dict } from "./en";
 
 const tr: Dict = {
-  appName: "Bulle",
+  appName: "Magic To-Do",
   today: "Bugün",
   upcoming: "Yaklaşan",
   history: "Geçmiş",
@@ -15,7 +15,7 @@ const tr: Dict = {
   "menu.settings": "Ayarlar…",
   "menu.hideBubble": "Baloncuğu gizle",
   "menu.breakNow": "Şimdi mola ver",
-  "menu.quit": "Bulle'dan çık",
+  "menu.quit": "Magic To-Do'dan çık",
 
   "panel.remaining": "{n} kaldı|{n} kaldı",
   "panel.allDone": "Hepsi tamam",
@@ -75,7 +75,7 @@ const tr: Dict = {
   "s.theme.system": "Sistem",
   "s.theme.light": "Açık",
   "s.theme.dark": "Koyu",
-  "s.autostart": "Oturum açılınca Bulle'yi başlat",
+  "s.autostart": "Oturum açılınca Magic To-Do'yu başlat",
   "s.autostart.hint": "Oturum açar açmaz baloncuk orada olur.",
   "s.shortcut": "Genel klavye kısayolu",
   "s.shortcut.hint": "Görev panelini her uygulamadan açar veya kapatır.",
@@ -84,7 +84,7 @@ const tr: Dict = {
   "s.shortcut.clear": "Kapat",
   "s.shortcut.none": "Yok",
   "s.bubble.visible": "Baloncuğu göster",
-  "s.bubble.visible.hint": "Gizliyken Bulle'ye sistem tepsisinden ve kısayoldan ulaşılabilir.",
+  "s.bubble.visible.hint": "Gizliyken Magic To-Do'ya sistem tepsisinden ve kısayoldan ulaşılabilir.",
   "s.bubble.size": "Baloncuk boyutu",
   "s.bubble.small": "Küçük",
   "s.bubble.medium": "Orta",
@@ -147,7 +147,7 @@ const tr: Dict = {
   "s.about.tagline": "Bugünün görevleri, hep gözünün önünde.",
   "s.about.license": "MIT lisanslı özgür yazılım.",
   "s.about.version": "Sürüm {v}",
-  "s.quit": "Bulle'dan çık",
+  "s.quit": "Magic To-Do'dan çık",
   days: ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"],
   daysLong: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
 

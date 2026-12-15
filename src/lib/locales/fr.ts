@@ -1,7 +1,7 @@
 import type { Dict } from "./en";
 
 const fr: Dict = {
-  appName: "Bulle",
+  appName: "Magic To-Do",
   today: "Aujourd’hui",
   upcoming: "À venir",
   history: "Historique",
@@ -15,7 +15,7 @@ const fr: Dict = {
   "menu.settings": "Paramètres…",
   "menu.hideBubble": "Masquer la bulle",
   "menu.breakNow": "Faire une pause maintenant",
-  "menu.quit": "Quitter Bulle",
+  "menu.quit": "Quitter Magic To-Do",
 
   "panel.remaining": "{n} restante|{n} restantes",
   "panel.allDone": "Tout est fait",
@@ -75,7 +75,7 @@ const fr: Dict = {
   "s.theme.system": "Système",
   "s.theme.light": "Clair",
   "s.theme.dark": "Sombre",
-  "s.autostart": "Lancer Bulle au démarrage",
+  "s.autostart": "Lancer Magic To-Do au démarrage",
   "s.autostart.hint": "La bulle est là dès que tu ouvres ta session.",
   "s.shortcut": "Raccourci clavier global",
   "s.shortcut.hint": "Ouvre ou ferme le panneau des tâches depuis n'importe quelle application.",
@@ -84,7 +84,7 @@ const fr: Dict = {
   "s.shortcut.clear": "Désactiver",
   "s.shortcut.none": "Aucun",
   "s.bubble.visible": "Afficher la bulle",
-  "s.bubble.visible.hint": "Masquée, Bulle reste accessible depuis la barre système et le raccourci.",
+  "s.bubble.visible.hint": "Masquée, Magic To-Do reste accessible depuis la barre système et le raccourci.",
   "s.bubble.size": "Taille de la bulle",
   "s.bubble.small": "Petite",
   "s.bubble.medium": "Moyenne",
@@ -147,7 +147,7 @@ const fr: Dict = {
   "s.about.tagline": "Tes tâches du jour, toujours sous les yeux.",
   "s.about.license": "Logiciel libre sous licence MIT.",
   "s.about.version": "Version {v}",
-  "s.quit": "Quitter Bulle",
+  "s.quit": "Quitter Magic To-Do",
   days: ["L", "M", "M", "J", "V", "S", "D"],
   daysLong: ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
 

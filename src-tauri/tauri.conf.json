@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Bulle",
-  "version": "0.4.0",
-  "identifier": "io.github.bulle.app",
+  "productName": "Magic To-Do",
+  "version": "0.5.0",
+  "identifier": "io.github.magictodo.app",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -16,7 +16,7 @@
       {
         "label": "bubble",
         "url": "bubble.html",
-        "title": "Bulle",
+        "title": "Magic To-Do",
         "width": 80,
         "height": 80,
         "resizable": false,
@@ -36,7 +36,7 @@
       {
         "label": "panel",
         "url": "panel.html",
-        "title": "Bulle",
+        "title": "Magic To-Do",
         "width": 380,
         "height": 560,
         "minWidth": 320,
@@ -64,8 +64,8 @@
     "targets": "all",
     "category": "Productivity",
     "shortDescription": "Today's tasks, always in sight.",
-    "longDescription": "Bulle is a tiny floating bubble that shows how many tasks are left today. Click it to see and check them off.",
-    "copyright": "© 2026 Bulle contributors — MIT License",
+    "longDescription": "Magic To-Do is a tiny floating bubble that shows how many tasks are left today. Click it to see and check them off.",
+    "copyright": "© 2026 Magic To-Do contributors — MIT License",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

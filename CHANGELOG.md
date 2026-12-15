@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] — 2026-12-15
+
+### Changed
+
+- The app is now called **Magic To-Do** (it was "Bulle"). Existing tasks and settings are carried over
+  automatically on first launch, and old backups still import.
+- A chosen date reads "22 December" in the add bar; the weekday is added when the panel is wide enough.
+
 ## [0.4.0] — 2026-12-15
 
 ### Added

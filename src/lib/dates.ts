@@ -31,6 +31,24 @@ export function daysBetween(fromISO: string, toISO: string): number {
 
 const locale = (lang: Lang) => LOCALES[lang];
 
+/**
+ * A compact label for a chosen day: "Today", "Tomorrow", or "22 December"
+ * (plus the year when it isn't this one). The weekday comes apart, so it can
+ * be shown only when there is room.
+ */
+export function shortDayLabel(iso: string, lang: Lang, today = todayISO()): { date: string; weekday: string | null } {
+  if (Math.abs(daysBetween(today, iso)) <= 1) return { date: dayLabel(iso, lang, today), weekday: null };
+  const d = parseISODay(iso);
+  const sameYear = d.getFullYear() === parseISODay(today).getFullYear();
+  const date = d.toLocaleDateString(locale(lang), {
+    day: "numeric",
+    month: "long",
+    ...(sameYear ? {} : { year: "numeric" }),
+  });
+  const weekday = d.toLocaleDateString(locale(lang), { weekday: "long" });
+  return { date, weekday: weekday.charAt(0).toLocaleUpperCase(locale(lang)) + weekday.slice(1) };
+}
+
 /** "Today", "Tomorrow", "Yesterday", or "Thursday, Dec 18". */
 export function dayLabel(iso: string, lang: Lang, today = todayISO()): string {
   const diff = daysBetween(today, iso);

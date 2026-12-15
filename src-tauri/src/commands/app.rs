@@ -97,7 +97,7 @@ pub fn app_info(app: AppHandle) -> AppInfo {
 #[tauri::command]
 pub fn data_export(app: AppHandle, state: State<AppState>) -> Result<String> {
     let backup = Backup {
-        app: "bulle".into(),
+        app: "magic-todo".into(),
         version: 1,
         exported_at: now_rfc3339(),
         settings: state.settings(),
@@ -108,7 +108,10 @@ pub fn data_export(app: AppHandle, state: State<AppState>) -> Result<String> {
         .download_dir()
         .or_else(|_| app.path().home_dir())
         .map_err(|e| e.to_string())?;
-    let path = dir.join(format!("bulle-backup-{}.json", db::tasks::day(today())));
+    let path = dir.join(format!(
+        "magic-todo-backup-{}.json",
+        db::tasks::day(today())
+    ));
     let json = serde_json::to_string_pretty(&backup).map_err(|e| e.to_string())?;
     std::fs::write(&path, json).map_err(|e| e.to_string())?;
     Ok(path.display().to_string())
@@ -118,8 +121,9 @@ pub fn data_export(app: AppHandle, state: State<AppState>) -> Result<String> {
 #[tauri::command]
 pub fn data_import(app: AppHandle, state: State<AppState>, json: String) -> Result<usize> {
     let backup: Backup = serde_json::from_str(&json).map_err(|e| format!("invalid backup: {e}"))?;
-    if backup.app != "bulle" {
-        return Err("not a Bulle backup".into());
+    // "bulle" was the app's first name: its backups still import.
+    if backup.app != "magic-todo" && backup.app != "bulle" {
+        return Err("not a Magic To-Do backup".into());
     }
     db::tasks::replace_all(&mut state.db.lock(), &backup.tasks)?;
     crate::commands::settings::apply(&app, backup.settings)?;

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/icon.png" width="96" height="96" alt="Icône de Bulle" />
+<img src="assets/icon.png" width="96" height="96" alt="Icône de Magic To-Do" />
 
-# Bulle
+# Magic To-Do
 
 **Vos tâches du jour, toujours sous les yeux.**
 
@@ -21,10 +21,10 @@ Un clic, on coche, on retourne au travail.
 
 ---
 
-## Pourquoi Bulle ?
+## Pourquoi Magic To-Do ?
 
 Les applis de notes et de tâches rangent très bien les tâches… dans une fenêtre qu'on n'ouvre jamais.
-Bulle fait une chose différemment : **les tâches qu'il reste aujourd'hui sont toujours à l'écran**, sous
+Magic To-Do fait une chose différemment : **les tâches qu'il reste aujourd'hui sont toujours à l'écran**, sous
 forme de pastille sur une bulle flottante, comme un compteur de nouveaux messages. Les tâches prévues
 pour d'autres jours restent cachées jusqu'à leur jour.
 
@@ -65,7 +65,7 @@ Téléchargez l'installeur de votre système dans les [Releases](../../releases)
 `.exe` ou `.msi` (Windows), `.AppImage`, `.deb` ou `.rpm` (Linux).
 
 > **macOS :** les versions ne sont pas encore notarisées. La première fois : clic droit sur l'appli → *Ouvrir*,
-> ou `xattr -dr com.apple.quarantine /Applications/Bulle.app`.
+> ou `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"`.
 
 ## Compiler depuis les sources
 
@@ -85,4 +85,4 @@ détaillées dans le [README anglais](README.md#how-it-works).
 
 ## Licence
 
-[MIT](LICENSE) © 2026 contributeurs de Bulle.
+[MIT](LICENSE) © 2026 contributeurs de Magic To-Do.

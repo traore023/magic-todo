@@ -1,4 +1,4 @@
-//! Bulle — a floating bubble that keeps today's tasks in sight.
+//! Magic To-Do — a floating bubble that keeps today's tasks in sight.
 //!
 //! Layout of the Rust side:
 //! - `db`        SQLite schema, migrations and queries
@@ -42,7 +42,9 @@ pub fn run() {
 
             let dir = app.path().app_data_dir()?;
             std::fs::create_dir_all(&dir)?;
-            let db = db::Db::open(&dir.join("bulle.db"))?;
+            let db_path = dir.join(DB_FILE);
+            migrate_from_bulle(&dir, &db_path);
+            let db = db::Db::open(&db_path)?;
             app.manage(AppState::new(db));
             let settings = app.state::<AppState>().settings();
 
@@ -116,9 +118,9 @@ pub fn run() {
             commands::app::data_import,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building Bulle")
+        .expect("error while building Magic To-Do")
         .run(|_app, event| {
-            // Bulle lives in the background: closing windows must not quit it.
+            // Magic To-Do lives in the background: closing windows must not quit it.
             // Only an explicit exit (tray menu, Quit command) carries a code.
             if let RunEvent::ExitRequested {
                 api, code: None, ..
@@ -127,4 +129,26 @@ pub fn run() {
                 api.prevent_exit();
             }
         });
+}
+
+const DB_FILE: &str = "magic-todo.db";
+
+/// The app used to be called "Bulle", with its data in another folder.
+/// Bring that database over once, so nobody loses their tasks.
+fn migrate_from_bulle(dir: &std::path::Path, db_path: &std::path::Path) {
+    if db_path.exists() {
+        return;
+    }
+    let Some(old_dir) = dir.parent().map(|p| p.join("io.github.bulle.app")) else {
+        return;
+    };
+    for ext in ["", "-wal", "-shm"] {
+        let from = old_dir.join(format!("bulle.db{ext}"));
+        if from.exists() {
+            let to = dir.join(format!("{DB_FILE}{ext}"));
+            if let Err(e) = std::fs::copy(&from, &to) {
+                log::warn!("cannot copy {}: {e}", from.display());
+            }
+        }
+    }
 }

@@ -8,7 +8,7 @@ use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::TrayIconBuilder;
 use tauri::{AppHandle, Manager, Wry};
 
-const TRAY_ID: &str = "bulle-tray";
+const TRAY_ID: &str = "magic-todo-tray";
 
 fn build_menu(app: &AppHandle) -> tauri::Result<Menu<Wry>> {
     let state = app.state::<AppState>();
@@ -43,7 +43,7 @@ pub fn init(app: &AppHandle) -> tauri::Result<()> {
     let builder = TrayIconBuilder::with_id(TRAY_ID)
         .icon(Image::from_bytes(include_bytes!("../icons/32x32.png"))?);
     builder
-        .tooltip("Bulle")
+        .tooltip("Magic To-Do")
         .menu(&build_menu(app)?)
         .on_menu_event(|app, event| match event.id().as_ref() {
             "open_tasks" => windows::panel::show(app),

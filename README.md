@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/icon.png" width="96" height="96" alt="Bulle icon" />
+<img src="assets/icon.png" width="96" height="96" alt="Magic To-Do icon" />
 
-# Bulle
+# Magic To-Do
 
 **Today's tasks, always in sight.**
 
@@ -26,10 +26,10 @@ Click it, check things off, get back to work.
 
 ---
 
-## Why Bulle?
+## Why Magic To-Do?
 
 Note and to-do apps are great at storing tasks, and great at hiding them in a window you never open.
-Bulle does one thing differently: **your remaining tasks for today are always on screen**, as a small
+Magic To-Do does one thing differently: **your remaining tasks for today are always on screen**, as a small
 badge on a floating bubble, like an unread-messages counter. Tasks planned for other days stay out of
 the way until their day comes.
 
@@ -81,14 +81,14 @@ Download the installer for your system from the [Releases](../../releases) page:
 
 | System  | File                                     |
 | ------- | ---------------------------------------- |
-| macOS   | `Bulle_x.y.z_aarch64.dmg` (Apple Silicon) or `_x64.dmg` (Intel) |
-| Windows | `Bulle_x.y.z_x64-setup.exe` or `.msi`    |
+| macOS   | `Magic.To-Do_x.y.z_aarch64.dmg` (Apple Silicon) or `_x64.dmg` (Intel) |
+| Windows | `Magic.To-Do_x.y.z_x64-setup.exe` or `.msi`    |
 | Linux   | `.AppImage`, `.deb` or `.rpm`            |
 
 > **macOS:** builds are not notarized yet. The first time, right-click the app → *Open*, or run
-> `xattr -dr com.apple.quarantine /Applications/Bulle.app`.
+> `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"`.
 
-Bulle lives in the menu bar (macOS) or system tray (Windows/Linux). Quit it from there.
+Magic To-Do lives in the menu bar (macOS) or system tray (Windows/Linux). Quit it from there.
 
 ## Build from source
 
@@ -141,12 +141,12 @@ src/                     Svelte 5 + TypeScript UI, one entry per window
 
 ## Known limitations
 
-- **Linux on Wayland:** compositors may refuse "always on top" and free window placement. Run Bulle
-  through XWayland (`GDK_BACKEND=x11 bulle`) or add a "keep above" window rule (KDE).
+- **Linux on Wayland:** compositors may refuse "always on top" and free window placement. Run Magic To-Do
+  through XWayland (`GDK_BACKEND=x11 magic-todo`) or add a "keep above" window rule (KDE).
 - **macOS full-screen apps:** the bubble shows on every Space but may not float above another app's
   native full-screen window yet.
 - Breaks don't yet detect idleness or full-screen video; use active hours or *Snooze*.
-- Notifications on macOS need permission the first time (System Settings → Notifications → Bulle).
+- Notifications on macOS need permission the first time (System Settings → Notifications → Magic To-Do).
 
 ## Roadmap
 
@@ -155,4 +155,4 @@ auto-update. Ideas and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBU
 
 ## License
 
-[MIT](LICENSE) © 2026 Bulle contributors. Icons inspired by [Lucide](https://lucide.dev) (ISC).
+[MIT](LICENSE) © 2026 Magic To-Do contributors. Icons inspired by [Lucide](https://lucide.dev) (ISC).

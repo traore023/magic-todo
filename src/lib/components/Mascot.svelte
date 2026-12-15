@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Bulle's mascot: a calm little frog. Eyes closed while resting, open and
+  // Magic To-Do's mascot: a calm little frog. Eyes closed while resting, open and
   // happy when the break is over or a day is completed.
   let { mood = "rest", size = 160 }: { mood?: "rest" | "happy"; size?: number } = $props();
 </script>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, dayLabel, daysBetween, formatCountdown, groupByDay, todayISO } from "./dates";
+import { addDays, dayLabel, daysBetween, formatCountdown, groupByDay, shortDayLabel, todayISO } from "./dates";
 
 describe("dates", () => {
   it("formats today as YYYY-MM-DD in local time", () => {
@@ -36,5 +36,13 @@ describe("dates", () => {
     expect(formatCountdown(300)).toBe("05:00");
     expect(formatCountdown(61.2)).toBe("01:02");
     expect(formatCountdown(-4)).toBe("00:00");
+  });
+
+  it("labels a chosen day by its date, the weekday apart", () => {
+    const today = "2026-12-15";
+    expect(shortDayLabel("2026-12-22", "fr", today)).toEqual({ date: "22 décembre", weekday: "Mardi" });
+    expect(shortDayLabel("2026-12-24", "en", today).date).toBe("December 24");
+    expect(shortDayLabel("2027-01-05", "fr", today).date).toBe("5 janvier 2027");
+    expect(shortDayLabel("2026-12-16", "fr", today)).toEqual({ date: "Demain", weekday: null });
   });
 });

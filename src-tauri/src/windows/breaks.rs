@@ -42,7 +42,7 @@ pub fn start(app: &AppHandle) {
     for (i, m) in monitors.iter().enumerate() {
         let label = format!("{BREAK_PREFIX}{i}");
         let built = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("break.html".into()))
-            .title("Bulle")
+            .title("Magic To-Do")
             .decorations(false)
             .resizable(false)
             .always_on_top(true)

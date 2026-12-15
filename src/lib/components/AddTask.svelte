@@ -2,7 +2,7 @@
   import Icon from "./Icon.svelte";
   import DatePicker from "./DatePicker.svelte";
   import { t, prefs } from "$lib/prefs.svelte";
-  import { addDays, dayLabel, todayISO } from "$lib/dates";
+  import { addDays, shortDayLabel, todayISO } from "$lib/dates";
 
   let {
     defaultOffset = 0,
@@ -23,6 +23,7 @@
   let pickerOpen = $state(false);
   let chip: HTMLButtonElement | undefined = $state();
 
+  const label = $derived(shortDayLabel(due, prefs.lang));
   const isDefault = $derived(due === addDays(todayISO(), defaultOffset));
 
   async function submit(e: Event) {
@@ -51,7 +52,8 @@
       aria-expanded={pickerOpen}
     >
       <Icon name="calendar" size={13} />
-      <span>{dayLabel(due, prefs.lang)}</span>
+      {#if label.weekday}<span class="weekday">{label.weekday}</span>{/if}
+      <span class="date">{label.date}</span>
     </button>
     {#if pickerOpen && chip}
       <DatePicker
@@ -119,9 +121,25 @@
     background: var(--bg);
     border: 1px solid var(--border);
     white-space: nowrap;
-    max-width: 150px;
+    max-width: 170px;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .chip .date {
+    font-weight: 500;
+  }
+  /* The weekday only shows when the panel is wide enough. */
+  .chip .weekday {
+    display: none;
+    opacity: 0.75;
+  }
+  @media (min-width: 440px) {
+    .chip .weekday {
+      display: inline;
+    }
+    .chip {
+      max-width: 230px;
+    }
   }
   .chip:hover {
     border-color: var(--border-strong);

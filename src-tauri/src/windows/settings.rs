@@ -15,7 +15,7 @@ pub fn open(app: &AppHandle) {
     }
     let lang = i18n::lang(&app.state::<AppState>().settings());
 
-    // While settings are open, Bulle behaves like a normal app (Dock, ⌘-Tab).
+    // While settings are open, Magic To-Do behaves like a normal app (Dock, ⌘-Tab).
     #[cfg(target_os = "macos")]
     let _ = app.set_activation_policy(tauri::ActivationPolicy::Regular);
 

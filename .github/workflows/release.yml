@@ -47,7 +47,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: v__VERSION__
-          releaseName: Bulle v__VERSION__
+          releaseName: Magic To-Do v__VERSION__
           releaseBody: See CHANGELOG.md for what's new.
           releaseDraft: true
           prerelease: false

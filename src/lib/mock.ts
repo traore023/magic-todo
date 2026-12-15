@@ -130,7 +130,7 @@ mockIPC(
         emit("settings-changed", settings);
         return { settings, warning: null };
       case "app_info":
-        return { version: "0.4.0 (preview)", dataDir: "~/Library/Application Support/io.github.bulle.app", today };
+        return { version: "0.5.0 (preview)", dataDir: "~/Library/Application Support/io.github.magictodo.app", today };
       case "break_info":
       {
         // Add ?nudge to the URL to see the message for skipped breaks.
@@ -150,7 +150,7 @@ mockIPC(
         return { durationSecs: 300, snoozeMin: 5, sound: true, primary: true, history, skippedStreak: nudge ? 3 : 1 };
       }
       case "data_export":
-        return "~/Downloads/bulle-backup.json";
+        return "~/Downloads/magic-todo-backup.json";
       default:
         console.info("[preview] ignored command", cmd, args);
         return null;

@@ -8,7 +8,7 @@
   import Mascot from "$lib/components/Mascot.svelte";
   import type { BreakInfo, BreakOutcome } from "$lib/types";
 
-  const LAST_KEY = "bulle.lastBreakQuote";
+  const LAST_KEY = "magictodo.lastBreakQuote";
 
   let info = $state<BreakInfo | null>(null);
   let remaining = $state(0);

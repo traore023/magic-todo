@@ -37,6 +37,11 @@ Requests are listed here as soon as they come in, so nothing gets lost. Tick the
       and the list scrolls past that.
 - [x] **Wider panel**: drag the panel's edge, or pick a width in Settings (compact to extra wide). Remembered.
 
+## v0.5 — requested and shipped 2026-12-15
+
+- [x] **New name: Magic To-Do** (was "Bulle"), with the new icon. Data from Bulle is migrated.
+- [x] **Readable chosen date**: "22 December" instead of a cut-off "Tuesday, Dec…"; weekday only on a wide panel.
+
 ## Later
 
 - Idle detection for breaks (skip when the user is away) and full-screen video detection.

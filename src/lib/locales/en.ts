@@ -3,7 +3,7 @@
 // "one|many" strings pick a plural form from the {n} parameter.
 
 const en = {
-  appName: "Bulle",
+  appName: "Magic To-Do",
   today: "Today",
   upcoming: "Upcoming",
   history: "History",
@@ -18,7 +18,7 @@ const en = {
   "menu.settings": "Settings…",
   "menu.hideBubble": "Hide bubble",
   "menu.breakNow": "Take a break now",
-  "menu.quit": "Quit Bulle",
+  "menu.quit": "Quit Magic To-Do",
 
   // Panel
   "panel.remaining": "{n} left|{n} left",
@@ -81,7 +81,7 @@ const en = {
   "s.theme.system": "System",
   "s.theme.light": "Light",
   "s.theme.dark": "Dark",
-  "s.autostart": "Launch Bulle at login",
+  "s.autostart": "Launch Magic To-Do at login",
   "s.autostart.hint": "The bubble is there as soon as you log in.",
   "s.shortcut": "Global keyboard shortcut",
   "s.shortcut.hint": "Opens or closes the task panel from any application.",
@@ -90,7 +90,7 @@ const en = {
   "s.shortcut.clear": "Disable",
   "s.shortcut.none": "None",
   "s.bubble.visible": "Show the bubble",
-  "s.bubble.visible.hint": "When hidden, Bulle stays reachable from the system tray and the shortcut.",
+  "s.bubble.visible.hint": "When hidden, Magic To-Do stays reachable from the system tray and the shortcut.",
   "s.bubble.size": "Bubble size",
   "s.bubble.small": "Small",
   "s.bubble.medium": "Medium",
@@ -153,7 +153,7 @@ const en = {
   "s.about.tagline": "Today's tasks, always in sight.",
   "s.about.license": "Free software under the MIT license.",
   "s.about.version": "Version {v}",
-  "s.quit": "Quit Bulle",
+  "s.quit": "Quit Magic To-Do",
   days: ["M", "T", "W", "T", "F", "S", "S"],
   daysLong: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
 

@@ -1,7 +1,7 @@
 import type { Dict } from "./en";
 
 const de: Dict = {
-  appName: "Bulle",
+  appName: "Magic To-Do",
   today: "Heute",
   upcoming: "Demnächst",
   history: "Verlauf",
@@ -15,7 +15,7 @@ const de: Dict = {
   "menu.settings": "Einstellungen…",
   "menu.hideBubble": "Blase ausblenden",
   "menu.breakNow": "Jetzt Pause machen",
-  "menu.quit": "Bulle beenden",
+  "menu.quit": "Magic To-Do beenden",
 
   "panel.remaining": "noch {n}|noch {n}",
   "panel.allDone": "Alles erledigt",
@@ -67,7 +67,7 @@ const de: Dict = {
   "s.data": "Daten",
   "s.about": "Über",
   "s.name": "Dein Vorname",
-  "s.name.hint": "Damit Bulle dich in Pausen, Erinnerungen und Glückwünschen ansprechen kann.",
+  "s.name.hint": "Damit Magic To-Do dich in Pausen, Erinnerungen und Glückwünschen ansprechen kann.",
   "s.name.placeholder": "z. B. Fabian",
   "s.language": "Sprache",
   "s.language.system": "System",
@@ -75,7 +75,7 @@ const de: Dict = {
   "s.theme.system": "System",
   "s.theme.light": "Hell",
   "s.theme.dark": "Dunkel",
-  "s.autostart": "Bulle beim Anmelden starten",
+  "s.autostart": "Magic To-Do beim Anmelden starten",
   "s.autostart.hint": "Die Blase ist da, sobald du dich anmeldest.",
   "s.shortcut": "Globales Tastenkürzel",
   "s.shortcut.hint": "Öffnet oder schließt das Aufgabenfenster aus jeder App.",
@@ -84,7 +84,7 @@ const de: Dict = {
   "s.shortcut.clear": "Deaktivieren",
   "s.shortcut.none": "Keins",
   "s.bubble.visible": "Blase anzeigen",
-  "s.bubble.visible.hint": "Ausgeblendet bleibt Bulle über die Taskleiste und das Tastenkürzel erreichbar.",
+  "s.bubble.visible.hint": "Ausgeblendet bleibt Magic To-Do über die Taskleiste und das Tastenkürzel erreichbar.",
   "s.bubble.size": "Größe der Blase",
   "s.bubble.small": "Klein",
   "s.bubble.medium": "Mittel",
@@ -147,7 +147,7 @@ const de: Dict = {
   "s.about.tagline": "Die Aufgaben von heute, immer im Blick.",
   "s.about.license": "Freie Software unter MIT-Lizenz.",
   "s.about.version": "Version {v}",
-  "s.quit": "Bulle beenden",
+  "s.quit": "Magic To-Do beenden",
   days: ["M", "D", "M", "D", "F", "S", "S"],
   daysLong: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
 

@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Permissions shared by every Bulle window.",
+  "description": "Permissions shared by every Magic To-Do window.",
   "windows": ["bubble", "panel", "settings", "break-*"],
   "permissions": [
     "core:default",

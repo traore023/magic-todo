@@ -1,6 +1,6 @@
-# Contributing to Bulle
+# Contributing to Magic To-Do
 
-Thanks for helping! Bulle aims to stay **small, fast and focused**: today's tasks, always in sight.
+Thanks for helping! Magic To-Do aims to stay **small, fast and focused**: today's tasks, always in sight.
 
 ## Getting started
 
