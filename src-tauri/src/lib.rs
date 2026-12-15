@@ -110,6 +110,7 @@ pub fn run() {
             commands::app::panel_toggle,
             commands::app::panel_show,
             commands::app::panel_fit,
+            commands::app::panel_resize,
             commands::app::panel_hide,
             commands::app::bubble_set_visible,
             commands::app::settings_open,

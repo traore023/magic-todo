@@ -31,6 +31,8 @@ export const app = {
   showPanel: () => invoke<void>("panel_show"),
   hidePanel: () => invoke<void>("panel_hide"),
   fitPanel: (height: number) => invoke<void>("panel_fit", { height }),
+  resizePanel: (width: number, fromLeft: boolean, done = false) =>
+    invoke<void>("panel_resize", { width, fromLeft, done }),
   setBubbleVisible: (visible: boolean) => invoke<void>("bubble_set_visible", { visible }),
   openSettings: () => invoke<void>("settings_open"),
   quit: () => invoke<void>("app_quit"),

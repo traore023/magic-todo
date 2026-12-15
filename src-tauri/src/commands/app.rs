@@ -15,6 +15,15 @@ pub fn panel_fit(app: AppHandle, height: f64) {
     windows::panel::fit(&app, height);
 }
 
+/// Edge drag of the panel: new width in logical pixels.
+#[tauri::command]
+pub fn panel_resize(app: AppHandle, width: f64, from_left: bool, done: bool) {
+    windows::panel::resize(&app, width, from_left);
+    if done {
+        windows::panel::resize_done(&app);
+    }
+}
+
 #[tauri::command]
 pub fn panel_toggle(app: AppHandle) {
     windows::panel::toggle(&app);

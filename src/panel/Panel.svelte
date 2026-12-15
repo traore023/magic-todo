@@ -12,13 +12,53 @@
   import { getCurrentWindow } from "@tauri-apps/api/window";
 
   // The visible card sits 8px inside the transparent window, so the system's
-  // resize edge is outside what you see. These grips straddle the visible
-  // edge and start the same native resize.
-  function resizeFrom(edge: "West" | "East", e: PointerEvent) {
+  // resize edge is outside what you see, and macOS can't start a native resize
+  // of a borderless window anyway. These grips straddle the visible edge and
+  // resize the window themselves.
+  let resizing: { x: number; width: number; fromLeft: boolean; pending: number | null } | null = null;
+
+  function resizeStart(fromLeft: boolean, e: PointerEvent) {
     if (e.button !== 0) return;
     e.preventDefault();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    resizing = { x: e.screenX, width: window.innerWidth, fromLeft, pending: null };
+  }
+
+  function resizeTarget(e: PointerEvent): number {
+    const r = resizing!;
+    const dx = e.screenX - r.x;
+    return r.width + (r.fromLeft ? -dx : dx);
+  }
+
+  function resizeMove(e: PointerEvent) {
+    const r = resizing;
+    if (!r) return;
+    const first = r.pending === null;
+    r.pending = resizeTarget(e);
+    if (!first) return;
+    // One window resize per frame, however fast the mouse moves.
+    requestAnimationFrame(() => {
+      if (!resizing || resizing.pending === null) return;
+      const w = resizing.pending;
+      resizing.pending = null;
+      app.resizePanel(w, resizing.fromLeft).catch(() => {});
+    });
+  }
+
+  function resizeEnd(e: PointerEvent) {
+    const r = resizing;
+    if (!r) return;
+    const width = resizeTarget(e);
+    resizing = null;
+    app.resizePanel(width, r.fromLeft, true).catch(() => {});
+  }
+
+  // Dragging the header (outside its buttons) moves the open panel.
+  function headerDrag(e: PointerEvent) {
+    if (e.button !== 0 || (e.target as HTMLElement).closest("button, input, a")) return;
+    e.preventDefault();
     getCurrentWindow()
-      .startResizeDragging(edge)
+      .startDragging()
       .catch(() => {});
   }
 
@@ -198,11 +238,22 @@
 
 <svelte:window onkeydown={onKey} />
 
-<div class="grip west" aria-hidden="true" onpointerdown={(e) => resizeFrom("West", e)}></div>
-<div class="grip east" aria-hidden="true" onpointerdown={(e) => resizeFrom("East", e)}></div>
+{#each [true, false] as fromLeft (fromLeft)}
+  <div
+    class="grip"
+    class:west={fromLeft}
+    class:east={!fromLeft}
+    aria-hidden="true"
+    onpointerdown={(e) => resizeStart(fromLeft, e)}
+    onpointermove={resizeMove}
+    onpointerup={resizeEnd}
+    onpointercancel={resizeEnd}
+  ></div>
+{/each}
 
 <main class="card">
-  <header>
+  <!-- svelte-ignore a11y_no_static_element_interactions -->
+  <header onpointerdown={headerDrag}>
     <div class="heading">
       <h1>{t("today")}</h1>
       <p class="date">{longDate(today, prefs.lang)}</p>

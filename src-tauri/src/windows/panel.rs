@@ -169,6 +169,36 @@ pub fn apply_width(app: &AppHandle) {
     }
 }
 
+/// Live resize from the panel's own edge grips (macOS has no native drag
+/// resize for borderless windows). With `from_left`, the right edge stays put.
+pub fn resize(app: &AppHandle, width: f64, from_left: bool) {
+    let Some(win) = window(app) else { return };
+    let scale = win.scale_factor().unwrap_or(1.0);
+    let (Ok(pos), Ok(size)) = (win.outer_position(), win.inner_size()) else {
+        return;
+    };
+    let width = width
+        .round()
+        .clamp(PANEL_MIN_WIDTH as f64, PANEL_MAX_WIDTH as f64);
+    let height = size.height as f64 / scale;
+    let new_px = (width * scale).round() as i32;
+    if new_px == size.width as i32 {
+        return;
+    }
+    if from_left {
+        let x = pos.x + size.width as i32 - new_px;
+        let _ = win.set_position(PhysicalPosition::new(x, pos.y));
+    }
+    let _ = win.set_size(Size::Logical(LogicalSize::new(width, height)));
+}
+
+/// Called when an edge drag ends.
+pub fn resize_done(app: &AppHandle) {
+    if let Some(win) = window(app) {
+        remember_width(app, &win);
+    }
+}
+
 /// Saves the width the user dragged the panel to.
 fn remember_width(app: &AppHandle, win: &WebviewWindow) {
     let scale = win.scale_factor().unwrap_or(1.0);
