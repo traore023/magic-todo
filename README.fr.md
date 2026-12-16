@@ -41,13 +41,12 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 **Le panneau du jour** (clic sur la bulle)
 
 - Ajout en un clic : le champ s'ouvre sur une petite fenêtre avec un grand champ de texte, la priorité, le jour
-  et une heure facultative. <kbd>Entrée</kbd> ajoute, <kbd>Échap</kbd> ferme. Une tâche avec une heure envoie une notification à cette heure.
-- Tri au choix, à droite du champ d'ajout : ton ordre (glisser), priorité, heure ou date d'ajout.
+  (aujourd'hui, demain ou une date précise) et une heure facultative. <kbd>Entrée</kbd> ajoute, <kbd>Échap</kbd> ferme. Une tâche avec une heure envoie une notification à cette heure.
+- Tri au choix, à droite du champ d'ajout : votre ordre (glisser), priorité, heure ou date d'ajout.
 - Trois priorités (haute, moyenne, basse), visibles à la couleur du rond devant chaque tâche. On les choisit
   avec le petit drapeau, ou en tapant `!1`, `!2` ou `!3` dans une nouvelle tâche. Aucune priorité par défaut.
 - La bulle s'efface tant que le panneau est ouvert.
 - Uniquement les tâches **du jour**. Une tâche cochée disparaît, avec « Annuler » pendant quelques secondes.
-- Ajout rapide avec <kbd>Entrée</kbd> et choix de la date : aujourd'hui, demain ou une date précise.
 - « Faites aujourd'hui » : un clic affiche ce qui est déjà fait aujourd'hui, barré en vert, et permet de le rouvrir.
 - Le panneau grandit avec la liste (jusqu'à environ 80 % de l'écran, ensuite il défile) et s'élargit en tirant son bord.
 - Double-clic pour renommer, glisser pour réordonner, un clic pour reporter à demain.
@@ -66,11 +65,18 @@ export / import JSON. Les données restent sur votre ordinateur (SQLite local) :
 
 ## Installation
 
-Téléchargez l'installeur de votre système dans les [Releases](../../releases) : `.dmg` (macOS),
-`.exe` ou `.msi` (Windows), `.AppImage`, `.deb` ou `.rpm` (Linux).
+Téléchargez l'installeur de votre système dans la [dernière version](https://github.com/traore023/magic-todo/releases/latest) :
+`.dmg` (macOS, `aarch64` pour Apple Silicon ou `x64` pour Intel), `.exe` ou `.msi` (Windows), `.AppImage`, `.deb` ou `.rpm` (Linux).
 
-> **macOS :** les versions ne sont pas encore notarisées. La première fois : clic droit sur l'appli → *Ouvrir*,
-> ou `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"`.
+Les installeurs ne sont pas encore signés, votre système affiche donc un avertissement la première fois :
+
+- **macOS :** ouvrez l'appli une fois, puis allez dans Réglages Système → Confidentialité et sécurité et cliquez sur
+  *Ouvrir quand même*. Si macOS dit que l'appli est « endommagée », lancez
+  `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"` puis rouvrez-la.
+- **Windows :** sur l'écran « Windows a protégé votre ordinateur », cliquez sur *Informations complémentaires*, puis sur *Exécuter quand même*.
+- **Linux :** rendez d'abord l'AppImage exécutable : `chmod +x Magic.To-Do_*.AppImage`.
+
+Magic To-Do se loge dans la barre des menus (macOS) ou la zone de notification (Windows, Linux). On la quitte depuis là.
 
 ## Compiler depuis les sources
 

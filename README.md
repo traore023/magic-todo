@@ -84,7 +84,7 @@ the way until their day comes.
 
 ## Install
 
-Download the installer for your system from the [Releases](../../releases) page:
+Download the installer for your system from the [latest release](https://github.com/traore023/magic-todo/releases/latest):
 
 | System  | File                                     |
 | ------- | ---------------------------------------- |
@@ -92,8 +92,13 @@ Download the installer for your system from the [Releases](../../releases) page:
 | Windows | `Magic.To-Do_x.y.z_x64-setup.exe` or `.msi`    |
 | Linux   | `.AppImage`, `.deb` or `.rpm`            |
 
-> **macOS:** builds are not notarized yet. The first time, right-click the app → *Open*, or run
-> `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"`.
+The installers are not code-signed yet, so your system warns you the first time:
+
+- **macOS:** open the app once, then go to System Settings → Privacy & Security and click *Open Anyway*.
+  If macOS says the app is "damaged", run `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"`
+  and open it again.
+- **Windows:** on the "Windows protected your PC" screen, click *More info*, then *Run anyway*.
+- **Linux:** make the AppImage executable first: `chmod +x Magic.To-Do_*.AppImage`.
 
 Magic To-Do lives in the menu bar (macOS) or system tray (Windows/Linux). Quit it from there.
 
@@ -104,7 +109,7 @@ Requirements: [Rust](https://rustup.rs) ≥ 1.92, [Node.js](https://nodejs.org) 
 (Xcode Command Line Tools on macOS, WebView2 + MSVC on Windows, `webkit2gtk-4.1` on Linux).
 
 ```bash
-git clone https://github.com/OWNER/magic-todo.git   # final URL once the repository is published
+git clone https://github.com/traore023/magic-todo.git
 cd magic-todo
 npm install
 npm run app:dev      # run the app with hot reload
