@@ -1,6 +1,6 @@
 [package]
 name = "magic-todo"
-version = "0.6.0"
+version = "0.6.1"
 description = "A tiny floating bubble that keeps today's tasks in sight."
 authors = ["Magic To-Do contributors"]
 license = "MIT"
