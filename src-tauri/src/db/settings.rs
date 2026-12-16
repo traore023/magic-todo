@@ -69,4 +69,18 @@ mod tests {
         assert_eq!(s.bubble_size, 80, "clamped");
         assert!(s.carry_over, "missing field uses default");
     }
+
+    #[test]
+    fn intervals_never_go_below_their_floor() {
+        let db = Db::memory();
+        let conn = db.lock();
+        conn.execute(
+            "INSERT INTO settings (key, value) VALUES ('app', '{\"breakIntervalMin\": 1, \"reminderIntervalMin\": 1}')",
+            [],
+        )
+        .unwrap();
+        let s = load(&conn);
+        assert_eq!(s.break_interval_min, 25);
+        assert_eq!(s.reminder_interval_min, 30);
+    }
 }

@@ -146,11 +146,12 @@ const tr: Dict = {
   "s.custom": "Özel",
   "s.minutes": "dakika",
   "s.min": "dk",
-  "s.min1": "1 dk",
+  "s.min25": "25 dk",
   "s.hour1": "1 sa",
   "s.hour2": "2 sa",
   "s.min30": "30 dk",
   "s.hour3": "3 sa",
+  "s.hour4": "4 sa",
   "s.breaks.enabled": "Mola vermemi hatırlat",
   "s.breaks.enabled.hint":
     "Koyu bir ekran tüm ekranlarını kaplar ve kalkmanı, esnemeni, gözlerini dinlendirmeni hatırlatır. İstersen her zaman devam edebilirsin.",

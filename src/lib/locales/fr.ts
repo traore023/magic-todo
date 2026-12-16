@@ -146,11 +146,12 @@ const fr: Dict = {
   "s.custom": "Personnalisé",
   "s.minutes": "minutes",
   "s.min": "min",
-  "s.min1": "1 min",
+  "s.min25": "25 min",
   "s.hour1": "1 h",
   "s.hour2": "2 h",
   "s.min30": "30 min",
   "s.hour3": "3 h",
+  "s.hour4": "4 h",
   "s.breaks.enabled": "M'inviter à faire des pauses",
   "s.breaks.enabled.hint":
     "Un écran sombre recouvre tous tes écrans pour te rappeler de te lever, de t'étirer et de reposer tes yeux. Tu peux toujours choisir de continuer.",

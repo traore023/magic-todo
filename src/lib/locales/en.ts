@@ -152,11 +152,12 @@ const en = {
   "s.custom": "Custom",
   "s.minutes": "minutes",
   "s.min": "min",
-  "s.min1": "1 min",
+  "s.min25": "25 min",
   "s.hour1": "1 h",
   "s.hour2": "2 h",
   "s.min30": "30 min",
   "s.hour3": "3 h",
+  "s.hour4": "4 h",
   "s.breaks.enabled": "Remind me to take breaks",
   "s.breaks.enabled.hint":
     "A dark screen covers all your displays to remind you to stand up, stretch and rest your eyes. You can always choose to keep going.",

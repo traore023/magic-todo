@@ -5,6 +5,11 @@ use serde::{Deserialize, Serialize};
 pub const PANEL_MIN_WIDTH: u32 = 320;
 pub const PANEL_MAX_WIDTH: u32 = 720;
 
+/// Shortest gaps the settings accept, in minutes: a break never comes before
+/// a 25-minute focus session, a progress reminder never more than twice an hour.
+pub const BREAK_INTERVAL_MIN: u32 = 25;
+pub const REMINDER_INTERVAL_MIN: u32 = 30;
+
 /// A task. `due_date` is a local calendar day (`YYYY-MM-DD`): a task only
 /// shows up in the bubble on that day.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -138,8 +143,10 @@ impl Settings {
         self.bubble_size = self.bubble_size.clamp(30, 80);
         self.panel_width = self.panel_width.clamp(PANEL_MIN_WIDTH, PANEL_MAX_WIDTH);
         self.bubble_idle_opacity = self.bubble_idle_opacity.clamp(0.3, 1.0);
-        self.reminder_interval_min = self.reminder_interval_min.clamp(1, 24 * 60);
-        self.break_interval_min = self.break_interval_min.clamp(1, 24 * 60);
+        self.reminder_interval_min = self
+            .reminder_interval_min
+            .clamp(REMINDER_INTERVAL_MIN, 24 * 60);
+        self.break_interval_min = self.break_interval_min.clamp(BREAK_INTERVAL_MIN, 24 * 60);
         self.break_duration_min = self.break_duration_min.clamp(1, 60);
         self.break_snooze_min = self.break_snooze_min.clamp(1, 60);
         self.user_name = self.user_name.trim().chars().take(40).collect();

@@ -84,28 +84,38 @@
     { value: 560, key: "s.panel.wider" },
   ] as const;
 
-  function intervalOptions(withHalfHour: boolean) {
-    // "1 min" makes reminders and breaks easy to try out.
-    const base = [
-      { value: "60", label: t("s.hour1") },
-      { value: "120", label: t("s.hour2") },
-      { value: "180", label: t("s.hour3") },
+  // Nothing shorter than a focus session: breaks start at 25 minutes,
+  // reminders at 30. The same floors are enforced by the backend.
+  const BREAK_PRESETS = [25, 60, 120, 180, 240];
+  const REMINDER_PRESETS = [30, 60, 120, 180, 240];
+  const BREAK_MIN = BREAK_PRESETS[0];
+  const REMINDER_MIN = REMINDER_PRESETS[0];
+
+  const presetLabels: Record<number, StringKey> = {
+    25: "s.min25",
+    30: "s.min30",
+    60: "s.hour1",
+    120: "s.hour2",
+    180: "s.hour3",
+    240: "s.hour4",
+  };
+
+  function intervalOptions(presets: number[]) {
+    return [
+      ...presets.map((min) => ({ value: String(min), label: t(presetLabels[min]) })),
       { value: "custom", label: t("s.custom") },
     ];
-    const short = [{ value: "1", label: t("s.min1") }, ...(withHalfHour ? [{ value: "30", label: t("s.min30") }] : [])];
-    return [...short, ...base];
   }
 
-  const presetOf = (min: number, withHalfHour: boolean) =>
-    [1, ...(withHalfHour ? [30] : []), 60, 120, 180].includes(min) ? String(min) : "custom";
+  const presetOf = (min: number, presets: number[]) => (presets.includes(min) ? String(min) : "custom");
 
   let reminderPreset = $state("120");
   let breakPreset = $state("120");
 
   function syncPresets() {
     if (!s) return;
-    reminderPreset = presetOf(s.reminderIntervalMin, false);
-    breakPreset = presetOf(s.breakIntervalMin, true);
+    reminderPreset = presetOf(s.reminderIntervalMin, REMINDER_PRESETS);
+    breakPreset = presetOf(s.breakIntervalMin, BREAK_PRESETS);
   }
 
   function onReminderPreset() {
@@ -369,12 +379,24 @@
               <Field label={t("s.reminders.enabled")} hint={t("s.reminders.enabled.hint")}>
                 <Toggle bind:checked={s.remindersEnabled} label={t("s.reminders.enabled")} onchange={save} />
               </Field>
-              <Field label={t("s.frequency")} disabled={!s.remindersEnabled}>
-                <Segmented bind:value={reminderPreset} onchange={onReminderPreset} options={intervalOptions(false)} />
+              <Field label={t("s.frequency")} stacked disabled={!s.remindersEnabled}>
+                <Segmented
+                  bind:value={reminderPreset}
+                  onchange={onReminderPreset}
+                  options={intervalOptions(REMINDER_PRESETS)}
+                  fill
+                />
               </Field>
               {#if reminderPreset === "custom"}
                 <Field label={t("s.every")} disabled={!s.remindersEnabled}>
-                  <input class="input num" type="number" min="1" max="1440" bind:value={s.reminderIntervalMin} onchange={save} />
+                  <input
+                    class="input num"
+                    type="number"
+                    min={REMINDER_MIN}
+                    max="1440"
+                    bind:value={s.reminderIntervalMin}
+                    onchange={save}
+                  />
                   <span class="unit">{t("s.minutes")}</span>
                 </Field>
               {/if}
@@ -393,12 +415,24 @@
               <Field label={t("s.breaks.enabled")} hint={t("s.breaks.enabled.hint")}>
                 <Toggle bind:checked={s.breaksEnabled} label={t("s.breaks.enabled")} onchange={save} />
               </Field>
-              <Field label={t("s.frequency")} disabled={!s.breaksEnabled}>
-                <Segmented bind:value={breakPreset} onchange={onBreakPreset} options={intervalOptions(true)} />
+              <Field label={t("s.frequency")} stacked disabled={!s.breaksEnabled}>
+                <Segmented
+                  bind:value={breakPreset}
+                  onchange={onBreakPreset}
+                  options={intervalOptions(BREAK_PRESETS)}
+                  fill
+                />
               </Field>
               {#if breakPreset === "custom"}
                 <Field label={t("s.every")} disabled={!s.breaksEnabled}>
-                  <input class="input num" type="number" min="1" max="1440" bind:value={s.breakIntervalMin} onchange={save} />
+                  <input
+                    class="input num"
+                    type="number"
+                    min={BREAK_MIN}
+                    max="1440"
+                    bind:value={s.breakIntervalMin}
+                    onchange={save}
+                  />
                   <span class="unit">{t("s.minutes")}</span>
                 </Field>
               {/if}

@@ -36,7 +36,8 @@ pub fn open(app: &AppHandle) {
     let built = WebviewWindowBuilder::new(app, SETTINGS, WebviewUrl::App("settings.html".into()))
         .title(t(lang, "settings_title"))
         .inner_size(780.0, 620.0)
-        .min_inner_size(640.0, 480.0)
+        // Narrower than 740, the longest labels (German, Spanish) no longer fit.
+        .min_inner_size(740.0, 480.0)
         .center()
         .theme(Some(theme))
         .background_color(background)

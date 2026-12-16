@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Break and reminder frequency: the "1 min" choice, added for testing, is gone. Breaks come every
+  25 min, 1 h, 2 h, 3 h or 4 h, reminders every 30 min to 4 h; a custom value can't go below those
+  minimums, and a shorter value saved earlier is raised to the minimum.
+- Settings: the frequency choices sit under their label, so they fit in every language, and the
+  window can no longer be made narrower than its content (740 px).
+
 ## [0.6.1] — 2026-12-16
 
 ### Changed
