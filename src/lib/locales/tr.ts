@@ -210,17 +210,16 @@ const tr: Dict = {
 
   "break.body": "Kalk, esne, uzaklara bak.",
   "break.breathe": "Nefes al… nefes ver…",
-  "break.snooze": "{n} dk ertele",
-  "break.continue": "Devam ediyorum",
+  "break.snooze": "Molayı {n} dakika ertele",
+  "break.continue": "Çalışmaya devam ediyorum",
   "break.doneTitle": "Mola bitti",
   "break.doneBody": "Tekrar hoş geldin {name}! Hadi devam.",
   "break.resume": "Devam et",
   "break.history": "Bugünkü molalar",
-  "break.taken": "Verildi",
-  "break.skipped": "Uyulmadı",
-  "break.snoozed": "Ertelendi",
-  "break.now": "Şimdi",
-  "break.background": "Uygulamaların ve ajanların arka planda çalışmaya devam ediyor.",
+  "break.count.skipped": "atlandı|atlandı",
+  "break.count.snoozed": "ertelendi|ertelendi",
+  "break.count.taken": "yapıldı|yapıldı",
+  "break.background": "Magic To-Do hiçbir uygulamanı kapatmaz: mola boyunca çalışmaya devam ederler.",
 };
 
 export default tr;

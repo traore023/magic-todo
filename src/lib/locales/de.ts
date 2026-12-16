@@ -210,17 +210,16 @@ const de: Dict = {
 
   "break.body": "Steh auf, streck dich, schau in die Ferne.",
   "break.breathe": "Einatmen… ausatmen…",
-  "break.snooze": "{n} Min. später",
-  "break.continue": "Ich mache weiter",
+  "break.snooze": "Pause um {n} Minuten verschieben",
+  "break.continue": "Ich arbeite weiter",
   "break.doneTitle": "Pause vorbei",
   "break.doneBody": "Willkommen zurück {name}! Weiter geht's.",
   "break.resume": "Weiter",
   "break.history": "Pausen heute",
-  "break.taken": "Gemacht",
-  "break.skipped": "Nicht eingehalten",
-  "break.snoozed": "Verschoben",
-  "break.now": "Jetzt",
-  "break.background": "Deine Apps und Agenten laufen im Hintergrund weiter.",
+  "break.count.skipped": "ausgelassen|ausgelassen",
+  "break.count.snoozed": "verschoben|verschoben",
+  "break.count.taken": "gemacht|gemacht",
+  "break.background": "Magic To-Do schließt keine deiner Apps: Sie laufen während der Pause weiter.",
 };
 
 export default de;

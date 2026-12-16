@@ -210,17 +210,16 @@ const fr: Dict = {
 
   "break.body": "Lève-toi, étire-toi, regarde au loin.",
   "break.breathe": "Inspire… expire…",
-  "break.snooze": "Reporter de {n} min",
-  "break.continue": "Je continue",
+  "break.snooze": "Reporter la pause de {n} minutes",
+  "break.continue": "Je continue mon travail",
   "break.doneTitle": "Pause terminée",
   "break.doneBody": "Bon retour {name} ! On s'y remet.",
   "break.resume": "Reprendre",
   "break.history": "Pauses du jour",
-  "break.taken": "Prise",
-  "break.skipped": "Non respectée",
-  "break.snoozed": "Reportée",
-  "break.now": "Maintenant",
-  "break.background": "Tes applis et tes agents continuent de tourner en arrière-plan.",
+  "break.count.skipped": "non respectée|non respectées",
+  "break.count.snoozed": "reportée|reportées",
+  "break.count.taken": "prise|prises",
+  "break.background": "Magic To-Do ne ferme aucune de tes applications : elles continuent de tourner pendant la pause.",
 };
 
 export default fr;

@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Break screen: today's breaks shown as one number per outcome (taken, snoozed, skipped) instead of a row of badges; clearer button labels; on macOS it now covers the menu bar and the Dock.
 - Sort button next to the add field: my order (drag), priority, time or date added. Remembered.
 - The composer has a close button, and the time is picked from hour and minute lists (no typing).
 - New-task composer: a click on the add field opens a larger text box with priority, day and time

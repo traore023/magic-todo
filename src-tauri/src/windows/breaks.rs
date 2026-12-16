@@ -53,6 +53,7 @@ pub fn start(app: &AppHandle) {
             .build();
         match built {
             Ok(win) => {
+                cover_menu_bar_and_dock(&win);
                 let p = m.position();
                 let s = m.size();
                 let _ = win.set_position(PhysicalPosition::new(p.x, p.y));
@@ -66,6 +67,23 @@ pub fn start(app: &AppHandle) {
         }
     }
 }
+
+/// On macOS an "always on top" window still sits under the menu bar and the
+/// Dock. The screen-saver level puts the break above both. Nothing else
+/// changes: other apps keep running and the Dock comes back with the window.
+#[cfg(target_os = "macos")]
+fn cover_menu_bar_and_dock(win: &tauri::WebviewWindow) {
+    use objc2_app_kit::{NSScreenSaverWindowLevel, NSWindow};
+    if let Ok(ptr) = win.ns_window() {
+        // SAFETY: Tauri gives us the live NSWindow of this webview window, and
+        // break windows are created on the main thread.
+        let ns: &NSWindow = unsafe { &*(ptr as *const NSWindow) };
+        ns.setLevel(NSScreenSaverWindowLevel);
+    }
+}
+
+#[cfg(not(target_os = "macos"))]
+fn cover_menu_bar_and_dock(_win: &tauri::WebviewWindow) {}
 
 /// Ends the break and records how. A snooze brings it back after the snooze
 /// delay, otherwise the next one is a full interval away.

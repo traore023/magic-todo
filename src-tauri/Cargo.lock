@@ -2006,6 +2006,7 @@ version = "0.6.0"
 dependencies = [
  "chrono",
  "log",
+ "objc2-app-kit",
  "rusqlite",
  "serde",
  "serde_json",

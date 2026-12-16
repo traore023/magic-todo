@@ -217,17 +217,16 @@ const en = {
   // Break screen
   "break.body": "Stand up, stretch, look into the distance.",
   "break.breathe": "Breathe in… breathe out…",
-  "break.snooze": "Snooze {n} min",
-  "break.continue": "I'll keep going",
+  "break.snooze": "Snooze the break for {n} minutes",
+  "break.continue": "I'll keep working",
   "break.doneTitle": "Break over",
   "break.doneBody": "Welcome back {name}! Let's get going.",
   "break.resume": "Resume",
   "break.history": "Today's breaks",
-  "break.taken": "Taken",
-  "break.skipped": "Not respected",
-  "break.snoozed": "Snoozed",
-  "break.now": "Now",
-  "break.background": "Your apps and agents keep running in the background.",
+  "break.count.skipped": "skipped|skipped",
+  "break.count.snoozed": "snoozed|snoozed",
+  "break.count.taken": "taken|taken",
+  "break.background": "Magic To-Do doesn't close any of your apps: they keep running during the break.",
 };
 
 export type Dict = { [K in keyof typeof en]: (typeof en)[K] extends string[] ? string[] : string };

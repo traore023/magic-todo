@@ -19,14 +19,18 @@
   const name = $derived(prefs.settings?.userName ?? "");
   const progress = $derived(info ? 1 - remaining / info.durationSecs : 0);
 
-  const OUTCOME_KEY = { taken: "break.taken", skipped: "break.skipped", snoozed: "break.snoozed" } as const;
+  // Today's breaks, as one number per outcome (a list gets unreadable past a few).
+  const COUNT_KEY = { taken: "break.count.taken", snoozed: "break.count.snoozed", skipped: "break.count.skipped" } as const;
+  const counts = $derived.by(() => {
+    const c = { taken: 0, snoozed: 0, skipped: 0 };
+    for (const b of info?.history ?? []) c[b.outcome ?? "skipped"]++;
+    return (Object.keys(c) as (keyof typeof c)[]).filter((k) => c[k] > 0).map((k) => ({ key: k, n: c[k] }));
+  });
 
   function end(outcome: BreakOutcome) {
     breaks.end(outcome);
   }
 
-  /** "14:05" from a local "YYYY-MM-DDTHH:MM:SS". */
-  const hhmm = (at: string) => at.slice(11, 16);
 
   onMount(() => {
     let timer: ReturnType<typeof setInterval> | undefined;
@@ -94,22 +98,12 @@
   {/if}
 
   <footer>
-    {#if info && info.history.length > 0}
-      <div class="history" aria-label={t("break.history")}>
+    {#if counts.length > 0}
+      <div class="counts" aria-label={t("break.history")}>
         <span class="label">{t("break.history")}</span>
-        <ol>
-          {#each info.history as b (b.id)}
-            <li class={b.outcome ?? "skipped"} title={t(OUTCOME_KEY[b.outcome ?? "skipped"])}>
-              <span class="dot"></span>
-              <span class="at">{hhmm(b.startedAt)}</span>
-              <span class="what">{t(OUTCOME_KEY[b.outcome ?? "skipped"])}</span>
-            </li>
-          {/each}
-          <li class="now">
-            <span class="dot"></span>
-            <span class="what">{t("break.now")}</span>
-          </li>
-        </ol>
+        {#each counts as c (c.key)}
+          <span class="count"><strong>{c.n}</strong> {t(COUNT_KEY[c.key], { n: c.n })}</span>
+        {/each}
       </div>
     {/if}
     <p class="background">{t("break.background")}</p>
@@ -132,7 +126,8 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 24px;
+    /* Room at the bottom so the footer never covers the buttons. */
+    padding: 24px 24px 120px;
     background:
       radial-gradient(ellipse at 50% 38%, rgba(109, 93, 252, 0.18), transparent 60%),
       #07060b;
@@ -274,76 +269,30 @@
     gap: 12px;
     padding: 0 24px;
   }
-  .history {
+  .counts {
     display: flex;
-    align-items: center;
-    gap: 12px;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: baseline;
+    gap: 6px 22px;
+    font-size: 14px;
+    color: rgba(243, 242, 248, 0.55);
   }
-  .history .label {
+  .counts .label {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: rgba(243, 242, 248, 0.4);
+    color: rgba(243, 242, 248, 0.35);
   }
-  ol {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  li {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 28px;
-    padding: 0 11px 0 9px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(243, 242, 248, 0.75);
-  }
-  li .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: currentColor;
-  }
-  li .at {
+  .counts strong {
+    font-size: 16px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    color: #f3f2f8;
-  }
-  li.taken {
-    color: #4ade80;
-  }
-  li.snoozed {
-    color: #fbbf24;
-  }
-  li.skipped {
-    color: #ff6b7a;
-    background: rgba(255, 77, 94, 0.12);
-    border-color: rgba(255, 77, 94, 0.35);
-  }
-  li.now {
-    color: #a99dff;
-    border-style: dashed;
-  }
-  li.now .dot {
-    animation: pulse 1.6s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    50% {
-      opacity: 0.25;
-    }
+    color: rgba(243, 242, 248, 0.9);
   }
   .background {
+    max-width: 720px;
     font-size: 12.5px;
     color: rgba(243, 242, 248, 0.35);
   }
