@@ -10,3 +10,6 @@ src-tauri/gen/schemas/
 # Private development plans: never committed
 private/
 ROADMAP.md
+
+# Presentation website: lives in its own repository
+site-web/
