@@ -168,8 +168,8 @@ src/                     Svelte 5 + TypeScript UI, one entry per window
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md). Next up: idle detection for breaks, recurring tasks, notes on tasks, signed and notarized builds,
-auto-update. Ideas and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Next up: idle detection for breaks, recurring tasks, notes on tasks, signed and notarized builds, auto-update.
+Ideas and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

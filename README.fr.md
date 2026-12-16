@@ -91,7 +91,7 @@ npm run dev          # interface seule dans le navigateur, avec des données fic
 npm test && (cd src-tauri && cargo test)
 ```
 
-L'architecture, les limites connues (Wayland, applis plein écran sur macOS) et la feuille de route sont
+L'architecture et les limites connues (Wayland, applis plein écran sur macOS) sont
 détaillées dans le [README anglais](README.md#how-it-works).
 
 ## Confidentialité et sécurité
