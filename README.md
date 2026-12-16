@@ -86,11 +86,14 @@ the way until their day comes.
 
 Download the installer for your system from the [latest release](https://github.com/traore023/magic-todo/releases/latest):
 
-| System  | File                                     |
-| ------- | ---------------------------------------- |
-| macOS   | `Magic.To-Do_x.y.z_aarch64.dmg` (Apple Silicon) or `_x64.dmg` (Intel) |
-| Windows | `Magic.To-Do_x.y.z_x64-setup.exe` or `.msi`    |
-| Linux   | `.AppImage`, `.deb` or `.rpm`            |
+| Your computer                         | File                                         |
+| ------------------------------------- | -------------------------------------------- |
+| Mac with an Apple chip (M1 and later) | `Magic-To-Do-x.y.z-macOS-Apple-Silicon.dmg` |
+| Mac with an Intel processor           | `Magic-To-Do-x.y.z-macOS-Intel.dmg`         |
+| Windows 10 or 11                      | `Magic-To-Do-x.y.z-Windows-Setup.exe`       |
+| Linux                                 | `.AppImage` (any distribution), `.deb` or `.rpm` |
+
+Not sure which Mac you have? Apple menu → *About This Mac*: "Chip: Apple M…" or "Processor: … Intel".
 
 The installers are not code-signed yet, so your system warns you the first time:
 
@@ -98,7 +101,7 @@ The installers are not code-signed yet, so your system warns you the first time:
   If macOS says the app is "damaged", run `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"`
   and open it again.
 - **Windows:** on the "Windows protected your PC" screen, click *More info*, then *Run anyway*.
-- **Linux:** make the AppImage executable first: `chmod +x Magic.To-Do_*.AppImage`.
+- **Linux:** make the AppImage executable first: `chmod +x Magic-To-Do-*.AppImage`.
 
 Magic To-Do lives in the menu bar (macOS) or system tray (Windows/Linux). Quit it from there.
 

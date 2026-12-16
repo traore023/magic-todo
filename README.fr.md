@@ -66,7 +66,15 @@ export / import JSON. Les données restent sur votre ordinateur (SQLite local) :
 ## Installation
 
 Téléchargez l'installeur de votre système dans la [dernière version](https://github.com/traore023/magic-todo/releases/latest) :
-`.dmg` (macOS, `aarch64` pour Apple Silicon ou `x64` pour Intel), `.exe` ou `.msi` (Windows), `.AppImage`, `.deb` ou `.rpm` (Linux).
+
+| Votre ordinateur                            | Fichier                                      |
+| ------------------------------------------- | -------------------------------------------- |
+| Mac avec puce Apple (M1 et plus récents)    | `Magic-To-Do-x.y.z-macOS-Apple-Silicon.dmg` |
+| Mac avec processeur Intel                   | `Magic-To-Do-x.y.z-macOS-Intel.dmg`         |
+| Windows 10 ou 11                            | `Magic-To-Do-x.y.z-Windows-Setup.exe`       |
+| Linux                                       | `.AppImage` (toutes distributions), `.deb` ou `.rpm` |
+
+Vous ne savez pas quel Mac vous avez ? Menu Apple → *À propos de ce Mac* : « Puce Apple M… » ou « Processeur … Intel ».
 
 Les installeurs ne sont pas encore signés, votre système affiche donc un avertissement la première fois :
 
@@ -74,7 +82,7 @@ Les installeurs ne sont pas encore signés, votre système affiche donc un avert
   *Ouvrir quand même*. Si macOS dit que l'appli est « endommagée », lancez
   `xattr -dr com.apple.quarantine "/Applications/Magic To-Do.app"` puis rouvrez-la.
 - **Windows :** sur l'écran « Windows a protégé votre ordinateur », cliquez sur *Informations complémentaires*, puis sur *Exécuter quand même*.
-- **Linux :** rendez d'abord l'AppImage exécutable : `chmod +x Magic.To-Do_*.AppImage`.
+- **Linux :** rendez d'abord l'AppImage exécutable : `chmod +x Magic-To-Do-*.AppImage`.
 
 Magic To-Do se loge dans la barre des menus (macOS) ou la zone de notification (Windows, Linux). On la quitte depuis là.
 
