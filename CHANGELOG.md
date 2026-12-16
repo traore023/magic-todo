@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.6.4] — 2026-12-16
+
+### Fixed
+
+- macOS: a downloaded copy no longer says "Magic To-Do is damaged and can't be opened". Only the
+  program inside the app was signed, so macOS took the app for a broken one; the whole app is now
+  signed. As the app is not yet certified by Apple, macOS still asks once: open it, then click
+  **Open Anyway** in System Settings → Privacy & Security.
+
 ## [0.6.3] — 2026-12-16
 
 ### Changed
