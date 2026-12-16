@@ -107,6 +107,13 @@ détaillées dans le [README anglais](README.md#how-it-works).
 Pas de compte, pas de serveur, pas de statistiques : Magic To-Do ne fait aucune requête réseau.
 Pour signaler une faille, merci de passer par un canal privé, voir [SECURITY.md](SECURITY.md).
 
+## Politique de signature du code
+
+Les installeurs Windows seront signés grâce à la signature gratuite que la
+[SignPath Foundation](https://signpath.org) offre aux projets open source. La demande est en cours : d'ici là,
+l'installeur Windows n'est pas signé. Les versions macOS ont une signature ad hoc ; la notarisation par Apple
+suivra. Le détail des rôles et des règles est dans la [Code signing policy](README.md#code-signing-policy).
+
 ## Licence
 
 [MIT](LICENSE) © 2026 contributeurs de Magic To-Do.

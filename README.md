@@ -169,6 +169,23 @@ src/                     Svelte 5 + TypeScript UI, one entry per window
 - The interface runs with a strict Content Security Policy and only the window permissions it needs.
 - Found a security problem? Please report it privately, see [SECURITY.md](SECURITY.md).
 
+## Code signing policy
+
+Windows installers are to be signed through the free code signing that
+[SignPath Foundation](https://signpath.org) offers open-source projects. The application is in progress:
+until it is accepted, the Windows installer is unsigned. macOS builds carry an ad-hoc signature; notarization
+by Apple will follow.
+
+- **Committers and reviewers:** [traore023](https://github.com/traore023). Changes proposed by anyone else,
+  for example in a pull request, are reviewed before they are merged.
+- **Approvers:** [traore023](https://github.com/traore023) approves every signing request by hand.
+- **Builds:** every installer is built from this repository's source code by GitHub Actions, on
+  GitHub-hosted runners ([release workflow](.github/workflows/release.yml)).
+- **Privacy:** this program will not transfer any information to other networked systems unless
+  specifically requested by the user or the person installing or operating it.
+- **Uninstalling:** Windows: Settings → Apps → Magic To-Do → Uninstall. macOS: move the app to the Trash.
+  Linux: remove the package with your package manager, or delete the AppImage.
+
 ## Roadmap
 
 Next up: idle detection for breaks, recurring tasks, notes on tasks, signed and notarized builds, auto-update.
