@@ -188,12 +188,13 @@
       s = loaded;
       syncPresets();
       touring = !loaded.onboarded;
-      // The window starts hidden: show it once it's painted, so it never flashes.
+      // The window starts hidden: show it as soon as the page is built. Not in
+      // requestAnimationFrame: a hidden macOS webview pauses frames, which
+      // held the window back until the 1.5 s safety net. The window already
+      // has the page's background colour, so nothing flashes.
       await tick();
-      requestAnimationFrame(() => {
-        const win = getCurrentWindow();
-        win.show().then(() => win.setFocus());
-      });
+      const win = getCurrentWindow();
+      win.show().then(() => win.setFocus());
     });
     app.info().then((i) => (info = i));
     // Follow changes made elsewhere (tray, bubble menu), unless we're saving.

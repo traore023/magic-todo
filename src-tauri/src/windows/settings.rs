@@ -1,4 +1,5 @@
-//! The settings window, created on demand.
+//! The settings window, created on first use, then hidden rather than
+//! destroyed when closed so it reopens at once.
 
 use crate::i18n::{self, t};
 use crate::state::AppState;
@@ -11,6 +12,8 @@ use tauri::{AppHandle, Manager, Theme, WebviewUrl, WebviewWindowBuilder};
 pub fn open(app: &AppHandle) {
     crate::windows::panel::hide(app);
     if let Some(win) = app.get_webview_window(SETTINGS) {
+        #[cfg(target_os = "macos")]
+        let _ = app.set_activation_policy(tauri::ActivationPolicy::Regular);
         let _ = win.unminimize();
         let _ = win.show();
         let _ = win.set_focus();
@@ -44,7 +47,7 @@ pub fn open(app: &AppHandle) {
         // The page shows the window when it's ready; this is only a safety net.
         Ok(win) => {
             std::thread::spawn(move || {
-                std::thread::sleep(Duration::from_millis(1500));
+                std::thread::sleep(Duration::from_millis(800));
                 if !win.is_visible().unwrap_or(true) {
                     let _ = win.show();
                     let _ = win.set_focus();

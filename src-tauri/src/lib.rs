@@ -86,7 +86,12 @@ pub fn run() {
                     api.prevent_close();
                     let _ = window.hide();
                 }
-                (windows::SETTINGS, WindowEvent::Destroyed) => windows::settings::on_closed(app),
+                (windows::SETTINGS, WindowEvent::CloseRequested { api, .. }) => {
+                    // Kept alive but hidden: the next opening is instant.
+                    api.prevent_close();
+                    let _ = window.hide();
+                    windows::settings::on_closed(app);
+                }
                 _ => {}
             }
         })

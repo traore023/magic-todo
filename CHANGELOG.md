@@ -38,6 +38,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Fixed
 
+- Settings opened after 2 to 3 seconds: the hidden window waited for an animation frame that macOS never delivers to hidden webviews. It now shows as soon as the page is built, and stays ready in the background after being closed.
 - Dragging the bubble no longer starts one background thread per move event.
 - The Settings window no longer flashes white before showing its dark theme.
 
