@@ -38,6 +38,7 @@ export interface Settings {
   panelHideOnBlur: boolean;
   panelWidth: number;
   panelShowDone: boolean;
+  taskSort: TaskSort;
   /** The welcome tour was completed or skipped. */
   onboarded: boolean;
 
@@ -91,3 +92,5 @@ export interface AppInfo {
   dataDir: string;
   today: string;
 }
+
+export type TaskSort = "manual" | "priority" | "time" | "added";

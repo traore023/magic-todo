@@ -6,6 +6,7 @@
   import { tick } from "svelte";
   import Icon from "./Icon.svelte";
   import DatePicker from "./DatePicker.svelte";
+  import TimePicker from "./TimePicker.svelte";
   import { t, prefs } from "$lib/prefs.svelte";
   import { addDays, dayLabel, shortDayLabel, todayISO } from "$lib/dates";
   import { PRIORITY_SHORT_KEY, parsePriority, type Priority } from "$lib/priority";
@@ -15,23 +16,27 @@
     placeholder,
     onadd,
     input = $bindable(),
+    open = $bindable(false),
   }: {
     /** 0 = today, 1 = tomorrow. */
     defaultOffset?: number;
     placeholder: string;
     onadd: (title: string, dueDate: string, priority: Priority, time: string | null) => void | Promise<void>;
     input?: HTMLInputElement;
+    /** True while the composer is open. */
+    open?: boolean;
   } = $props();
 
   const defaultDay = () => addDays(todayISO(), defaultOffset);
 
-  let open = $state(false);
   let title = $state("");
   let priority = $state<Priority>(0);
   // svelte-ignore state_referenced_locally
   let due = $state(defaultDay());
   let time = $state("");
   let pickerOpen = $state(false);
+  let timeOpen = $state(false);
+  let timeChip: HTMLButtonElement | undefined = $state();
   let root: HTMLDivElement | undefined = $state();
   let area: HTMLTextAreaElement | undefined = $state();
   let dateChip: HTMLButtonElement | undefined = $state();
@@ -58,6 +63,7 @@
   async function collapse(refocus = false) {
     open = false;
     pickerOpen = false;
+    timeOpen = false;
     if (refocus) {
       await tick();
       input?.focus();
@@ -97,7 +103,7 @@
   }
 
   function onComposerKey(e: KeyboardEvent) {
-    if (e.key === "Escape" && !pickerOpen) {
+    if (e.key === "Escape" && !pickerOpen && !timeOpen) {
       e.stopPropagation();
       collapse(true);
     }
@@ -161,6 +167,9 @@
 {:else}
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
   <div bind:this={root} class="composer" role="dialog" aria-label={t("compose.title")} tabindex="-1" onkeydown={onComposerKey}>
+    <button type="button" class="close icon-btn" title={t("compose.cancel")} aria-label={t("compose.cancel")} onclick={() => collapse(true)}>
+      <Icon name="x" size={16} />
+    </button>
     <textarea
       bind:this={area}
       bind:value={title}
@@ -173,7 +182,7 @@
 
     <div class="group">
       <span class="label">{t("priority")}</span>
-      <div class="pills" role="radiogroup" aria-label={t("priority")}>
+      <div class="pills prios" role="radiogroup" aria-label={t("priority")}>
         {#each [0, 1, 2, 3] as const as p (p)}
           <button
             type="button"
@@ -227,11 +236,30 @@
       <span class="label">{t("compose.time")}</span>
       <div class="pills">
         <button type="button" class="pill" class:on={!time} onclick={() => (time = "")}>{t("compose.noTime")}</button>
-        <label class="pill time" class:on={!!time}>
+        <button
+          bind:this={timeChip}
+          type="button"
+          class="pill"
+          class:on={!!time}
+          aria-haspopup="dialog"
+          aria-expanded={timeOpen}
+          onclick={() => (timeOpen = !timeOpen)}
+        >
           <Icon name="clock" size={13} />
-          <input type="time" bind:value={time} aria-label={t("compose.time")} />
-        </label>
+          {time || t("compose.pickTime")}
+        </button>
       </div>
+      {#if timeOpen && timeChip}
+        <TimePicker
+          anchor={timeChip}
+          value={time}
+          onpick={(v) => (time = v)}
+          onclose={() => {
+            timeOpen = false;
+            area?.focus();
+          }}
+        />
+      {/if}
     </div>
 
     <div class="footer">
@@ -278,6 +306,7 @@
   }
 
   .composer {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -296,8 +325,20 @@
       transform-origin: top;
     }
   }
+  .close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    color: var(--muted);
+  }
+  .close:hover {
+    color: var(--text);
+  }
   textarea {
     width: 100%;
+    padding-right: 30px;
     min-height: 48px;
     resize: none;
     border: 0;
@@ -357,9 +398,24 @@
     font-weight: 500;
   }
 
+  /* The four priorities always fit on one line, side by side. */
+  .prios {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .prios .pill {
+    justify-content: center;
+    gap: 5px;
+    padding: 0 4px;
+    font-size: 12px;
+    min-width: 0;
+    overflow: hidden;
+  }
   .dot {
-    width: 10px;
-    height: 10px;
+    flex: none;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     border: 2px solid var(--border-strong);
   }
@@ -397,21 +453,6 @@
     background: var(--surface);
   }
 
-  .pill.time {
-    padding-right: 6px;
-    cursor: pointer;
-  }
-  .pill.time input {
-    border: 0;
-    outline: none;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    width: 6.2em;
-  }
-  .pill.time input::-webkit-calendar-picker-indicator {
-    display: none;
-  }
 
   .footer {
     display: flex;

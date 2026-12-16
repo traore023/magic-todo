@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Sort button next to the add field: my order (drag), priority, time or date added. Remembered.
+- The composer has a close button, and the time is picked from hour and minute lists (no typing).
 - New-task composer: a click on the add field opens a larger text box with priority, day and time
   as one-click buttons. Enter adds the task and keeps the composer open for the next one.
 - Tasks can have a time of day; a notification is sent when it comes (past times show in orange).

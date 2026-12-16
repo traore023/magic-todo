@@ -52,6 +52,7 @@ the way until their day comes.
 - Add a task in a click: the field opens a small composer with a larger text box, the priority, the day
   (today, tomorrow or any date) and an optional time. <kbd>Enter</kbd> adds it, <kbd>Esc</kbd> closes.
 - A task with a time sends a notification when that time comes.
+- Sort the list your way: your own order (drag), priority, time or date added.
 - *Done today*: one click shows what you already finished today, struck through in green, and lets you reopen it.
 - The panel grows with your list (up to about 80 % of the screen, then it scrolls) and you can widen it by dragging its edge.
 - Double-click to rename, drag to reorder, one click to move a task to tomorrow.

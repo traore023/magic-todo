@@ -19,6 +19,7 @@
     onredo,
     onreopen,
     onpriority,
+    reorderable = true,
     dragging = false,
   }: {
     task: Task;
@@ -30,6 +31,8 @@
     onredo?: (t: Task) => void;
     onreopen?: (t: Task) => void;
     onpriority?: (t: Task, p: Priority) => void;
+    /** False when a sort order replaces the user's order. */
+    reorderable?: boolean;
     dragging?: boolean;
   } = $props();
 
@@ -88,7 +91,7 @@
 </script>
 
 <div class="row p{prio}" class:checking class:done class:dragging class:picking={pickerOpen || prioOpen} class:done-today={mode === "doneToday"}>
-  {#if mode === "today"}
+  {#if mode === "today" && reorderable}
     <span class="grip" title={t("task.drag")}><Icon name="grip" size={14} /></span>
   {/if}
 

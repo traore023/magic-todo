@@ -42,6 +42,7 @@ pour d'autres jours restent cachées jusqu'à leur jour.
 
 - Ajout en un clic : le champ s'ouvre sur une petite fenêtre avec un grand champ de texte, la priorité, le jour
   et une heure facultative. <kbd>Entrée</kbd> ajoute, <kbd>Échap</kbd> ferme. Une tâche avec une heure envoie une notification à cette heure.
+- Tri au choix, à droite du champ d'ajout : ton ordre (glisser), priorité, heure ou date d'ajout.
 - Trois priorités (haute, moyenne, basse), visibles à la couleur du rond devant chaque tâche. On les choisit
   avec le petit drapeau, ou en tapant `!1`, `!2` ou `!3` dans une nouvelle tâche. Aucune priorité par défaut.
 - La bulle s'efface tant que le panneau est ouvert.

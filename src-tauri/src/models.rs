@@ -55,6 +55,8 @@ pub struct Settings {
     pub panel_width: u32,
     /// Also list the tasks already done today, under the open ones.
     pub panel_show_done: bool,
+    /// Order of the task lists: "manual" (drag), "priority", "time" or "added".
+    pub task_sort: String,
     /// The welcome tour was completed or skipped.
     pub onboarded: bool,
 
@@ -103,6 +105,7 @@ impl Default for Settings {
             panel_hide_on_blur: true,
             panel_width: 380,
             panel_show_done: false,
+            task_sort: "manual".into(),
             onboarded: false,
             carry_over: true,
             reminders_enabled: false,
@@ -140,6 +143,12 @@ impl Settings {
         self.break_duration_min = self.break_duration_min.clamp(1, 60);
         self.break_snooze_min = self.break_snooze_min.clamp(1, 60);
         self.user_name = self.user_name.trim().chars().take(40).collect();
+        if !matches!(
+            self.task_sort.as_str(),
+            "manual" | "priority" | "time" | "added"
+        ) {
+            self.task_sort = "manual".into();
+        }
         if !matches!(
             self.language.as_str(),
             "system" | "en" | "fr" | "tr" | "de" | "es"

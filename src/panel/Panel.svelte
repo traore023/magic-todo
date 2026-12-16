@@ -9,6 +9,9 @@
   import AddTask from "$lib/components/AddTask.svelte";
   import EmptyState from "$lib/components/EmptyState.svelte";
   import Celebration from "$lib/components/Celebration.svelte";
+  import OptionMenu from "$lib/components/OptionMenu.svelte";
+  import { SORTS, sortTasks } from "$lib/sort";
+  import type { TaskSort } from "$lib/types";
   import { getCurrentWindow } from "@tauri-apps/api/window";
 
   // The visible card sits 8px inside the transparent window, so the system's
@@ -74,13 +77,26 @@
   let doneToday = $state<Task[]>([]);
   const completedToday = $derived(doneToday.length);
   const showDone = $derived(prefs.settings?.panelShowDone ?? false);
+  const sort = $derived<TaskSort>(prefs.settings?.taskSort ?? "manual");
+  const sortedToday = $derived(sortTasks(todayTasks, sort));
+  let composing = $state(false);
+  let sortOpen = $state(false);
+  let sortBtn: HTMLButtonElement | undefined = $state();
+
+  async function setSort(v: TaskSort) {
+    if (!prefs.settings || v === sort) return;
+    const res = await settingsApi.save({ ...$state.snapshot(prefs.settings), taskSort: v });
+    prefs.settings = res.settings;
+  }
   let addInput: HTMLInputElement | undefined = $state();
 
   let celebrating = $state(false);
   let toast = $state<{ text: string; undo?: () => void } | null>(null);
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
-  const upcomingGroups = $derived(groupByDay(upcoming, (t) => t.dueDate));
+  const upcomingGroups = $derived(
+    groupByDay(upcoming, (t) => t.dueDate).map((g) => ({ ...g, items: sortTasks(g.items, sort) })),
+  );
   const historyGroups = $derived(groupByDay(history, (t) => (t.doneAt ? dayOf(t.doneAt) : t.dueDate)));
 
   async function refresh() {
@@ -292,8 +308,22 @@
   <section class="content scroll" bind:this={content}>
     <div bind:this={inner}>
     {#if view === "today"}
-      <div class="sticky">
-        <AddTask placeholder={t("add.placeholder")} onadd={add} bind:input={addInput} />
+      <div class="sticky add-row">
+        <AddTask placeholder={t("add.placeholder")} onadd={add} bind:input={addInput} bind:open={composing} />
+        {#if !composing}
+          <button
+            bind:this={sortBtn}
+            class="sort-btn"
+            class:active={sort !== "manual"}
+            title={`${t("sort.title")} · ${t(`sort.${sort}`)}`}
+            aria-label={t("sort.title")}
+            aria-haspopup="menu"
+            aria-expanded={sortOpen}
+            onclick={() => (sortOpen = !sortOpen)}
+          >
+            <Icon name="sort" size={16} />
+          </button>
+        {/if}
       </div>
 
       {#if overdue.length > 0}
@@ -316,10 +346,10 @@
         {/if}
       {:else}
         <div class="list" role="list">
-          {#each todayTasks as task (task.id)}
+          {#each sortedToday as task (task.id)}
             <div
               role="listitem"
-              draggable="true"
+              draggable={sort === "manual"}
               ondragstart={(e) => onDragStart(e, task)}
               ondragover={(e) => onDragOver(e, task)}
               ondrop={onDrop}
@@ -328,6 +358,7 @@
               <TaskRow
                 {task}
                 mode="today"
+                reorderable={sort === "manual"}
                 dragging={dragId === task.id}
                 oncomplete={complete}
                 onrename={rename}
@@ -359,8 +390,22 @@
         </div>
       {/if}
     {:else if view === "upcoming"}
-      <div class="sticky">
-        <AddTask placeholder={t("add.placeholderUpcoming")} defaultOffset={1} onadd={add} />
+      <div class="sticky add-row">
+        <AddTask placeholder={t("add.placeholderUpcoming")} defaultOffset={1} onadd={add} bind:open={composing} />
+        {#if !composing}
+          <button
+            bind:this={sortBtn}
+            class="sort-btn"
+            class:active={sort !== "manual"}
+            title={`${t("sort.title")} · ${t(`sort.${sort}`)}`}
+            aria-label={t("sort.title")}
+            aria-haspopup="menu"
+            aria-expanded={sortOpen}
+            onclick={() => (sortOpen = !sortOpen)}
+          >
+            <Icon name="sort" size={16} />
+          </button>
+        {/if}
       </div>
       {#if upcoming.length === 0}
         <EmptyState icon="calendar" title={t("empty.upcoming.title")} body={t("empty.upcoming.body")} />
@@ -413,6 +458,17 @@
   {/if}
 </main>
 
+{#if sortOpen && sortBtn}
+  <OptionMenu
+    anchor={sortBtn}
+    label={t("sort.title")}
+    value={sort}
+    options={SORTS.map((v) => ({ value: v, label: t(`sort.${v}`) }))}
+    onpick={setSort}
+    onclose={() => (sortOpen = false)}
+  />
+{/if}
+
 <style>
   :global(html),
   :global(body) {
@@ -434,6 +490,38 @@
   }
   .grip.east {
     right: 0;
+  }
+
+  .add-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .add-row > :global(:first-child) {
+    flex: 1;
+    min-width: 0;
+  }
+  .sort-btn {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid transparent;
+    color: var(--text-2);
+    transition:
+      border-color 0.15s,
+      color 0.15s;
+  }
+  .sort-btn:hover {
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .sort-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .card {

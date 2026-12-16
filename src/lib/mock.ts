@@ -27,6 +27,7 @@ const settings: Settings = {
   panelHideOnBlur: true,
   panelWidth: 380,
   panelShowDone: false,
+  taskSort: "manual",
   // Add ?welcome to the URL to see the first-launch tour.
   onboarded: !new URLSearchParams(location.search).has("welcome"),
   carryOver: true,
