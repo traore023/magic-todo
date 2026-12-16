@@ -215,8 +215,6 @@ const en = {
   daysLong: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
 
   // Break screen
-  "break.body": "Stand up, stretch, look into the distance.",
-  "break.breathe": "Breathe in… breathe out…",
   "break.snooze": "Snooze the break for {n} minutes",
   "break.continue": "I'll keep working",
   "break.doneTitle": "Break over",
@@ -226,7 +224,6 @@ const en = {
   "break.count.skipped": "skipped|skipped",
   "break.count.snoozed": "snoozed|snoozed",
   "break.count.taken": "taken|taken",
-  "break.background": "Magic To-Do doesn't close any of your apps: they keep running during the break.",
 };
 
 export type Dict = { [K in keyof typeof en]: (typeof en)[K] extends string[] ? string[] : string };

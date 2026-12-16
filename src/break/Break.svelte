@@ -87,8 +87,6 @@
     {/if}
   {:else}
     <h1>{quote}</h1>
-    <p>{t("break.body")}</p>
-    <p class="breathe">{t("break.breathe")}</p>
     {#if info?.primary}
       <div class="actions">
         <button onclick={() => end("snoozed")}>{t("break.snooze", { n: info.snoozeMin })}</button>
@@ -97,17 +95,16 @@
     {/if}
   {/if}
 
-  <footer>
-    {#if counts.length > 0}
+  {#if counts.length > 0}
+    <footer>
       <div class="counts" aria-label={t("break.history")}>
         <span class="label">{t("break.history")}</span>
         {#each counts as c (c.key)}
           <span class="count"><strong>{c.n}</strong> {t(COUNT_KEY[c.key], { n: c.n })}</span>
         {/each}
       </div>
-    {/if}
-    <p class="background">{t("break.background")}</p>
-  </footer>
+    </footer>
+  {/if}
 </main>
 
 <style>
@@ -215,21 +212,6 @@
     line-height: 1.55;
     color: rgba(243, 242, 248, 0.7);
   }
-  .breathe {
-    margin-top: 16px;
-    font-size: 14px;
-    color: rgba(243, 242, 248, 0.45);
-    animation: breathe-text 8s ease-in-out infinite;
-  }
-  @keyframes breathe-text {
-    0%,
-    100% {
-      opacity: 0.35;
-    }
-    50% {
-      opacity: 0.85;
-    }
-  }
 
   .actions {
     display: flex;
@@ -264,9 +246,7 @@
     right: 0;
     bottom: 26px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+    justify-content: center;
     padding: 0 24px;
   }
   .counts {
@@ -290,11 +270,6 @@
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: rgba(243, 242, 248, 0.9);
-  }
-  .background {
-    max-width: 720px;
-    font-size: 12.5px;
-    color: rgba(243, 242, 248, 0.35);
   }
 
   .actions .primary {

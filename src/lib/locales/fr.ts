@@ -208,8 +208,6 @@ const fr: Dict = {
   days: ["L", "M", "M", "J", "V", "S", "D"],
   daysLong: ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"],
 
-  "break.body": "Lève-toi, étire-toi, regarde au loin.",
-  "break.breathe": "Inspire… expire…",
   "break.snooze": "Reporter la pause de {n} minutes",
   "break.continue": "Je continue mon travail",
   "break.doneTitle": "Pause terminée",
@@ -219,7 +217,6 @@ const fr: Dict = {
   "break.count.skipped": "non respectée|non respectées",
   "break.count.snoozed": "reportée|reportées",
   "break.count.taken": "prise|prises",
-  "break.background": "Magic To-Do ne ferme aucune de tes applications : elles continuent de tourner pendant la pause.",
 };
 
 export default fr;

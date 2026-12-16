@@ -208,8 +208,6 @@ const tr: Dict = {
   days: ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"],
   daysLong: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
 
-  "break.body": "Kalk, esne, uzaklara bak.",
-  "break.breathe": "Nefes al… nefes ver…",
   "break.snooze": "Molayı {n} dakika ertele",
   "break.continue": "Çalışmaya devam ediyorum",
   "break.doneTitle": "Mola bitti",
@@ -219,7 +217,6 @@ const tr: Dict = {
   "break.count.skipped": "atlandı|atlandı",
   "break.count.snoozed": "ertelendi|ertelendi",
   "break.count.taken": "yapıldı|yapıldı",
-  "break.background": "Magic To-Do hiçbir uygulamanı kapatmaz: mola boyunca çalışmaya devam ederler.",
 };
 
 export default tr;
