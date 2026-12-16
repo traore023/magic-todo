@@ -147,7 +147,7 @@ mockIPC(
         emit("settings-changed", settings);
         return { settings, warning: null };
       case "app_info":
-        return { version: "0.6.2 (preview)", dataDir: "~/Library/Application Support/io.github.magictodo.app", today };
+        return { version: "0.6.3 (preview)", dataDir: "~/Library/Application Support/io.github.magictodo.app", today };
       case "break_info":
       {
         // Add ?nudge to the URL to see the message for skipped breaks.
