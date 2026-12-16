@@ -53,11 +53,11 @@ pub fn start(app: &AppHandle) {
             .build();
         match built {
             Ok(win) => {
-                cover_menu_bar_and_dock(&win);
                 let p = m.position();
                 let s = m.size();
                 let _ = win.set_position(PhysicalPosition::new(p.x, p.y));
                 let _ = win.set_size(PhysicalSize::new(s.width, s.height));
+                cover_menu_bar_and_dock(&win);
                 let _ = win.show();
                 if i == 0 {
                     let _ = win.set_focus();
@@ -69,8 +69,11 @@ pub fn start(app: &AppHandle) {
 }
 
 /// On macOS an "always on top" window still sits under the menu bar and the
-/// Dock. The screen-saver level puts the break above both. Nothing else
-/// changes: other apps keep running and the Dock comes back with the window.
+/// Dock. The screen-saver level puts the break above both, and the frame is
+/// set to the whole screen in AppKit's own coordinates (the position given
+/// above is only right below the menu bar, where macOS used to push the
+/// window). Nothing else changes: other apps keep running and the Dock comes
+/// back with the window.
 #[cfg(target_os = "macos")]
 fn cover_menu_bar_and_dock(win: &tauri::WebviewWindow) {
     use objc2_app_kit::{NSScreenSaverWindowLevel, NSWindow};
@@ -79,6 +82,9 @@ fn cover_menu_bar_and_dock(win: &tauri::WebviewWindow) {
         // break windows are created on the main thread.
         let ns: &NSWindow = unsafe { &*(ptr as *const NSWindow) };
         ns.setLevel(NSScreenSaverWindowLevel);
+        if let Some(screen) = ns.screen() {
+            ns.setFrame_display(screen.frame(), true);
+        }
     }
 }
 

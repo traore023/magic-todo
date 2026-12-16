@@ -29,7 +29,7 @@ sys-locale = "0.3"
 
 # Break screens sit above the menu bar and the Dock on macOS.
 [target.'cfg(target_os = "macos")'.dependencies]
-objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSWindow"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSResponder", "NSWindow", "NSScreen"] }
 
 [profile.release]
 codegen-units = 1
