@@ -39,7 +39,9 @@ pub fn start(app: &AppHandle) {
     if let Ok(Some(primary)) = app.primary_monitor() {
         monitors.sort_by_key(|m| (m.name() != primary.name()) as u8);
     }
-    for (i, m) in monitors.iter().enumerate() {
+    // On macOS the screens come from AppKit itself, primary (menu bar) first.
+    let count = screen_count().unwrap_or(monitors.len()).max(1);
+    for i in 0..count {
         let label = format!("{BREAK_PREFIX}{i}");
         let built = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("break.html".into()))
             .title("Magic To-Do")
@@ -53,11 +55,13 @@ pub fn start(app: &AppHandle) {
             .build();
         match built {
             Ok(win) => {
-                let p = m.position();
-                let s = m.size();
-                let _ = win.set_position(PhysicalPosition::new(p.x, p.y));
-                let _ = win.set_size(PhysicalSize::new(s.width, s.height));
-                cover_menu_bar_and_dock(&win);
+                if let Some(m) = monitors.get(i) {
+                    let p = m.position();
+                    let s = m.size();
+                    let _ = win.set_position(PhysicalPosition::new(p.x, p.y));
+                    let _ = win.set_size(PhysicalSize::new(s.width, s.height));
+                }
+                cover_screen(&win, i);
                 let _ = win.show();
                 if i == 0 {
                     let _ = win.set_focus();
@@ -68,28 +72,51 @@ pub fn start(app: &AppHandle) {
     }
 }
 
+/// Number of screens as AppKit sees them (None off the main thread).
+#[cfg(target_os = "macos")]
+fn screen_count() -> Option<usize> {
+    let mtm = objc2::MainThreadMarker::new()?;
+    Some(objc2_app_kit::NSScreen::screens(mtm).count())
+}
+
+#[cfg(not(target_os = "macos"))]
+fn screen_count() -> Option<usize> {
+    None
+}
+
 /// On macOS an "always on top" window still sits under the menu bar and the
 /// Dock. The screen-saver level puts the break above both, and the frame is
-/// set to the whole screen in AppKit's own coordinates (the position given
-/// above is only right below the menu bar, where macOS used to push the
-/// window). Nothing else changes: other apps keep running and the Dock comes
-/// back with the window.
+/// set to the whole screen `index` in AppKit's own coordinates. This is what
+/// puts each window on its own screen: a physical position from Tauri is
+/// converted with the scale of the screen the window starts on, so with a
+/// Retina screen next to a non-Retina one every window used to land on the
+/// main screen. Nothing else changes: other apps keep running and the Dock
+/// comes back with the window.
 #[cfg(target_os = "macos")]
-fn cover_menu_bar_and_dock(win: &tauri::WebviewWindow) {
-    use objc2_app_kit::{NSScreenSaverWindowLevel, NSWindow};
+fn cover_screen(win: &tauri::WebviewWindow, index: usize) {
+    use objc2_app_kit::{NSScreen, NSScreenSaverWindowLevel, NSWindow};
+    let Some(mtm) = objc2::MainThreadMarker::new() else {
+        return;
+    };
     if let Ok(ptr) = win.ns_window() {
         // SAFETY: Tauri gives us the live NSWindow of this webview window, and
-        // break windows are created on the main thread.
+        // we just checked that we are on the main thread.
         let ns: &NSWindow = unsafe { &*(ptr as *const NSWindow) };
         ns.setLevel(NSScreenSaverWindowLevel);
-        if let Some(screen) = ns.screen() {
+        let screens = NSScreen::screens(mtm);
+        let screen = if index < screens.count() {
+            Some(screens.objectAtIndex(index))
+        } else {
+            ns.screen()
+        };
+        if let Some(screen) = screen {
             ns.setFrame_display(screen.frame(), true);
         }
     }
 }
 
 #[cfg(not(target_os = "macos"))]
-fn cover_menu_bar_and_dock(_win: &tauri::WebviewWindow) {}
+fn cover_screen(_win: &tauri::WebviewWindow, _index: usize) {}
 
 /// Ends the break and records how. A snooze brings it back after the snooze
 /// delay, otherwise the next one is a full interval away.

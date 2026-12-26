@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- New task: what was typed is no longer lost when the composer closes (a click outside, Escape,
+  **Close**, another tab or quitting the app). The draft (text, priority, day and time) stays in the
+  add bar and reopening continues it; the small ✕ in the bar discards it.
+- Breaks: the break screen now covers every screen. With a Retina screen next to a non-Retina one,
+  all break windows used to land on the main screen.
+
 ## [0.6.4] — 2026-12-16
 
 ### Fixed
