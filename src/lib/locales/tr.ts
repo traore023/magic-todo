@@ -48,6 +48,8 @@ const tr: Dict = {
   "compose.cancel": "Kapat",
   "compose.add": "Ekle",
   "compose.pickTime": "Saat seç",
+  "compose.draft": "Taslak, devam etmek için tıklayın",
+  "compose.discard": "Taslağı sil",
   "time.hour": "Saat",
   "time.minutes": "Dakika",
   "sort": "Sırala",

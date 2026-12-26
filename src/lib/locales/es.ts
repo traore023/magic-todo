@@ -48,6 +48,8 @@ const es: Dict = {
   "compose.cancel": "Cerrar",
   "compose.add": "Añadir",
   "compose.pickTime": "Elegir una hora",
+  "compose.draft": "Borrador, haz clic para continuar",
+  "compose.discard": "Descartar borrador",
   "time.hour": "Hora",
   "time.minutes": "Minutos",
   "sort": "Ordenar",

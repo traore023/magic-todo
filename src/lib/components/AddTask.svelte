@@ -3,6 +3,8 @@
   // typed into it, opens the composer in place: a larger text area, then the
   // priority, the day and an optional time, all one click away.
   // Enter adds the task at once, Escape or a click outside closes.
+  // Closing never loses what was typed: the draft (text, priority, day, time)
+  // stays in the bar and is saved locally, so reopening picks up where it was.
   import { tick } from "svelte";
   import Icon from "./Icon.svelte";
   import DatePicker from "./DatePicker.svelte";
@@ -29,11 +31,50 @@
 
   const defaultDay = () => addDays(todayISO(), defaultOffset);
 
-  let title = $state("");
-  let priority = $state<Priority>(0);
   // svelte-ignore state_referenced_locally
-  let due = $state(defaultDay());
-  let time = $state("");
+  const DRAFT_KEY = `magic-todo:draft:${defaultOffset}`;
+
+  type Draft = { title: string; priority: Priority; due: string; time: string };
+
+  function loadDraft(): Draft {
+    const empty: Draft = { title: "", priority: 0, due: defaultDay(), time: "" };
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return empty;
+      const d = JSON.parse(raw) as Partial<Draft>;
+      // A day chosen in the past (a draft left overnight) falls back to the default.
+      const due = typeof d.due === "string" && d.due >= defaultDay() ? d.due : empty.due;
+      return {
+        title: typeof d.title === "string" ? d.title : "",
+        priority: ([0, 1, 2, 3] as const).includes(d.priority as Priority) ? (d.priority as Priority) : 0,
+        due,
+        time: typeof d.time === "string" ? d.time : "",
+      };
+    } catch {
+      return empty;
+    }
+  }
+
+  const initial = loadDraft();
+  let title = $state(initial.title);
+  let priority = $state<Priority>(initial.priority);
+  let due = $state(initial.due);
+  let time = $state(initial.time);
+  const hasDraft = $derived(title.trim().length > 0);
+
+  // Keep the draft on disk as it is typed; nothing is stored once it is empty.
+  $effect(() => {
+    const draft: Draft = { title, priority, due, time };
+    try {
+      if (!draft.title && !draft.priority && !draft.time && draft.due === defaultDay()) {
+        localStorage.removeItem(DRAFT_KEY);
+      } else {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      }
+    } catch {
+      // Storage unavailable: the draft still lives in memory.
+    }
+  });
   let pickerOpen = $state(false);
   let timeOpen = $state(false);
   let timeChip: HTMLButtonElement | undefined = $state();
@@ -52,7 +93,8 @@
 
   async function expand(seed = "") {
     if (open) return;
-    title = seed;
+    // Reopening continues the draft; a key typed into the bar is appended to it.
+    if (seed) title += seed;
     open = true;
     await tick();
     area?.focus();
@@ -75,6 +117,11 @@
     priority = 0;
     time = "";
     due = defaultDay();
+  }
+
+  function discard() {
+    reset();
+    input?.focus();
   }
 
   async function submit() {
@@ -150,11 +197,12 @@
 </script>
 
 {#if !open}
-  <div class="bar">
-    <span class="plus"><Icon name="plus" size={16} stroke={2.4} /></span>
+  <div class="bar" class:draft={hasDraft}>
+    <span class="plus"><Icon name={hasDraft ? "pencil" : "plus"} size={16} stroke={hasDraft ? 2 : 2.4} /></span>
     <input
       bind:this={input}
-      {placeholder}
+      placeholder={hasDraft ? title.replace(/\s+/g, " ").trim() : placeholder}
+      title={hasDraft ? t("compose.draft") : undefined}
       aria-haspopup="dialog"
       oninput={onBarInput}
       onkeydown={onBarKey}
@@ -163,6 +211,17 @@
         expand();
       }}
     />
+    {#if hasDraft}
+      <button
+        type="button"
+        class="discard icon-btn"
+        title={t("compose.discard")}
+        aria-label={t("compose.discard")}
+        onclick={discard}
+      >
+        <Icon name="x" size={14} />
+      </button>
+    {/if}
   </div>
 {:else}
   <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -303,6 +362,23 @@
   }
   .bar input::placeholder {
     color: var(--muted);
+  }
+  /* A draft reads as real text, so it is obvious the typing was kept. */
+  .bar.draft {
+    border-color: var(--accent-ring);
+  }
+  .bar.draft input::placeholder {
+    color: var(--text);
+    text-overflow: ellipsis;
+  }
+  .discard {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: var(--muted);
+  }
+  .discard:hover {
+    color: var(--text);
   }
 
   .composer {

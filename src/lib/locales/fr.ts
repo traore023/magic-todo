@@ -48,6 +48,8 @@ const fr: Dict = {
   "compose.cancel": "Fermer",
   "compose.add": "Ajouter",
   "compose.pickTime": "Choisir une heure",
+  "compose.draft": "Brouillon, cliquez pour continuer",
+  "compose.discard": "Effacer le brouillon",
   "time.hour": "Heure",
   "time.minutes": "Minutes",
   "sort": "Trier",

@@ -52,6 +52,8 @@ const en = {
   "compose.cancel": "Close",
   "compose.add": "Add",
   "compose.pickTime": "Pick a time",
+  "compose.draft": "Draft, click to continue",
+  "compose.discard": "Discard draft",
   "time.hour": "Hour",
   "time.minutes": "Minutes",
   "sort": "Sort",
